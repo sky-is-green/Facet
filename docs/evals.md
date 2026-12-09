@@ -48,7 +48,7 @@ python scripts/qwen4-hard-eval.py --family tools --max-tokens 16384 \
 **MTP.** Fixed 36-token compiler prompt, 512 completion tokens, greedy,
 `--spec-type draft-mtp --spec-draft-n-max N`. Acceptance is read from the
 server log (`draft acceptance = ...`). Use `scripts/spec_bench.sh`; set `BIN`
-and `TABLE` if the build/table are not in the development tree.
+and `TABLE` explicitly.
 
 **Vision150.** The frozen `vision150` set (50 DocVQA, 50 ChartQA, 50 MMMU),
 one image per request, `llama-server --mmproj`, temperature 0, thinking high,

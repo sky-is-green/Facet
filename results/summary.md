@@ -109,7 +109,8 @@ python scripts/qwen4-hard-eval.py --url <server>/v1/chat/completions \
   --out results/aime30-small-top12.jsonl
 
 # MTP
-scripts/spec_bench.sh <body> small-q8 2 512
+BIN=/path/to/llama-server TABLE=/path/to/ple-table.gguf \
+  scripts/spec_bench.sh <body> small-q8 2 512
 
 # Vision150 (server with --mmproj)
 python scripts/vision150_eval.py \

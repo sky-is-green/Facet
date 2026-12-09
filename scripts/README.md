@@ -34,8 +34,8 @@ Without either, the GGUF scripts exit with a short message.
   an OpenAI-compatible server.
 - `vision150_eval.py` — run the frozen DocVQA/ChartQA/MMMU set against a
   `llama-server` with `--mmproj`; writes per-item JSONL and a summary.
-- `spec_bench.sh` — fixed-prompt MTP A/B. The local defaults point at the
-  development tree; on a clean checkout set the paths explicitly:
+- `spec_bench.sh` — fixed-prompt MTP A/B. Set `BIN` and `TABLE`
+  explicitly:
 
 ```bash
 BIN=/path/to/llama-server \
