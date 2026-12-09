@@ -1,8 +1,8 @@
 # Facet
 
 Facet is the standard IQ-quantization side of the Scion/Facet work. It asks the
-same questions as Scion - how small can a Qwen4 MoE package be, which experts
-matter, what does the whole package cost - but answers them with imatrix IQ
+same questions as Scion; how small can a MoE package be? Which experts
+matter? What does the whole package cost? But it answers those questions with imatrix IQ
 quantization rather than ternary experts and trained corrections.
 
 The recipe is an importance-aware IQ2/IQ3 expert mix, a Q6_K body, the full PLE
