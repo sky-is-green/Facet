@@ -38,7 +38,6 @@ not part of this repository.
   development tree; on a clean checkout set the paths explicitly:
 
 ```bash
-MODEL=/path/to/body.gguf \
 BIN=/path/to/llama-server \
 TABLE=/path/to/ple-table.gguf \
 bash scripts/spec_bench.sh /path/to/body.gguf quality-a4b 2 512
