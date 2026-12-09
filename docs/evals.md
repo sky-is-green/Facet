@@ -28,7 +28,8 @@ python scripts/qwen4-hard-eval.py \
 
 **Confirm.** 100 reasoning + 100 coding + 100 tools, 32k completion cap, same
 sampler. The coding set is `coding.jsonl.gz`; the harness handles it. The
-tools set needs a server with the tool schemas; see `eval/README.md`. This is
+tools harness sends the item's schemas, executes each call in a fresh mock
+environment, and loops up to 8 turns before grading the ordered calls. This is
 release gate G3 and is not run yet.
 
 ```bash

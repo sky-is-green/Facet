@@ -20,9 +20,9 @@ and has not been run.
 Protocol: 32k completion cap, thinking high, temperature 1.0, top-p 0.95,
 top-k 20, three concurrent slots for the screen; grade with
 `graders/grade_math.py`. Coding runs each item's frozen stdin/stdout tests
-with a per-item timeout (`graders/run_code.py`). Tools replay the model's
-ordered calls against a fresh mock environment and compare canonical state
-(`graders/grade_tools.py` + `graders/tool_envs.py`).
+with a per-item timeout (`graders/run_code.py`). Tools send the item's schemas,
+execute each call in a fresh mock environment, and loop up to 8 turns before
+replaying the ordered calls (`graders/grade_tools.py` + `graders/tool_envs.py`).
 
 ## `vision150`
 

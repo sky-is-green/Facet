@@ -44,9 +44,9 @@ def grade_coding(item: dict, text: str) -> dict:
     return run_code.grade(item, text)
 
 
-def grade_tools(item: dict, text: str) -> dict:
+def grade_tools(item: dict, calls: list[dict]) -> dict:
     import grade_tools
-    return grade_tools.grade(item, text)
+    return grade_tools.grade(item, calls)
 
 
 def main() -> int:
@@ -98,6 +98,8 @@ def main() -> int:
     finished = 0
 
     def one(it: dict) -> dict:
+        if args.family == "tools":
+            return one_tools(it)
         body = {
             "model": "qwen4",
             "messages": [{"role": "user", "content": it["prompt"]}],
@@ -143,8 +145,6 @@ def main() -> int:
                 rec["grade"] = grade_reasoning(it, text)
             elif args.family == "coding":
                 rec["grade"] = grade_coding(it, text)
-            else:
-                rec["grade"] = grade_tools(it, text)
             return rec
         except Exception as e:
             return {
@@ -163,6 +163,107 @@ def main() -> int:
                     "effort": args.effort,
                     "thinking": args.thinking,
                 },
+            }
+
+    def one_tools(it: dict) -> dict:
+        import tool_envs
+
+        started = time.time()
+        settings = {
+            "max_tokens": args.max_tokens,
+            "temperature": args.temperature,
+            "top_p": args.top_p,
+            "top_k": args.top_k,
+            "effort": args.effort,
+            "thinking": args.thinking,
+        }
+        try:
+            env = tool_envs.make_env(it["env"], it["init"])
+            messages = [{"role": "user", "content": it["prompt"]}]
+            calls = []
+            last = None
+            content = ""
+            reasoning = ""
+            turns = 0
+            for turns in range(1, 9):
+                body = {
+                    "model": "qwen4",
+                    "messages": messages,
+                    "tools": it["tools"],
+                    "tool_choice": "auto",
+                    "max_tokens": args.max_tokens,
+                    "temperature": args.temperature,
+                    "top_p": args.top_p,
+                    "top_k": args.top_k,
+                    "stream": False,
+                    "chat_template_kwargs": {
+                        "reasoning_effort": args.effort,
+                        "enable_thinking": args.thinking == "on",
+                    },
+                }
+                last = post(args.url, body, args.timeout)
+                choice = last["choices"][0]
+                msg = choice.get("message", {})
+                tcs = msg.get("tool_calls") or []
+                if not tcs:
+                    content = msg.get("content") or ""
+                    reasoning = msg.get("reasoning_content") or ""
+                    break
+                messages.append(
+                    {
+                        "role": "assistant",
+                        "content": msg.get("content") or "",
+                        "tool_calls": tcs,
+                    }
+                )
+                for tc in tcs:
+                    fn = tc.get("function") or {}
+                    name = fn.get("name") or ""
+                    try:
+                        call_args = json.loads(fn.get("arguments") or "{}")
+                    except Exception:
+                        call_args = {}
+                    calls.append({"name": name, "args": call_args})
+                    try:
+                        result = env.call(name, call_args)
+                    except Exception as e:
+                        result = {"error": f"{type(e).__name__}: {e}"}
+                    messages.append(
+                        {
+                            "role": "tool",
+                            "tool_call_id": tc.get("id") or "",
+                            "content": json.dumps(result),
+                        }
+                    )
+            rec = {
+                "id": it["id"],
+                "family": args.family,
+                "source": it.get("source"),
+                "prompt": it["prompt"],
+                "answer": it.get("answer"),
+                "content": content,
+                "reasoning": reasoning,
+                "calls": calls,
+                "turns": turns,
+                "finish_reason": (last or {}).get("choices", [{}])[0].get(
+                    "finish_reason"
+                ),
+                "usage": (last or {}).get("usage", {}),
+                "wall_s": time.time() - started,
+                "settings": settings,
+            }
+            rec["grade"] = grade_tools(it, calls)
+            return rec
+        except Exception as e:
+            return {
+                "id": it["id"],
+                "family": args.family,
+                "source": it.get("source"),
+                "prompt": it["prompt"],
+                "answer": it.get("answer"),
+                "error": f"{type(e).__name__}: {e}",
+                "wall_s": time.time() - started,
+                "settings": settings,
             }
 
     with ThreadPoolExecutor(max_workers=args.concurrency) as ex:
