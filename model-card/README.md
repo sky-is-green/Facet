@@ -118,7 +118,7 @@ robust draft depth; n=3 is about 8% faster on formulaic math and worse on code.
 
 Method, engine patch, tensor maps, eval set, and raw results:
 
-- https://github.com/sky-is-green/Facet-Qwen4-35B-A4B (private)
+- https://github.com/sky-is-green/Facet (private)
 
 ## Known limits
 

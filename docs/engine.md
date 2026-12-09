@@ -28,7 +28,7 @@ The patch is required for the Facet release:
 git clone https://github.com/sky-is-green/scion-llama.cpp
 cd scion-llama.cpp
 git checkout mtp/qwen4-35b
-git apply ../Facet-Qwen4-35B-A4B/patches/engine-facet.patch
+git apply ../Facet/patches/engine-facet.patch
 
 cmake -B build-hip -DGGML_HIP=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build-hip -j

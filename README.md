@@ -1,89 +1,61 @@
-# Facet-Qwen4-35B-A4B
+# Facet
 
-Private working repository for the **Facet** family: imatrix-quantized Qwen4
-MoE releases. **Scion** is the ternary family (ternary experts plus trained
-corrections); **Facet** is the non-ternary IQ quantization family.
+Facet builds the **smallest and most intelligent GGUF packages**.
 
-This repository is the method and reproduction record. The weights, the PLE
-table, and the model card live in the private HF repository:
+The idea is simple: do not ship a bigger file for a better benchmark. Quantize
+with an importance-aware recipe, keep the expensive memory (the PLE n-gram
+table) as a separate host shard, and choose the active-expert count that
+actually moves hard-task accuracy. Measure the whole package, not just PPL.
 
-- https://huggingface.co/SkyIsNotGreen/Facet-Qwen4-35B-A4B
+## Packages
 
-Status: private during development, Apache-2.0. The repositories will be opened
-with the release.
+| package | base | body | table | PPL 200x512 | HS1000 | AIME-30 | MTP n=2 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| [Qwen4-35B-A4B](releases/qwen4-35b-a4b.md) | Qwen4-35B-A3B | 12.85 / 15.00 GB | 10.56 GB | 8.6939 / 8.4371 | 80.7 / 81.3% | 20/30 / 19/30 | 0.628 / 0.686 |
 
-## Release points
+The first package is the small/quality pair for Qwen4-35B-A3B. Both points share
+one table. The release default is 12 experts/token (A4B).
 
-| point | body | table | PPL 200x512 | HS1000 | AIME-30 | MTP n=2 |
-|---|---|---:|---:|---:|---:|---:|
-| quality | IQ2_S/IQ3_XXS, Q6 body, F16 MTP | 15.00 GB | **8.4371** | **81.3%** | 19/30 | 0.686 (top-8) |
-| small | IQ2_XS/IQ2_S, Q6 body, Q8 MTP | **12.85 GB** | 8.6939 | 80.7% | **20/30** | 0.628 (top-12) |
-| small, efficiency | per-layer 8/16 experts | 12.85 GB | 8.5844 | - | 18/30 | 0.674 |
+## What "smallest and most intelligent" means
 
-Both points share the 10.56 GB Q4_G128 PLE n-gram table, loaded separately with
-`--ple`. The release default is **12 experts/token** (A4B, about 4B active;
-+0.503B expert params over the base top-8). The GGUF metadata is the base top-8,
-so the release command applies the top-12 override. The per-layer 8/16 variant
-is an efficiency option, not the quality default (AIME 18/30 vs 20/30).
+- **Total package, not body only.** The 10.56 GB table is part of the package
+  and stays on host/SSD.
+- **Hard tasks, not only PPL.** The 30-item AIME/HMMT screen is the gate; PPL
+  and HellaSwag are supporting evidence.
+- **Importance-aware quantization.** The IQ2/IQ3 mix is chosen per tensor
+  group, with the full table and the F16/Q8 MTP head.
+- **Active experts are measured.** Top-8, top-12, top-16, and a per-layer 8/16
+  schedule were all run; 12 is the default, 8/16 is an efficiency option.
+- **Every number has a log.** The HF card holds the specs and benchmarks; this
+  repo holds the method, scripts, raw JSONL, and logs.
 
-The AIME-30 screen is 25 AIME 2025 plus 5 HMMT 2024, thinking high, 16k cap,
-temperature 1.0. It is directional; the full confirm set has not been run.
+## Repository layout
 
-## Quickstart
-
-```bash
-# 1. engine
-git clone https://github.com/sky-is-green/scion-llama.cpp
-cd scion-llama.cpp
-git checkout mtp/qwen4-35b        # 41be8af16
-git apply ../Facet-Qwen4-35B-A4B/patches/engine-facet.patch
-cmake -B build-hip -DGGML_HIP=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-hip -j
-
-# 2. model + table from the private HF repo
-#    Facet-Qwen4-35B-A4B-IQ2XS-IQ2S-Q6-PLE-MTP-Q8.gguf
-#    Facet-Qwen4-35B-A4B-PLE-Q4G128.gguf
-
-# 3. serve the small point at the A4B default
-./build-hip/bin/llama-server \
-  -m Facet-Qwen4-35B-A4B-IQ2XS-IQ2S-Q6-PLE-MTP-Q8.gguf \
-  --ple Facet-Qwen4-35B-A4B-PLE-Q4G128.gguf \
-  -c 16384 -ngl 99 -fa on \
-  --override-kv qwen4exp.expert_used_count=int:12 \
-  --spec-type draft-mtp --spec-draft-n-max 2
-```
-
-The quality point uses the same command with the IQ2S/IQ3XXS body and the F16
-MTP head. `--spec-draft-n-max 2` is the robust default; n=3 is about 8% faster
-on formulaic math and worse on code.
-
-## What is here
-
-- `docs/method.md` - the quantization, PLE, MTP, and top-k recipe.
+- `releases/` - package-specific pages (starting with Qwen4-35B-A4B).
+- `docs/method.md` - the export, imatrix, tensor maps, PLE, MTP, and top-k recipe.
 - `docs/engine.md` - the runtime fork, the patch, and the build.
 - `docs/evals.md` - protocols, commands, and the raw evidence.
-- `docs/hardware.md` - the 30 GB host / 20 GB GPU operating envelope.
+- `docs/hardware.md` - the 30 GB host / 20 GB GPU envelope.
 - `docs/history.md` - what was tried, what won, what was closed.
 - `recipes/` - the exact tensor-type maps for both points.
 - `scripts/` - export/splice/quantize/eval helpers.
-- `eval/` - the frozen reasoning family (100 items; the first 30 are the
-  AIME/HMMT screen) and the math grader.
-- `results/` - raw AIME JSONL, HS logs, and the MTP bench log.
+- `eval/` - the frozen reasoning family (the first 30 are the AIME/HMMT screen)
+  and the math grader.
+- `results/` - raw AIME JSONL, HS/PPL logs, and the MTP benches.
 - `patches/engine-facet.patch` - the engine changes against `41be8af16`.
-- `model-card/README.md` - the source of the HF card.
+- `model-card/` - the source of the HF card, the sums, and the eval README.
 
-## Family split
+## Family naming
 
-- **Scion**: ternary MoE compression with trained corrections. Ternary experts,
-  grafted corrections, the Scion engine line.
-- **Facet**: imatrix IQ quantization of the same base model, no ternary codec.
-  A4B is the 12-expert compute class; the file name carries the quant mix.
+- **Facet**: imatrix IQ quantization, non-ternary. This repository.
+- **Scion**: ternary experts plus trained corrections. A separate family and
+  a separate repository; a ternary result is not a Facet package.
 
-The names are deliberately separate. A ternary result is not a Facet release,
-and an IQ quant is not a Scion release.
+## Status
 
-## Provenance and license
+Private during development. Apache-2.0. The model cards live on HF; this
+repository is the method and reproduction record. See `LICENSE` and `NOTICE`.
 
-Base: `Qwen/Qwen4-35B-A3B-FP8`, Apache-2.0. The engine is a llama.cpp fork
-(MIT). The IQ recipe, tensor maps, PLE shard layout, and eval harness are
-original to this project. See `LICENSE` and `NOTICE`.
+- HF package: https://huggingface.co/SkyIsNotGreen/Facet-Qwen4-35B-A4B
+- Engine: https://github.com/sky-is-green/scion-llama.cpp (shared code; the
+  engine name will be settled separately)
