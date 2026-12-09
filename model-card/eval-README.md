@@ -1,7 +1,7 @@
 # Evaluation evidence
 
 Both points use the patched engine and
-`Facet-Qwen4-35B-A4B-PLE-Q4G128.gguf` (`--ple`). The release metadata is baked
+`Facet-Qwen4-35B-A4B-table-PLE.gguf` (`--ple`). The release metadata is baked
 at 12 experts/token (A4B); `--override-kv qwen4exp.expert_used_count=int:8`
 selects the A3B speed point.
 
