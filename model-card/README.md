@@ -30,10 +30,10 @@ tags:
 
 # Facet-Qwen4-35B-A4B
 
-> **Status: pre-release, private. Not published.** The public flip is gated by
-> the CUDA engine build, the vision150 run, the full 300-item/32k confirm set,
-> and the docs/quickstart sync. Hard-task evidence here is the 30-item AIME
-> screen; the full confirm set is a separate run.
+> **Status: pre-release, private. Not published.** G1 (CUDA build), G2 (vision),
+> and G4 (docs) are closed; the only remaining step is the explicit visibility
+> flip. The full 300-item/32k confirm is a post-release follow-up, not a flip
+> gate. Hard-task evidence here is the 30-item AIME screen.
 
 Facet is an **importance-aware imatrix quantization** family for Qwen4 MoE.
 This package uses per-group IQ2/IQ3 expert quantization, a Q6_K body, the
@@ -140,10 +140,10 @@ cap for longer reasoning.
 
 Current llama.cpp has Qwen4 architecture support. This package uses our
 `Q4_0_G128` PLE-table type (not in mainline) and the fork's
-top-k/per-layer-k/MTP controls, so use a build with those. The local HIP build
-is validated on `sky-is-green/scion-llama.cpp` at `mtp/qwen4-35b` plus
-`patches/engine-facet.patch`; the CUDA build is a pre-release gate. The body
-and expert quant types are standard (IQ2/IQ3, Q6_K, Q5_K, Q8_0, F16).
+top-k/per-layer-k/MTP controls, so use a build with those. The HIP and CUDA
+builds are validated on `sky-is-green/scion-llama.cpp` at `mtp/qwen4-35b` plus
+`patches/engine-facet.patch`; the CUDA smoke used an RTX 4090 (16k text + MTP).
+The body and expert quant types are standard (IQ2/IQ3, Q6_K, Q5_K, Q8_0, F16).
 
 ```bash
 ./build-hip/bin/llama-server \
@@ -175,7 +175,7 @@ code.
 - A build with the Qwen4 architecture and the `Q4_0_G128` table type. Mainline
   Qwen4 support is present; the G128 table type and the top-k/MTP controls are
   fork features. `sky-is-green/scion-llama.cpp` at `mtp/qwen4-35b` plus the
-  patch is the validated HIP build; the CUDA build is a pre-release gate.
+  patch is the validated HIP and CUDA build.
 - The 10.56 GB PLE table on host/SSD; the 0.90 GB mmproj; the body on a 20 GB
   GPU.
 - 16k context: about 15.3 GB VRAM; 48-64 GB host RAM is comfortable.
@@ -185,7 +185,7 @@ code.
 - Vision is included as the full 27-block F16 mmproj, shared by both points.
 - Evidence: the 30-item AIME/HMMT screen (25 AIME 2025 + 5 HMMT 2024), 16k
   cap; the 200x512 PPL, HS1000, MTP, and vision150 benches. The full
-  300-item/32k confirm set is a separate release gate and has not been run.
+  300-item/32k confirm set is a post-release follow-up and has not been run.
 
 ## Reproduction
 

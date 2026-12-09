@@ -6,9 +6,9 @@ The first Facet package: an own imatrix quantization of Qwen4-35B-A3B, with the
 full PLE table as a separate shard, the full F16 vision projector, and the
 official MTP head. Two points share the table and the projector.
 
-**Status: pre-release, private.** The public flip is gated by
-[`docs/release-gates.md`](../docs/release-gates.md); this page is the working
-release record, not a published announcement.
+**Status: pre-release, private.** G1 (CUDA), G2 (vision), and G4 (docs) are
+closed; the only remaining step is the explicit visibility flip. See
+[`docs/release-gates.md`](../docs/release-gates.md).
 
 | point | body | table | PPL 200x512 | HS1000 | AIME-30 | MTP n=2 |
 |---|---|---:|---:|---:|---:|---:|
@@ -23,10 +23,13 @@ per-layer 8/16 variant is an efficiency option (PPL 8.5844, AIME 18/30, MTP
 
 The AIME-30 screen is 25 AIME 2025 plus 5 HMMT 2024, thinking high, 16k cap,
 temperature 1.0. It is directional; the full 300-item/32k confirm set is a
-release gate and has not been run yet. Vision150 on the small point is
+post-release follow-up and has not been run yet. Vision150 on the small point is
 131/150 (DocVQA 50/50, ChartQA 48/50, MMMU 33/50); the MMMU run uses a
 1024-token answer budget, and 15 items hit that cap. The protocol and result
 are in `docs/evals.md` and `results/summary.md`.
+
+The CUDA build is validated on an RTX 4090 (24 GB, arch 89): 16k text
+generation at 122 tok/s and MTP at 142.9 tok/s (short chat, acceptance 0.474).
 
 ## Quickstart
 

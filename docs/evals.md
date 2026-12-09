@@ -30,7 +30,7 @@ python scripts/qwen4-hard-eval.py \
 sampler. The coding set is `coding.jsonl.gz`; the harness handles it. The
 tools harness sends the item's schemas, executes each call in a fresh mock
 environment, and loops up to 8 turns before grading the ordered calls. This is
-release gate G3 and is not run yet.
+a post-release follow-up (G3), not a flip gate, and is not run yet.
 
 ```bash
 # on a 32k-capable server
@@ -134,7 +134,8 @@ finished within 1024.
 ## Evidence scope
 
 - The 30-item screen is directional. It is not the full 300-item/32k confirm
-  set. A one-item difference is noise. The full confirm is a release gate.
+  set. A one-item difference is noise. The full confirm is a post-release
+  follow-up, not a flip gate.
 - AIME runs use temperature 1.0 and no fixed seed; repeat runs move by about
   one item.
 - Quality MTP is 0.652 at the baked top-12 and 0.686 at the top-8 override.

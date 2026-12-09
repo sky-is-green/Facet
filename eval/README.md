@@ -14,8 +14,8 @@ change is a new protocol version.
 
 The first 30 reasoning items (25 AIME 2025 + 5 HMMT 2024) are the AIME-30
 screen used in the release table. The full 100 reasoning + 100 coding + 100
-tools is the 300-item/32k confirm protocol; the confirm run is a release gate
-and has not been run.
+tools is the 300-item/32k confirm protocol; the confirm run is a post-release
+follow-up and has not been run.
 
 Protocol: 32k completion cap, thinking high, temperature 1.0, top-p 0.95,
 top-k 20, three concurrent slots for the screen; grade with

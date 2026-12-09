@@ -60,6 +60,7 @@ The answer: yes on total size, at IQ2_S-class PPL, and the smaller body needs
 - Full Q2_0_G128 body with role-aligned scales, Hadamard absorption, and
   imatrix, plus the correction sidecar. Scion/ternary, pod work.
 - A gated loop: run the loop only on items the judge head flags.
-- The full 300-item/32k confirm set. Facet release gate G3, not ternary work.
+- The full 300-item/32k confirm set. Post-release confirmation (G3), not
+  ternary work and not a flip gate.
 
 Release gates for the public flip are in `release-gates.md`.

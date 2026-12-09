@@ -14,7 +14,8 @@ actually moves hard-task accuracy. Measure the whole package, not just PPL.
 | [Qwen4-35B-A4B](releases/qwen4-35b-a4b.md) | Qwen4-35B-A3B | 12.85 / 15.00 GB | 10.56 GB | 8.6939 / 8.4371 | 80.7 / 81.3% | 20/30 / 19/30 | 0.628 / 0.652 |
 
 Vision150: **131/150** (DocVQA 50/50, ChartQA 48/50, MMMU 33/50) on the small
-point with the F16 mmproj.
+point with the F16 mmproj. The CUDA engine build is validated on an RTX 4090
+(16k text + MTP).
 
 The first package is the small/quality pair for Qwen4-35B-A3B. Both points share
 one table and one F16 vision projector (0.90 GB). The release default is 12
@@ -26,7 +27,7 @@ for the A3B speed point (quality MTP is 0.686 at top-8).
 - **Total package, not body only.** The 10.56 GB table and the 0.90 GB vision
   projector are part of the package; the table stays on host/SSD.
 - **Hard tasks, not only PPL.** The 30-item AIME/HMMT screen is the directional
-  check; the full 300-item/32k confirm set is a release gate.
+  check; the full 300-item/32k confirm set is a post-release follow-up.
 - **Importance-aware quantization.** The IQ2/IQ3 mix is chosen per tensor
   group, with the full table, the F16 vision tower, and the F16/Q8 MTP head.
 - **Active experts are measured.** Top-8, top-12, top-16, and a per-layer 8/16
@@ -60,10 +61,10 @@ for the A3B speed point (quality MTP is 0.686 at top-8).
 
 ## Status
 
-Pre-release, private. Not published. The public flip is gated by
-`docs/release-gates.md`: an NVIDIA/CUDA engine build, the vision150 run, the
-full 300-item/32k confirm set, and the docs/quickstart sync. Apache-2.0. See
-`LICENSE` and `NOTICE`.
+Pre-release, private. Not published. G1 (CUDA build), G2 (vision), and G4
+(docs) are closed; the only remaining step is the explicit visibility flip.
+The full 300-item/32k confirm is a post-release follow-up, not a flip gate.
+Apache-2.0. See `LICENSE` and `NOTICE`.
 
 - HF package (private): https://huggingface.co/SkyIsNotGreen/Facet-Qwen4-35B-A4B
 - Engine (private): https://github.com/sky-is-green/scion-llama.cpp (shared

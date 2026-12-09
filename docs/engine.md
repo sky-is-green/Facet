@@ -26,7 +26,8 @@ The patch is required for the Facet release:
 
 The local HIP build passed with the UI disabled; the prebuilt UI download is
 also disabled so the build works without network access to the HF bucket. The
-CUDA build is the NVIDIA release gate (G1) and has not yet been smoke-tested.
+CUDA build was smoke-tested on an RTX 4090 (24 GB, arch 89): 16k text
+generation and MTP both passed.
 
 HIP:
 

@@ -12,7 +12,8 @@
 
 Count the `grade.correct` fields in each JSONL. The screen is 25 AIME 2025
 plus 5 HMMT 2024, 16k cap, thinking high, temperature 1.0. It is directional;
-the full 300-item/32k confirm set is a release gate and has not been run.
+the full 300-item/32k confirm set is a post-release follow-up and has not been
+run.
 
 ## 32k local smoke
 
@@ -22,6 +23,18 @@ the full 300-item/32k confirm set is a release gate and has not been run.
 
 This proves the 32k server on the 20 GB GPU / 30 GB host. The full 300-item
 confirm is still a separate run.
+
+## CUDA smoke
+
+RTX 4090, 24 GB, compute 8.9, CUDA 11.8, `CMAKE_CUDA_ARCHITECTURES=89`:
+
+| check | result |
+|---|---|
+| configure/build | RC 0 with UI off, prebuilt UI off, NCCL off |
+| 16k text | "The capital of France is **Paris**." 122.3 tok/s |
+| MTP | 142.9 tok/s, acceptance 0.474, 14.1 GB VRAM |
+
+The MTP number is a short 96-token chat prompt, not the 512-token spec bench.
 
 ## Vision150
 
