@@ -54,9 +54,15 @@ and MTP acceptance at the same average expert count, but loses AIME items
 - `results/aime30-small-top12.jsonl` - 20/30.
 - `results/aime30-small-top8.jsonl` - 14/30.
 - `results/aime30-small-k8-16.jsonl` - 18/30.
+- `results/ppl-quality-top12.log` - quality PPL 8.4371.
+- `results/ppl-small-top12.log` - small PPL 8.6939.
 - `results/hs-quality-top12.log` - quality HS 81.3%.
 - `results/hs-small-top12.log` - small HS 80.7%.
-- `results/mtp-small-q8-top12.log` - small MTP 0.628 at n=2.
+- `results/mtp-small-q8-top8.log` - small Q8 0.575.
+- `results/mtp-small-q8-top12.log` - small Q8 0.628.
+- `results/mtp-small-q8-k8-16.log` - small Q8 per-layer 0.674.
+- `results/mtp-small-f16-top8.log` - small F16 0.543.
+- `results/mtp-small-nospec.log` - no-spec baseline 63.6 t/s.
 
 ## Caveats
 

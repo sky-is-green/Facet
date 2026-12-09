@@ -27,23 +27,27 @@ the full confirm set has not been run.
 
 | log | model | head | n | acceptance | wall |
 |---|---|---|---:|---:|---:|
+| `mtp-small-q8-top8.log` | small | Q8 | 2 | 0.575 | 5.86 s / 512 |
 | `mtp-small-q8-top12.log` | small | Q8 | 2 | 0.628 | 5.99 s / 512 |
+| `mtp-small-q8-k8-16.log` | small | Q8 | 2 | 0.674 | 5.88 s / 512 |
+| `mtp-small-f16-top8.log` | small | F16 | 2 | 0.543 | 6.28 s / 512 |
 | HF `eval/mtp-compiler-n2.log` | quality | F16 | 2 | 0.686 | 5.40 s / 512 |
 
-Fixed 36-token compiler prompt, 512 completion tokens, greedy. The small
-per-layer 8/16 point measured 0.674 acceptance at 5.88 s / 512.
+Fixed 36-token compiler prompt, 512 completion tokens, greedy. The no-spec
+small baseline is 63.6 t/s (`mtp-small-nospec.log`); Q8 top-8 is 87.2 t/s
+(1.37x).
 
 ## PPL
 
-| model | experts | PPL 200x512 |
-|---|---|---:|
-| quality | top-8 | 8.9543 |
-| quality | top-12 | **8.4371** |
-| quality | top-16 | 8.4393 |
-| quality | per-layer 8/16 | 8.3840 |
-| small | top-8 | 9.3012 |
-| small | top-12 | 8.6939 |
-| small | per-layer 8/16 | 8.5844 |
+| model | experts | PPL 200x512 | log |
+|---|---|---:|---|
+| quality | top-8 | 8.9543 | `wikitext-200x512.log` (HF) |
+| quality | top-12 | **8.4371** | `ppl-quality-top12.log` |
+| quality | top-16 | 8.4393 | - |
+| quality | per-layer 8/16 | 8.3840 | - |
+| small | top-8 | 9.3012 | - |
+| small | top-12 | 8.6939 | `ppl-small-top12.log` |
+| small | per-layer 8/16 | 8.5844 | - |
 
 `llama-perplexity` on `corpora/wikitext2-train.txt`, `-c 512 -b 512 -ub 512`,
 200 chunks.

@@ -32,7 +32,11 @@ The first 30 items of the frozen reasoning family (25 AIME 2025 + 5 HMMT
 |---|---|---|---:|---:|---:|
 | `mtp-compiler-n2.log` | quality | F16 | 2 | 0.686 | 5.40 s / 512 |
 | `mtp-compiler-n3.log` | quality | F16 | 3 | 0.580 | 5.47 s / 512 |
+| `mtp-small-q8-top8.log` | small | Q8 | 2 | 0.575 | 5.86 s / 512 |
 | `mtp-small-q8-top12.log` | small | Q8 | 2 | 0.628 | 5.99 s / 512 |
+| `mtp-small-q8-k8-16.log` | small | Q8 | 2 | 0.674 | 5.88 s / 512 |
+| `mtp-small-f16-top8.log` | small | F16 | 2 | 0.543 | 6.28 s / 512 |
+| `mtp-small-nospec.log` | small | none | - | - | 63.6 t/s |
 
 Fixed 36-token compiler prompt, 512 completion tokens, greedy.
 
@@ -41,8 +45,8 @@ Fixed 36-token compiler prompt, 512 completion tokens, greedy.
 | file | point | experts | PPL 200x512 |
 |---|---|---|---:|
 | `wikitext-200x512.log` | quality | top-8 | 8.9543 |
-| (see model card) | quality | top-12 | 8.4371 |
-| (see model card) | small | top-12 | 8.6939 |
+| `ppl-quality-top12.log` | quality | top-12 | 8.4371 |
+| `ppl-small-top12.log` | small | top-12 | 8.6939 |
 
 `llama-perplexity` on wikitext-2 train, `-c 512 -b 512`, 200 chunks.
 
