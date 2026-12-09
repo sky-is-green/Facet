@@ -10,20 +10,6 @@ n-gram table as a separate host shard, the official MTP head, and the full F16
 vision projector. The active-expert count is chosen on hard-task accuracy, not
 only PPL. Both points share the table and projector.
 
-Scion is the separate ternary family; it targets the smallest and most
-intelligent result. Facet is the more traditional IQ path to the same questions,
-and the package recorded here.
-
-## Families
-
-| family | approach | aim |
-|---|---|---|
-| **Scion** | ternary experts plus trained corrections | smallest and most intelligent |
-| **Facet** | importance-aware IQ2/IQ3 experts, Q6_K body, non-ternary | conventional IQ, same questions |
-
-Scion lives in a [separate repository](https://github.com/sky-is-green/scion);
-a ternary result is not a Facet package.
-
 ## Packages
 
 | package | base | body (small / quality) | table | PPL 200x512 | HS1000 | AIME-30 | MTP n=2 (top-12) |
