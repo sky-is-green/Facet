@@ -16,7 +16,11 @@ reproduction.
 - 16k AIME with three slots: `-c 49152 -np 3`, about 13 GB VRAM on GPU1.
 - 32k embedding server: `-c 32768 -np 1`, about 13.7 GB VRAM. It cannot run
   beside a second large model on the 30 GB host.
+- 32k confirm smoke: small point, `-c 32768 -np 1`, one reasoning item used
+  10,590 completion tokens in 192 s. The full 300 is long but fits.
 - MTP bench: `-c 4096 -np 1`, about 13-15 GB VRAM depending on the head.
+- CUDA release smoke: a 4090/3090-class 24 GB card is enough. The A100 80 GB is
+  for the ternary/full-model correction work, not G1/G3.
 - The 4-layer slice is a random weight cut (PPL about 318k). It validates
   containers, dequant, and wiring only; it is not a quality proxy.
 

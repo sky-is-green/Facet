@@ -14,6 +14,15 @@ Count the `grade.correct` fields in each JSONL. The screen is 25 AIME 2025
 plus 5 HMMT 2024, 16k cap, thinking high, temperature 1.0. It is directional;
 the full 300-item/32k confirm set is a release gate and has not been run.
 
+## 32k local smoke
+
+| item | model | completion tokens | wall | result |
+|---|---|---:|---:|---|
+| `reasoning:aime2025:1` | small, top-12 | 10,590 | 192 s | correct (588) |
+
+This proves the 32k server on the 20 GB GPU / 30 GB host. The full 300-item
+confirm is still a separate run.
+
 ## Vision150
 
 | subset | correct | n | accuracy |

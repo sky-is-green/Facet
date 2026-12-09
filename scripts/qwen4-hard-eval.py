@@ -120,7 +120,8 @@ def main() -> int:
             msg = choice.get("message", {})
             content = msg.get("content") or ""
             reasoning = msg.get("reasoning_content") or ""
-            text = content if content.strip() else reasoning
+            finish = choice.get("finish_reason")
+            text = content if content.strip() else (reasoning if finish != "length" else "")
             rec = {
                 "id": it["id"],
                 "family": args.family,
@@ -129,7 +130,7 @@ def main() -> int:
                 "answer": it.get("answer"),
                 "content": content,
                 "reasoning": reasoning,
-                "finish_reason": choice.get("finish_reason"),
+                "finish_reason": finish,
                 "usage": data.get("usage", {}),
                 "wall_s": time.time() - started,
                 "settings": {

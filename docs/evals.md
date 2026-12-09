@@ -128,6 +128,8 @@ finished within 1024.
 - `results/mtp-small-nospec.log` - no-spec baseline 63.6 t/s.
 - `results/vision150-small-top12.jsonl` - 131/150 (DocVQA 50/50, ChartQA 48/50, MMMU 33/50).
 - `results/vision150-small-top12.summary.json` - aggregated vision150 result.
+- 32k smoke: `reasoning:aime2025:1`, 10,590 completion tokens, 192 s, correct
+  (small point, local 20 GB GPU). The full 300-item confirm is still pending.
 
 ## Evidence scope
 
