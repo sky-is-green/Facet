@@ -8,7 +8,7 @@ Status: private. Not ready. This file is the gate list for the public flip.
 |---|---|---|---|---|
 | G1 | Engine build | **done:** CUDA build on RTX 4090 (24 GB, arch 89) passed with `LLAMA_BUILD_UI=OFF`, `LLAMA_USE_PREBUILT_UI=OFF`, `GGML_CUDA_NCCL=OFF`; 16k text **122 tok/s**; MTP **142.9 tok/s**, acceptance 0.474 on a short chat; 14.1 GB VRAM | — | 24 GB NVIDIA pod |
 | G2 | Vision | **done:** vision150 **131/150** (DocVQA 50/50, ChartQA 48/50, MMMU 33/50; 15 MMMU items hit the 1024 cap); full 27-block F16 mmproj (0.90 GB) uploaded to the private HF repo | — | local |
-| G4 | Docs/usability | **done:** names/runtime/vision/README/releases/docs/evals/card/SHA synced; card, SHA, eval, and mmproj uploaded to the private HF repo (commit `ba07747`) | final quickstart check | local |
+| G4 | Docs/usability | **done:** names/runtime/vision/README/releases/docs/evals/card/SHA synced; card, SHA, eval, and mmproj uploaded to the private HF repo (commit `17a0a3c`) | final quickstart check | local |
 | G5 | Public state | HF and GitHub private; the card links to private repos | engine/exporter public; the user’s explicit flip approval | user |
 
 Current: G1, G2, and G4 are closed in the private staging repos. Only G5
