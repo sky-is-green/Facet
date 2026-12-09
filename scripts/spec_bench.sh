@@ -7,15 +7,17 @@ NMAX=${3:-3}
 NP=${4:-128}
 PORT=${PORT:-1241}
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BIN=${BIN:-$ROOT/loom-llama.cpp-qwen4/build-hip-qwen4/bin/llama-server}
-TABLE=${TABLE:-$ROOT/models-qwen4/Facet-Qwen4-35B-A4B-table-PLE.gguf}
-[ -x "$BIN" ] || { echo "llama-server not found; set BIN=/path/to/llama-server" >&2; exit 2; }
-[ -f "$TABLE" ] || { echo "PLE table not found; set TABLE=/path/to/ple-table.gguf" >&2; exit 2; }
+: "${BIN:?set BIN=/path/to/llama-server}"
+if [ "${NO_PLE:-0}" != "1" ]; then : "${TABLE:?set TABLE=/path/to/ple-table.gguf}"; fi
+[ -x "$BIN" ] || { echo "llama-server not found: $BIN" >&2; exit 2; }
+if [ "${NO_PLE:-0}" != "1" ]; then
+  [ -f "$TABLE" ] || { echo "PLE table not found: $TABLE" >&2; exit 2; }
+fi
 LOG=$ROOT/results/spec-${TAG}-n${NMAX}-${NP}.log
 OUT=$ROOT/results/spec-${TAG}-n${NMAX}-${NP}.json
 PROMPT=${PROMPT:-'Write a detailed explanation of how a modern compiler optimizes a loop nest. Cover dependence analysis, tiling, vectorization, and the trade-offs between register pressure and parallelism.'}
 
-export HIP_VISIBLE_DEVICES=1
+export HIP_VISIBLE_DEVICES=${HIP_VISIBLE_DEVICES:-1}
 PLE_ARG=()
 if [ "${NO_PLE:-0}" != "1" ]; then PLE_ARG=(--ple "$TABLE"); fi
 "$BIN" -m "$MODEL" "${PLE_ARG[@]}" -c 4096 -np 1 --host 127.0.0.1 --port "$PORT" \

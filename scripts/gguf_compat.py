@@ -2,7 +2,6 @@
 
 Public checkouts do not contain the development engine tree, so `import gguf`
 should come from the environment (`pip install gguf`) or from `GGUF_PY`.
-The legacy local layout is still tried last.
 """
 from __future__ import annotations
 
@@ -26,7 +25,6 @@ def load_gguf():
     candidates += [
         root / "gguf-py",
         root / "llama.cpp" / "gguf-py",
-        root / "loom-llama.cpp-qwen4" / "gguf-py",
     ]
     for candidate in candidates:
         if (candidate / "gguf").is_dir():

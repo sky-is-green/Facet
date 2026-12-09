@@ -1,7 +1,4 @@
 *.gguf
-models-qwen4/
-scion-llama.cpp-qwen4/
-loom-llama.cpp-qwen4/
 __pycache__/
 *.pyc
 .venv/

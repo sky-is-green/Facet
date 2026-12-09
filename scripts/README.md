@@ -15,9 +15,7 @@ also accept it explicitly:
 export GGUF_PY=/path/to/llama.cpp/gguf-py
 ```
 
-Without either, the GGUF scripts exit with a short message. The old local
-`loom-llama.cpp-qwen4/gguf-py` layout is still tried as a fallback, but it is
-not part of this repository.
+Without either, the GGUF scripts exit with a short message.
 
 ## GGUF tools
 
