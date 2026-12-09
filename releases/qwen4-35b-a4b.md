@@ -86,7 +86,7 @@ robust draft depth; n=3 is about 8% faster on formulaic math and worse on code.
 
 Totals: 26.46 GB (quality), 24.31 GB (small), including the table and projector.
 
-HF (private):
+HF:
 [SkyIsNotGreen/Facet-Qwen4-35B-A4B](https://huggingface.co/SkyIsNotGreen/Facet-Qwen4-35B-A4B)
 
 The method, maps, scripts, eval set, and raw logs are in this repository. The
