@@ -1,0 +1,51 @@
+# Evaluation evidence
+
+Both points use the private engine and
+`Facet-Qwen4-35B-A4B-PLE-Q4G128.gguf` (`--ple`). The release default is 12
+experts/token (`--override-kv qwen4exp.expert_used_count=int:12`).
+
+## AIME/HMMT 30-item screen
+
+The first 30 items of the frozen reasoning family (25 AIME 2025 + 5 HMMT
+2024), thinking high, temperature 1.0, 16k cap.
+
+| file | point | experts | correct |
+|---|---|---|---:|
+| `aime30-quality-top8.jsonl` | quality | top-8 | 19/30 |
+| `aime30-quality-top12.jsonl` | quality | top-12 | 19/30 |
+| `aime30-small-top8.jsonl` | small | top-8 | 14/30 |
+| `aime30-small-top12.jsonl` | small | top-12 | 20/30 |
+| `aime30-small-k8-16.jsonl` | small | per-layer 8/16 | 18/30 |
+
+## HellaSwag
+
+| file | point | experts | accuracy |
+|---|---|---|---:|
+| `hs-quality-top12.log` | quality | top-12 | 81.3% |
+| `hs-small-top12.log` | small | top-12 | 80.7% |
+
+1000 tasks, `--hellaswag`.
+
+## MTP
+
+| file | point | head | n | acceptance | wall |
+|---|---|---|---:|---:|---:|
+| `mtp-compiler-n2.log` | quality | F16 | 2 | 0.686 | 5.40 s / 512 |
+| `mtp-compiler-n3.log` | quality | F16 | 3 | 0.580 | 5.47 s / 512 |
+| `mtp-small-q8-top12.log` | small | Q8 | 2 | 0.628 | 5.99 s / 512 |
+
+Fixed 36-token compiler prompt, 512 completion tokens, greedy.
+
+## PPL
+
+| file | point | experts | PPL 200x512 |
+|---|---|---|---:|
+| `wikitext-200x512.log` | quality | top-8 | 8.9543 |
+| (see model card) | quality | top-12 | 8.4371 |
+| (see model card) | small | top-12 | 8.6939 |
+
+`llama-perplexity` on wikitext-2 train, `-c 512 -b 512`, 200 chunks.
+
+The 30-item screen is directional; the full 300-item/32k confirm set has not
+been run. A one-item difference is noise. AIME runs use temperature 1.0 and no
+fixed seed.

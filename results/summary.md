@@ -18,8 +18,8 @@ the full confirm set has not been run.
 
 | log | model | experts | accuracy |
 |---|---|---|---:|
-| `hs-top12.log` | quality IQ2_S/IQ3_XXS | top-12 | 81.3% |
-| `hs-squeeze-top12.log` | small IQ2_XS/IQ2_S | top-12 | 80.7% |
+| `hs-quality-top12.log` | quality IQ2_S/IQ3_XXS | top-12 | 81.3% |
+| `hs-small-top12.log` | small IQ2_XS/IQ2_S | top-12 | 80.7% |
 
 1000 tasks, `--hellaswag`, `-c 512`.
 
