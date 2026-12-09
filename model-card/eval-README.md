@@ -1,8 +1,10 @@
 # Evaluation evidence
 
-Both points use the patched engine and
-`Facet-Qwen4-35B-A4B-table-PLE.gguf` (`--ple`). The release metadata is baked
-at 12 experts/token (A4B); `--override-kv qwen4exp.expert_used_count=int:8`
+Both points use the patched
+[loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp) engine
+([`loom-v1.0.0`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0))
+and `Facet-Qwen4-35B-A4B-table-PLE.gguf` (`--ple`). The release metadata is
+baked at 12 experts/token (A4B); `--override-kv qwen4exp.expert_used_count=int:8`
 selects the A3B speed point.
 
 On the HF package these files live under `eval/`; in the repository they live
