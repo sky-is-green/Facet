@@ -6,8 +6,10 @@ import argparse
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scion-llama.cpp-qwen4" / "gguf-py"))
-import gguf  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gguf_compat import load_gguf  # noqa: E402
+
+gguf = load_gguf()
 
 
 def parse_spec(spec: str, n: int) -> list[int]:
@@ -25,6 +27,7 @@ def main() -> None:
     ap.add_argument("--base", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--k", required=True, help="K:layers,K:layers,...")
+    ap.add_argument("--name", default=None, help="override general.name")
     args = ap.parse_args()
 
     src = gguf.GGUFReader(args.base)
@@ -37,8 +40,12 @@ def main() -> None:
             continue
         if key == "qwen4exp.expert_used_count":
             continue
+        if key == "general.name" and args.name:
+            continue
         sub = f.types[1] if len(f.types) > 1 else None
         w.add_key_value(key, f.contents(), f.types[0], sub)
+    if args.name:
+        w.add_key_value("general.name", args.name, gguf.GGUFValueType.STRING)
     w.add_key_value("qwen4exp.expert_used_count", ks, gguf.GGUFValueType.ARRAY, gguf.GGUFValueType.UINT32)
     for t in src.tensors:
         if t.tensor_type in (gguf.GGMLQuantizationType.F32, gguf.GGMLQuantizationType.F16):

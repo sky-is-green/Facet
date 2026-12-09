@@ -22,12 +22,14 @@ The answer: yes on total size, at IQ2_S-class PPL, and the smaller body needs
    Top-8 collapses to 14/30 AIME; top-12 gives 20/30, PPL 8.6939, HS 80.7%.
    The small experts need the extra active set.
 5. **MTP.** The official 2026-12-08 head at F16 is the quality point (0.686
-   acceptance, 5.40 s / 512). The head is quantization-sensitive; Q8 loses
+   acceptance at top-8, 5.40 s / 512; 0.652 at the baked top-12, 6.07 s / 512).
+   The head is quantization-sensitive; Q8 loses
    about 0.10 on the quality body. On the small body Q8 is at least as good as
    F16 within noise and saves 0.81 GB, so Q8 ships there. MTP is 1.34-1.37x
    over no-spec on the small body.
 6. **Decision layer.** The judge-prompt head catches 8/10 errors at AUC 0.860
-   on the small body. The question-only k-controller does not work (AUC 0.473
+   on the small body (internal experiment; no artifact in this release). The
+   question-only k-controller does not work (AUC 0.473
    for top-8); the top-8/top-12 sets are nested and an oracle policy tops out
    at 21/30, one item over fixed top-12. Routing between 8 and 12 is closed.
 7. **Loops.** The loop engine and per-pass k work. An always-on loop is PPL

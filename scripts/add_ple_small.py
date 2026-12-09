@@ -11,8 +11,10 @@ import argparse
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scion-llama.cpp-qwen4" / "gguf-py"))
-import gguf  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gguf_compat import load_gguf  # noqa: E402
+
+gguf = load_gguf()
 
 
 def main() -> None:

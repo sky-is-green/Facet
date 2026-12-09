@@ -17,7 +17,6 @@ tags:
 - ngram
 - quantized
 - facet
-- private-staging
 - iq2_s
 - iq3_xxs
 - iq2_xs
@@ -25,10 +24,10 @@ tags:
 - a4b
 ---
 
-# Facet-Qwen4-35B-A4B (private staging)
+# Facet-Qwen4-35B-A4B
 
-> **Status: PRIVATE, PRE-RELEASE. Hard-task evidence is a 30-item AIME screen,
-> not the full confirm set. Do not redistribute.**
+> **Status: public release. Hard-task evidence is a 30-item AIME screen, not
+> the full confirm set.**
 
 Facet is the **non-ternary imatrix quantization** family for Qwen4 MoE. Scion
 is the ternary family (ternary experts plus trained corrections); this release
@@ -36,8 +35,8 @@ does not use a ternary codec.
 
 Two points share one 10.56 GB PLE table. The release default is **12
 experts/token** (A4B, about 4B active; +0.503B expert params over the base
-top-8). The GGUF metadata is the base top-8; the runtime command below applies
-the top-12 override.
+top-8). The GGUF metadata is baked at top-12; use the override below for the
+A3B speed point.
 
 ## Files
 
@@ -74,15 +73,16 @@ expert params total.
 | PLE table | Q4_G128 (full) | Q4_G128 (full) |
 
 The MTP block is the official Qwen4 2026-12-08 head. The head is strongly
-quantization-sensitive: F16 0.686 acceptance on the quality body, Q8_0 0.585.
-On the small body Q8 is at least as good as F16 within noise and saves 0.81 GB.
+quantization-sensitive: F16 0.686 acceptance at top-8 (0.652 at the baked
+top-12), Q8_0 0.585. On the small body Q8 is at least as good as F16 within
+noise and saves 0.81 GB.
 
 ## Benchmarks
 
 | point | experts | PPL 200x512 | HS1000 | AIME-30 | MTP n=2 |
 |---|---|---:|---:|---:|---:|
 | quality | top-8 | 8.9543 | 79.7% | 19/30 | 0.686 |
-| quality | **top-12** | **8.4371** | **81.3%** | 19/30 | not run |
+| quality | **top-12** | **8.4371** | **81.3%** | 19/30 | 0.652 |
 | quality | top-16 | 8.4393 | - | - | - |
 | small | top-8 | 9.3012 | - | 14/30 | 0.575 |
 | small | **top-12** | 8.6939 | 80.7% | **20/30** | 0.628 |
@@ -92,6 +92,10 @@ The small body is much more sensitive to the expert count: top-8 gives 14/30,
 top-12 gives 20/30. The per-layer 8/16 schedule (8 experts on the first 20
 layers, 16 on the last 20) buys PPL and MTP acceptance at the same average
 count, but loses AIME items, so it is an efficiency option, not the default.
+
+Quality MTP at the baked top-12 is 0.652 (6.07 s / 512 tokens); the top-8
+override measured 0.686 (5.40 s / 512). Top-12 trades a little draft speed for
+the quality point.
 
 The AIME screen is 25 AIME 2025 plus 5 HMMT 2024, thinking high, temperature
 1.0, 16k cap. It is directional; the full 300-item/32k confirm set has not been
@@ -107,8 +111,9 @@ fork (branch `mtp/qwen4-35b` plus `patches/engine-facet.patch`):
   -m Facet-Qwen4-35B-A4B-IQ2XS-IQ2S-Q6-PLE-MTP-Q8.gguf \
   --ple Facet-Qwen4-35B-A4B-PLE-Q4G128.gguf \
   -c 16384 -ngl 99 -fa on \
-  --override-kv qwen4exp.expert_used_count=int:12 \
   --spec-type draft-mtp --spec-draft-n-max 2
+# metadata is baked at top-12; for the A3B speed point add:
+#   --override-kv qwen4exp.expert_used_count=int:8
 ```
 
 The quality point uses the IQ2S/IQ3XXS body and the F16 MTP head. `n=2` is the
@@ -118,23 +123,21 @@ robust draft depth; n=3 is about 8% faster on formulaic math and worse on code.
 
 Method, engine patch, tensor maps, eval set, and raw results:
 
-- https://github.com/sky-is-green/Facet (private)
+- https://github.com/sky-is-green/Facet
 
 ## Known limits
 
 - **Text only.** No vision mmproj.
-- **Private staging.** Not a public release; do not redistribute.
 - **Screen, not confirm.** 30 items at 16k, not the full confirm set.
-- **Top-12 override.** The file metadata is top-8; the A4B default needs the
-  `--override-kv` flag.
+- **Top-12 baked.** The file metadata is top-12; top-8 is a runtime override.
 - **Separate table.** The PLE table is a second file and must stay on host/SSD.
-- **Private runtime.** The Qwen4 fork is not upstream.
+- **Patched runtime.** The Qwen4 fork is not upstream; use the patched build.
 
 ## Provenance
 
 - Base: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B),
   FP8 weights from `Qwen/Qwen4-35B-A3B-FP8`. Apache-2.0.
 - Engine: `sky-is-green/scion-llama.cpp` (llama.cpp fork, MIT).
-- Exporter and training tools: `sky-is-green/scion` (private).
+- Exporter and training tools: [`sky-is-green/scion`](https://github.com/sky-is-green/scion).
 
 See `NOTICE` for attribution and `LICENSE` for the license.

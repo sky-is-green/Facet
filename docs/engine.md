@@ -46,15 +46,15 @@ The Qwen4 architecture is not in mainline llama.cpp. Use the fork.
   -m Facet-Qwen4-35B-A4B-IQ2XS-IQ2S-Q6-PLE-MTP-Q8.gguf \
   --ple Facet-Qwen4-35B-A4B-PLE-Q4G128.gguf \
   -c 16384 -ngl 99 -fa on \
-  --override-kv qwen4exp.expert_used_count=int:12 \
   --spec-type draft-mtp --spec-draft-n-max 2
+# for A3B speed: --override-kv qwen4exp.expert_used_count=int:8
 ```
 
 - `--ple` loads the separate 10.56 GB table. Keep it on host/SSD; it is not
   GPU-resident.
-- `--override-kv qwen4exp.expert_used_count=int:12` is the A4B default. The
-  file metadata is the base top-8; omit the override for A3B, use `int:16`
-  for A5B.
+- The release files are baked at 12 experts/token (A4B). Use
+  `--override-kv qwen4exp.expert_used_count=int:8` for the A3B speed point and
+  `int:16` for A5B.
 - `--spec-type draft-mtp` uses the in-file MTP block. `--spec-draft-n-max 2`
   is the default; n=3 is content-dependent.
 - `-fa on` is required for the long-context memory profile.

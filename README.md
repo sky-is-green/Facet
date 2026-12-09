@@ -9,12 +9,14 @@ actually moves hard-task accuracy. Measure the whole package, not just PPL.
 
 ## Packages
 
-| package | base | body | table | PPL 200x512 | HS1000 | AIME-30 | MTP n=2 |
+| package | base | body (small / quality) | table | PPL 200x512 | HS1000 | AIME-30 | MTP n=2 (top-12) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| [Qwen4-35B-A4B](releases/qwen4-35b-a4b.md) | Qwen4-35B-A3B | 12.85 / 15.00 GB | 10.56 GB | 8.6939 / 8.4371 | 80.7 / 81.3% | 20/30 / 19/30 | 0.628 / 0.686 |
+| [Qwen4-35B-A4B](releases/qwen4-35b-a4b.md) | Qwen4-35B-A3B | 12.85 / 15.00 GB | 10.56 GB | 8.6939 / 8.4371 | 80.7 / 81.3% | 20/30 / 19/30 | 0.628 / 0.652 |
 
 The first package is the small/quality pair for Qwen4-35B-A3B. Both points share
-one table. The release default is 12 experts/token (A4B).
+one table. The release default is 12 experts/token (A4B), baked into the GGUF
+metadata; top-8 is a runtime override for the A3B speed point (quality MTP is
+0.686 at top-8).
 
 ## What "smallest and most intelligent" means
 
@@ -53,8 +55,8 @@ one table. The release default is 12 experts/token (A4B).
 
 ## Status
 
-Private during development. Apache-2.0. The model cards live on HF; this
-repository is the method and reproduction record. See `LICENSE` and `NOTICE`.
+Public release. Apache-2.0. The model cards live on HF; this repository is the
+method and reproduction record. See `LICENSE` and `NOTICE`.
 
 - HF package: https://huggingface.co/SkyIsNotGreen/Facet-Qwen4-35B-A4B
 - Engine: https://github.com/sky-is-green/scion-llama.cpp (shared code; the

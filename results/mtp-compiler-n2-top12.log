@@ -1,0 +1,23 @@
+0.00.017.505 I srv  llama_server: initializing ...
+0.00.017.512 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.017.785 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.019.496 I srv    load_model: loading model 'Facet-Qwen4-35B-A4B-IQ2S-IQ3XXS-Q6-MTP-F16.gguf'
+0.04.071.751 I cmn          init: llama threadpool init, n_threads = 8
+0.04.260.288 I common_speculative_init_result: creating MTP draft context against the target model 'Facet-Qwen4-35B-A4B-IQ2S-IQ3XXS-Q6-MTP-F16.gguf'
+0.04.271.240 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.04.271.264 E gguf_init_from_file: failed to open GGUF file '' (No such file or directory)
+0.04.303.963 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.04.303.993 I srv  server_run_i: model loaded
+0.04.303.997 I srv  server_on_li: listening on http://127.0.0.1:1241
+0.05.059.337 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.05.059.360 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.08.511.840 I slot print_timing: id  0 | task 0 | n_gen =    257, tg =  84.91 t/s, tg_3s =  85.24 t/s
+0.11.513.858 I slot print_timing: id  0 | task 0 | n_gen =    508, tg =  84.26 t/s, tg_3s =  83.61 t/s
+0.11.569.596 I slot print_timing: id  0 | task 0 | prompt eval time =     437.56 ms /    36 tokens (   12.15 ms per token,    82.27 tokens per second)
+0.11.569.598 I slot print_timing: id  0 | task 0 |        eval time =    6072.65 ms /   512 tokens (   11.88 ms per token,    84.15 tokens per second)
+0.11.569.599 I slot print_timing: id  0 | task 0 |       total time =    6510.21 ms /   548 tokens
+0.11.569.602 I slot print_timing: id  0 | task 0 |    graphs reused =        217
+0.11.569.602 I slot print_timing: id  0 | task 0 |   graph reallocs =          4    /     0        (same size) / (changed size)
+0.11.569.604 I slot print_timing: id  0 | task 0 | draft acceptance = 0.65237 (  289 accepted /   443 generated), mean len =  2.30
+0.11.569.629 I slot      release: id  0 | task 0 | stop processing: n_tokens = 547, truncated = 0
+0.11.571.027 I srv    operator(): operator(): cleaning up before exit...

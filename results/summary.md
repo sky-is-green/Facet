@@ -18,6 +18,7 @@ the full confirm set has not been run.
 
 | log | model | experts | accuracy |
 |---|---|---|---:|
+| `hellaswag1000.log` | quality IQ2_S/IQ3_XXS | top-8 | 79.7% |
 | `hs-quality-top12.log` | quality IQ2_S/IQ3_XXS | top-12 | 81.3% |
 | `hs-small-top12.log` | small IQ2_XS/IQ2_S | top-12 | 80.7% |
 
@@ -31,7 +32,9 @@ the full confirm set has not been run.
 | `mtp-small-q8-top12.log` | small | Q8 | 2 | 0.628 | 5.99 s / 512 |
 | `mtp-small-q8-k8-16.log` | small | Q8 | 2 | 0.674 | 5.88 s / 512 |
 | `mtp-small-f16-top8.log` | small | F16 | 2 | 0.543 | 6.28 s / 512 |
-| HF `eval/mtp-compiler-n2.log` | quality | F16 | 2 | 0.686 | 5.40 s / 512 |
+| `mtp-compiler-n2.log` | quality | F16 | 2 | 0.686 | 5.40 s / 512 (top-8) |
+| `mtp-compiler-n2-top12.log` | quality | F16 | 2 | 0.652 | 6.07 s / 512 (top-12) |
+| `mtp-compiler-n3.log` | quality | F16 | 3 | 0.580 | 5.47 s / 512 (top-8) |
 
 Fixed 36-token compiler prompt, 512 completion tokens, greedy. The no-spec
 small baseline is 63.6 t/s (`mtp-small-nospec.log`); Q8 top-8 is 87.2 t/s
@@ -41,7 +44,7 @@ small baseline is 63.6 t/s (`mtp-small-nospec.log`); Q8 top-8 is 87.2 t/s
 
 | model | experts | PPL 200x512 | log |
 |---|---|---:|---|
-| quality | top-8 | 8.9543 | `wikitext-200x512.log` (HF) |
+| quality | top-8 | 8.9543 | `wikitext-200x512.log` |
 | quality | top-12 | **8.4371** | `ppl-quality-top12.log` |
 | quality | top-16 | 8.4393 | - |
 | quality | per-layer 8/16 | 8.3840 | - |
@@ -60,7 +63,7 @@ See `docs/evals.md`. The short version:
 # PPL
 llama-perplexity -m <body> --ple <table> -f corpora/wikitext2-train.txt \
   -c 512 -b 512 -ub 512 --chunks 200 \
-  --override-kv qwen4exp.expert_used_count=int:12
+  --override-kv qwen4exp.expert_used_count=int:8   # A3B A/B; release is baked at 12
 
 # AIME
 python scripts/qwen4-hard-eval.py --url <server>/v1/chat/completions \

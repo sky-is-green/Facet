@@ -1,13 +1,14 @@
 # Method
 
 This is the exact recipe for the two Facet points. Paths are placeholders:
-`<engine>` is the patched `scion-llama.cpp` checkout, `<scion>` is the private
-exporter repository, `<work>` is a scratch directory.
+`<engine>` is the patched `scion-llama.cpp` checkout, `<scion>` is a checkout of
+the public [`sky-is-green/scion`](https://github.com/sky-is-green/scion)
+repository, `<work>` is a scratch directory.
 
 ## 0. Base and tools
 
 - Base weights: `Qwen/Qwen4-35B-A3B-FP8` (Apache-2.0).
-- Exporter: `<scion>/qwen 3.8/moe/qwen4exp_export.py` (private).
+- Exporter: `<scion>/qwen 3.8/moe/qwen4exp_export.py`.
 - Engine: `sky-is-green/scion-llama.cpp`, branch `mtp/qwen4-35b`, plus
   `patches/engine-facet.patch` (see `docs/engine.md`).
 - The exporter needs the full PLE table shards in the model directory.
@@ -119,16 +120,19 @@ The tool appends the 32 `blk.40.*` tensors, sets `block_count=41` and
 (`compress_ratios` gets the MTP entry, 4). For the older fused hc layout, use
 `splice_mtp_fused.py` instead.
 
-The official head is strongly quantization-sensitive: F16 0.686 acceptance,
-Q8_0 0.585 on the quality body. On the small body the ordering flips within
+The official head is strongly quantization-sensitive: F16 0.686 acceptance at
+top-8 (0.652 at the baked top-12), Q8_0 0.585 on the quality body. On the small
+body the ordering flips within
 noise (Q8 0.575 vs F16 0.543 at top-8), so Q8 is the size choice there.
 
 ## 6. Top-k and per-layer k
 
-The GGUF metadata is the base top-8. The release default is 12 experts/token:
+The release GGUF metadata is baked at 12 experts/token (A4B). The runtime
+override is still useful for A/B runs:
 
 ```bash
---override-kv qwen4exp.expert_used_count=int:12
+--override-kv qwen4exp.expert_used_count=int:8    # A3B speed
+--override-kv qwen4exp.expert_used_count=int:16   # A5B
 ```
 
 A per-layer schedule is baked into the metadata with `set_layer_k.py`. The
@@ -141,8 +145,9 @@ python scripts/set_layer_k.py \
   --k 8:20,16:21        # 41 blocks: 20 early + 20 late + MTP
 ```
 
-The same tool writes a uniform array (`--k 12:41`) if a file-level A4B default
-is wanted. The per-layer 8/16 point measured PPL 8.5844 (small) and 8.3840
+The release bodies use a uniform array (`--k 12:41`) to bake the A4B default;
+`--name` also replaces the stale `general.name` string. The per-layer 8/16
+point measured PPL 8.5844 (small) and 8.3840
 (quality) but AIME 18/30, so it is not the release default.
 
 ## 7. Release mixes
@@ -161,5 +166,5 @@ is wanted. The per-layer 8/16 point measured PPL 8.5844 (small) and 8.3840
 
 - Body sizes: 15.00 GB (quality), 12.85 GB (small), 10.56 GB table.
 - `llama-perplexity` 20x512 smoke, then 200x512.
-- `llama-server` with `--ple`, top-12 override, and `--spec-type draft-mtp`.
+- `llama-server` with `--ple`, baked top-12, and `--spec-type draft-mtp`.
 - SHA256 sums in the HF repo.

@@ -1,8 +1,12 @@
 # Evaluation evidence
 
-Both points use the private engine and
-`Facet-Qwen4-35B-A4B-PLE-Q4G128.gguf` (`--ple`). The release default is 12
-experts/token (`--override-kv qwen4exp.expert_used_count=int:12`).
+Both points use the patched engine and
+`Facet-Qwen4-35B-A4B-PLE-Q4G128.gguf` (`--ple`). The release metadata is baked
+at 12 experts/token (A4B); `--override-kv qwen4exp.expert_used_count=int:8`
+selects the A3B speed point.
+
+On the HF package these files live under `eval/`; in the repository they live
+under `results/`.
 
 ## AIME/HMMT 30-item screen
 
@@ -21,6 +25,7 @@ The first 30 items of the frozen reasoning family (25 AIME 2025 + 5 HMMT
 
 | file | point | experts | accuracy |
 |---|---|---|---:|
+| `hellaswag1000.log` | quality | top-8 | 79.7% |
 | `hs-quality-top12.log` | quality | top-12 | 81.3% |
 | `hs-small-top12.log` | small | top-12 | 80.7% |
 
@@ -30,6 +35,7 @@ The first 30 items of the frozen reasoning family (25 AIME 2025 + 5 HMMT
 
 | file | point | head | n | acceptance | wall |
 |---|---|---|---:|---:|---:|
+| `mtp-compiler-n2-top12.log` | quality | F16 | 2 | 0.652 | 6.07 s / 512 |
 | `mtp-compiler-n2.log` | quality | F16 | 2 | 0.686 | 5.40 s / 512 |
 | `mtp-compiler-n3.log` | quality | F16 | 3 | 0.580 | 5.47 s / 512 |
 | `mtp-small-q8-top8.log` | small | Q8 | 2 | 0.575 | 5.86 s / 512 |
