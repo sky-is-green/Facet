@@ -34,6 +34,8 @@ not part of this repository.
 
 - `qwen4-hard-eval.py` — run the frozen reasoning/coding/tools family against
   an OpenAI-compatible server.
+- `vision150_eval.py` — run the frozen DocVQA/ChartQA/MMMU set against a
+  `llama-server` with `--mmproj`; writes per-item JSONL and a summary.
 - `spec_bench.sh` — fixed-prompt MTP A/B. The local defaults point at the
   development tree; on a clean checkout set the paths explicitly:
 

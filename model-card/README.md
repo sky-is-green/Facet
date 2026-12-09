@@ -24,21 +24,26 @@ tags:
 - q8_0
 - mtp
 - a4b
+- vision
+- multimodal
 ---
 
 # Facet-Qwen4-35B-A4B
 
-> **Status: public release. Hard-task evidence is the 30-item AIME screen; the
-> full 300-item/32k confirm set is a separate run.**
+> **Status: pre-release, private. Not published.** The public flip is gated by
+> the CUDA engine build, the vision150 run, the full 300-item/32k confirm set,
+> and the docs/quickstart sync. Hard-task evidence here is the 30-item AIME
+> screen; the full confirm set is a separate run.
 
 Facet is an **importance-aware imatrix quantization** family for Qwen4 MoE.
-This package uses per-group IQ2/IQ3 expert quantization, a Q6_K body, and the
-official MTP head, with the full PLE table as a separate host shard.
+This package uses per-group IQ2/IQ3 expert quantization, a Q6_K body, the
+official MTP head, the full PLE table as a separate host shard, and the full
+F16 vision tower as a separate projector.
 
-Two points share one 10.56 GB PLE table. The release default is **12
-experts/token** (A4B, about 4B active; +0.503B expert params over the base
-top-8). The GGUF metadata is baked at top-12; use the override below for the
-A3B speed point.
+Two points share one 10.56 GB PLE table and one 0.90 GB vision projector. The
+release default is **12 experts/token** (A4B, about 4B active; +0.503B expert
+params over the base top-8). The GGUF metadata is baked at top-12; use the
+override below for the A3B speed point.
 
 ## Files
 
@@ -47,16 +52,19 @@ A3B speed point.
 | `Facet-Qwen4-35B-A4B-quality-IQ2_S-IQ3_XXS.gguf` | 15.00 GB | quality body, Q6_K + F16 MTP |
 | `Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf` | 12.85 GB | small body, Q6_K + Q8 MTP |
 | `Facet-Qwen4-35B-A4B-table-PLE.gguf` | 10.56 GB | full PLE n-gram table |
+| `Facet-Qwen4-35B-A4B-mmproj-F16.gguf` | 0.90 GB | full 27-block vision tower |
 
-Totals: 25.56 GB (quality), 23.41 GB (small), including the table. The table
-stays on host/SSD and is loaded with `--ple`.
+Totals: 26.46 GB (quality), 24.31 GB (small), including the table and
+projector. The table stays on host/SSD and is loaded with `--ple`; the
+projector is loaded with `--mmproj`.
 
-Download the small point and its table:
+Download the small point, its table, and the projector:
 
 ```bash
 hf download SkyIsNotGreen/Facet-Qwen4-35B-A4B \
   --include 'Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf' \
   --include 'Facet-Qwen4-35B-A4B-table-PLE.gguf' \
+  --include 'Facet-Qwen4-35B-A4B-mmproj-F16.gguf' \
   --local-dir .
 ```
 
@@ -88,6 +96,7 @@ expert params total.
 | token embd / head | Q5_K | Q5_K |
 | MTP | F16 | Q8_0 |
 | PLE table | Q4_0_G128 (full) | Q4_0_G128 (full) |
+| vision | F16 mmproj (full 27 blocks) | F16 mmproj (full 27 blocks) |
 
 The MTP block is the official Qwen4 2026-12-08 head. The head is strongly
 quantization-sensitive: F16 0.686 acceptance at top-8 (0.652 at the baked
@@ -114,21 +123,36 @@ Quality MTP at the baked top-12 is 0.652 (6.07 s / 512 tokens); the top-8
 override measured 0.686 (5.40 s / 512). Top-12 trades a little draft speed for
 the quality point.
 
+### Vision150
+
+| point | DocVQA | ChartQA | MMMU | all |
+|---|---:|---:|---:|---:|
+| small, top-12 | 50/50 | 48/50 | 33/50 | **131/150 (87.3%)** |
+
+The frozen set is 50 DocVQA + 50 ChartQA + 50 MMMU. DocVQA uses ANLS >= 0.5,
+ChartQA 5% numeric relaxation or normalized exact, MMMU the option letter. The
+run uses the F16 mmproj, temperature 0, thinking high, 1024 completion tokens
+(MMMU raised from the frozen 64-token cap; this model reasons before the
+letter). 15/50 MMMU items hit the 1024 cap and are counted as misses; raise the
+cap for longer reasoning.
+
 ## Runtime
 
 Current llama.cpp has Qwen4 architecture support. This package uses our
 `Q4_0_G128` PLE-table type (not in mainline) and the fork's
-top-k/per-layer-k/MTP controls, so use a build with those. The release was
-validated on `sky-is-green/scion-llama.cpp` at `mtp/qwen4-35b` plus
-`patches/engine-facet.patch`. The body and expert quant types are standard
-(IQ2/IQ3, Q6_K, Q5_K, Q8_0, F16).
+top-k/per-layer-k/MTP controls, so use a build with those. The local HIP build
+is validated on `sky-is-green/scion-llama.cpp` at `mtp/qwen4-35b` plus
+`patches/engine-facet.patch`; the CUDA build is a pre-release gate. The body
+and expert quant types are standard (IQ2/IQ3, Q6_K, Q5_K, Q8_0, F16).
 
 ```bash
 ./build-hip/bin/llama-server \
   -m Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf \
   --ple Facet-Qwen4-35B-A4B-table-PLE.gguf \
+  --mmproj Facet-Qwen4-35B-A4B-mmproj-F16.gguf \
   -c 16384 -ngl 99 -fa on \
   --spec-type draft-mtp --spec-draft-n-max 2
+# text only: drop --mmproj
 # A3B speed point:
 #   --override-kv qwen4exp.expert_used_count=int:8
 ```
@@ -139,26 +163,29 @@ code.
 
 ## Hardware
 
-- The 10.56 GB table stays on host RAM/SSD; the body fits a 20 GB GPU.
+- The 10.56 GB table stays on host RAM/SSD; the 0.90 GB projector loads
+  alongside the body; the body fits a 20 GB GPU.
 - 16k context residency is about 15.3 GB VRAM; the reference host has 30 GB
   RAM. 48-64 GB is comfortable for side-by-side work.
+- Vision adds the 0.90 GB projector; 8k context with one image fits the same
+  20 GB card.
 
 ## Requirements
 
 - A build with the Qwen4 architecture and the `Q4_0_G128` table type. Mainline
   Qwen4 support is present; the G128 table type and the top-k/MTP controls are
   fork features. `sky-is-green/scion-llama.cpp` at `mtp/qwen4-35b` plus the
-  patch is the validated build.
-- The 10.56 GB PLE table on host/SSD; the body on a 20 GB GPU.
+  patch is the validated HIP build; the CUDA build is a pre-release gate.
+- The 10.56 GB PLE table on host/SSD; the 0.90 GB mmproj; the body on a 20 GB
+  GPU.
 - 16k context: about 15.3 GB VRAM; 48-64 GB host RAM is comfortable.
 
 ## Scope and evidence
 
-- Text-only package. The base model is multimodal; its vision tower is not
-  included in this release.
+- Vision is included as the full 27-block F16 mmproj, shared by both points.
 - Evidence: the 30-item AIME/HMMT screen (25 AIME 2025 + 5 HMMT 2024), 16k
-  cap; the 200x512 PPL, HS1000, and MTP benches. The full 300-item/32k
-  confirm set is a separate run.
+  cap; the 200x512 PPL, HS1000, MTP, and vision150 benches. The full
+  300-item/32k confirm set is a separate release gate and has not been run.
 
 ## Reproduction
 

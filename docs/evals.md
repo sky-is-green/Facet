@@ -26,10 +26,52 @@ python scripts/qwen4-hard-eval.py \
   --out results/aime30-small-top12.jsonl
 ```
 
+**Confirm.** 100 reasoning + 100 coding + 100 tools, 32k completion cap, same
+sampler. The coding set is `coding.jsonl.gz`; the harness handles it. The
+tools set needs a server with the tool schemas; see `eval/README.md`. This is
+release gate G3 and is not run yet.
+
+```bash
+# on a 32k-capable server
+python scripts/qwen4-hard-eval.py --family reasoning --max-tokens 32768 \
+  --concurrency 3 --temperature 1.0 --effort high --thinking on \
+  --out results/confirm-reasoning.jsonl
+python scripts/qwen4-hard-eval.py --family coding --max-tokens 32768 \
+  --concurrency 1 --temperature 1.0 --effort high --thinking on \
+  --out results/confirm-coding.jsonl
+python scripts/qwen4-hard-eval.py --family tools --max-tokens 16384 \
+  --concurrency 1 --temperature 1.0 --effort high --thinking on \
+  --out results/confirm-tools.jsonl
+```
+
 **MTP.** Fixed 36-token compiler prompt, 512 completion tokens, greedy,
 `--spec-type draft-mtp --spec-draft-n-max N`. Acceptance is read from the
 server log (`draft acceptance = ...`). Use `scripts/spec_bench.sh`; set `BIN`
 and `TABLE` if the build/table are not in the development tree.
+
+**Vision150.** The frozen `vision150` set (50 DocVQA, 50 ChartQA, 50 MMMU),
+one image per request, `llama-server --mmproj`, temperature 0, thinking high,
+1024 completion tokens. The frozen manifest caps MMMU at 64; this model
+reasons before the option letter, so the release run raises MMMU to 1024 and
+records the deviation. DocVQA uses ANLS >= 0.5; ChartQA uses 5% numeric
+relaxation or normalized exact; MMMU uses the option letter.
+
+```bash
+python scripts/vision150_eval.py \
+  --items eval/vision150/items.jsonl \
+  --images /path/to/vision150 \
+  --out results/vision150-small-top12.jsonl --max-tokens 1024
+```
+
+The server command:
+
+```bash
+./build-hip/bin/llama-server \
+  -m Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf \
+  --ple Facet-Qwen4-35B-A4B-table-PLE.gguf \
+  --mmproj Facet-Qwen4-35B-A4B-mmproj-F16.gguf \
+  -c 8192 -np 1 -ngl 99 -fa on --jinja --image-min-tokens 1024
+```
 
 ## Results
 
@@ -47,6 +89,19 @@ The small body is much more sensitive to the expert count than the quality
 body (14/30 at top-8 vs 20/30 at top-12). The per-layer 8/16 schedule buys PPL
 and MTP acceptance at the same average expert count, but loses AIME items
 (18/30), so it is an efficiency option, not the default.
+
+### Vision150
+
+| model | subset | correct | n | accuracy |
+|---|---|---|---:|---:|
+| small, top-12 | DocVQA | 50 | 50 | 100% |
+| small, top-12 | ChartQA | 48 | 50 | 96% |
+| small, top-12 | MMMU | 33 | 50 | 66% |
+| small, top-12 | **all** | **131** | **150** | **87.3%** |
+
+The MMMU run used a 1024-token answer budget; 15/50 MMMU items hit the cap and
+are counted as misses. Raise the cap for longer reasoning. DocVQA and ChartQA
+finished within 1024.
 
 ## Evidence
 
@@ -70,13 +125,18 @@ and MTP acceptance at the same average expert count, but loses AIME items
 - `results/mtp-small-q8-k8-16.log` - small Q8 per-layer 0.674.
 - `results/mtp-small-f16-top8.log` - small F16 0.543.
 - `results/mtp-small-nospec.log` - no-spec baseline 63.6 t/s.
+- `results/vision150-small-top12.jsonl` - 131/150 (DocVQA 50/50, ChartQA 48/50, MMMU 33/50).
+- `results/vision150-small-top12.summary.json` - aggregated vision150 result.
 
-## Caveats
+## Evidence scope
 
 - The 30-item screen is directional. It is not the full 300-item/32k confirm
-  set. A one-item difference is noise.
+  set. A one-item difference is noise. The full confirm is a release gate.
 - AIME runs use temperature 1.0 and no fixed seed; repeat runs move by about
   one item.
 - Quality MTP is 0.652 at the baked top-12 and 0.686 at the top-8 override.
 - The small MTP numbers are Q8. The F16 head was slightly worse on the small
   body (0.543 at top-8) and is not shipped there.
+- Vision150 uses the full F16 mmproj. The frozen manifest caps MMMU at 64;
+  the release run uses 1024 because this model reasons before the letter.
+  Images are not redistributed; see `eval/README.md` for sources and hashes.

@@ -3,8 +3,12 @@
 [Back to Facet](../README.md)
 
 The first Facet package: an own imatrix quantization of Qwen4-35B-A3B, with the
-full PLE table as a separate shard and the official MTP head. Two points share
-the table.
+full PLE table as a separate shard, the full F16 vision projector, and the
+official MTP head. Two points share the table and the projector.
+
+**Status: pre-release, private.** The public flip is gated by
+[`docs/release-gates.md`](../docs/release-gates.md); this page is the working
+release record, not a published announcement.
 
 | point | body | table | PPL 200x512 | HS1000 | AIME-30 | MTP n=2 |
 |---|---|---:|---:|---:|---:|---:|
@@ -18,7 +22,11 @@ per-layer 8/16 variant is an efficiency option (PPL 8.5844, AIME 18/30, MTP
 0.674), not the default.
 
 The AIME-30 screen is 25 AIME 2025 plus 5 HMMT 2024, thinking high, 16k cap,
-temperature 1.0. It is directional; the full confirm set has not been run.
+temperature 1.0. It is directional; the full 300-item/32k confirm set is a
+release gate and has not been run yet. Vision150 on the small point is
+131/150 (DocVQA 50/50, ChartQA 48/50, MMMU 33/50); the MMMU run uses a
+1024-token answer budget, and 15 items hit that cap. The protocol and result
+are in `docs/evals.md` and `results/summary.md`.
 
 ## Quickstart
 
@@ -28,19 +36,28 @@ git clone https://github.com/sky-is-green/scion-llama.cpp
 cd scion-llama.cpp
 git checkout mtp/qwen4-35b        # 41be8af16
 git apply ../Facet/patches/engine-facet.patch
-cmake -B build-hip -DGGML_HIP=ON -DCMAKE_BUILD_TYPE=Release
+cmake -B build-hip -DGGML_HIP=ON -DCMAKE_BUILD_TYPE=Release \
+  -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_CURL=OFF
 cmake --build build-hip -j
 
-# model + table from the HF package
-#   Facet-Qwen4-35B-A4B-IQ2XS-IQ2S-Q6-PLE-MTP-Q8.gguf
-#   Facet-Qwen4-35B-A4B-PLE-Q4G128.gguf
+# CUDA single-GPU build (set the arch from nvidia-smi)
+# cmake -B build-cuda -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=89 \
+#   -DCMAKE_BUILD_TYPE=Release -DLLAMA_BUILD_UI=OFF \
+#   -DLLAMA_USE_PREBUILT_UI=OFF -DGGML_CUDA_NCCL=OFF -DLLAMA_CURL=OFF
+# cmake --build build-cuda -j
+
+# model + table + vision projector from the HF package
+#   Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf
+#   Facet-Qwen4-35B-A4B-table-PLE.gguf
+#   Facet-Qwen4-35B-A4B-mmproj-F16.gguf
 
 # serve the small point at the baked A4B default
 ./build-hip/bin/llama-server \
-  -m Facet-Qwen4-35B-A4B-IQ2XS-IQ2S-Q6-PLE-MTP-Q8.gguf \
-  --ple Facet-Qwen4-35B-A4B-PLE-Q4G128.gguf \
+  -m Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf \
+  --ple Facet-Qwen4-35B-A4B-table-PLE.gguf \
   -c 16384 -ngl 99 -fa on \
   --spec-type draft-mtp --spec-draft-n-max 2
+# vision: add --mmproj Facet-Qwen4-35B-A4B-mmproj-F16.gguf
 # for A3B speed, add --override-kv qwen4exp.expert_used_count=int:8
 ```
 
@@ -49,11 +66,15 @@ robust draft depth; n=3 is about 8% faster on formulaic math and worse on code.
 
 ## Package files
 
-- `Facet-Qwen4-35B-A4B-IQ2S-IQ3XXS-Q6-MTP-F16.gguf` - 15.00 GB, quality body.
-- `Facet-Qwen4-35B-A4B-IQ2XS-IQ2S-Q6-PLE-MTP-Q8.gguf` - 12.85 GB, small body.
-- `Facet-Qwen4-35B-A4B-PLE-Q4G128.gguf` - 10.56 GB, full PLE table.
+- `Facet-Qwen4-35B-A4B-quality-IQ2_S-IQ3_XXS.gguf` - 15.00 GB, quality body.
+- `Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf` - 12.85 GB, small body.
+- `Facet-Qwen4-35B-A4B-table-PLE.gguf` - 10.56 GB, full PLE table.
+- `Facet-Qwen4-35B-A4B-mmproj-F16.gguf` - 0.90 GB, full 27-block vision tower.
 
-HF: https://huggingface.co/SkyIsNotGreen/Facet-Qwen4-35B-A4B
+Totals: 26.46 GB (quality), 24.31 GB (small), including the table and projector.
+
+HF (private): https://huggingface.co/SkyIsNotGreen/Facet-Qwen4-35B-A4B
 
 The method, maps, scripts, eval set, and raw logs are in this repository. The
-HF card carries the specs, file list, hashes, and benchmarks.
+HF card carries the specs, file list, hashes, and benchmarks. The vision150
+protocol and result are in `docs/evals.md`.

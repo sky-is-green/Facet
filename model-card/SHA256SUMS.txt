@@ -1,3 +1,4 @@
 3be306e50ea94a2bf2de58e6bdd9c380dc9a6908614128fc1354eb30bf9aee3f  Facet-Qwen4-35B-A4B-quality-IQ2_S-IQ3_XXS.gguf
 00e4cf025528a6201d67c52e153a46a6dd02c3938ede13a5af29deb7c2ee2226  Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf
 bd7342a32f3fd33c57c2a345cb9b665cc55ab7b37d47103358f3799fe984b9f5  Facet-Qwen4-35B-A4B-table-PLE.gguf
+6a38e6e292151eaf2bcad6d1a30c0fd2924fb7ca4d9e5f4b0a05340bf4104355  Facet-Qwen4-35B-A4B-mmproj-F16.gguf

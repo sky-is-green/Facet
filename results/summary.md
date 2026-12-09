@@ -12,7 +12,22 @@
 
 Count the `grade.correct` fields in each JSONL. The screen is 25 AIME 2025
 plus 5 HMMT 2024, 16k cap, thinking high, temperature 1.0. It is directional;
-the full confirm set has not been run.
+the full 300-item/32k confirm set is a release gate and has not been run.
+
+## Vision150
+
+| subset | correct | n | accuracy |
+|---|---:|---:|---:|
+| DocVQA | 50 | 50 | 100% |
+| ChartQA | 48 | 50 | 96% |
+| MMMU | 33 | 50 | 66% |
+| **all** | **131** | **150** | **87.3%** |
+
+Frozen 50 DocVQA + 50 ChartQA + 50 MMMU, F16 mmproj, temperature 0, thinking
+high, 1024 completion tokens (MMMU raised from the frozen 64 cap). Grading:
+ANLS >= 0.5 (DocVQA), 5% numeric or normalized exact (ChartQA), option letter
+(MMMU). 15/50 MMMU items hit the 1024 cap and are counted as misses; raise the
+cap for longer reasoning. Images are not redistributed; see `eval/README.md`.
 
 ## HellaSwag
 
@@ -73,4 +88,9 @@ python scripts/qwen4-hard-eval.py --url <server>/v1/chat/completions \
 
 # MTP
 scripts/spec_bench.sh <body> small-q8 2 512
+
+# Vision150 (server with --mmproj)
+python scripts/vision150_eval.py \
+  --items eval/vision150/items.jsonl --images /path/to/vision150 \
+  --out results/vision150-small-top12.jsonl --max-tokens 1024
 ```

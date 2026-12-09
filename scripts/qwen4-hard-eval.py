@@ -69,6 +69,8 @@ def main() -> int:
     args = ap.parse_args()
 
     items_path = Path(args.items) if args.items else EVAL / "qwen4-hard-v1" / f"{args.family}.jsonl"
+    if not items_path.exists() and items_path.with_suffix(".jsonl.gz").exists():
+        items_path = items_path.with_suffix(".jsonl.gz")
     if items_path.suffix == ".gz":
         import gzip
         rows = [json.loads(l) for l in gzip.open(items_path, "rt")]

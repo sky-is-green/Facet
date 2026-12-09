@@ -26,6 +26,9 @@ Third-party components and attributions:
 5. The MTP head is the official Qwen4 2026-12-08 head, re-exported at F16 and
    Q8_0.
 
+6. The vision projector is the base model's F16 vision tower (27 blocks),
+   re-exported as a separate mmproj shard. It is not ternary or IQ quantized.
+
 The IQ2/IQ3 imatrix quantization recipe, the tensor-type maps, the PLE shard
 layout, the top-k and per-layer-k controls, and the eval harness are original
 to this project. The PLE table is the full 160,003,584 x 128 n-gram table

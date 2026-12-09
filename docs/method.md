@@ -125,6 +125,22 @@ top-8 (0.652 at the baked top-12), Q8_0 0.585 on the quality body. On the small
 body the ordering flips within
 noise (Q8 0.575 vs F16 0.543 at top-8), so Q8 is the size choice there.
 
+## 5b. Vision projector
+
+The vision tower is a separate F16 mmproj shard. Export it from a model
+directory whose index retains `model.visual.*`; do not slice the 27-block
+tower.
+
+```bash
+python <engine>/convert_hf_to_gguf.py <work>/Qwen4-35B-A3B-FP8 \
+  --mmproj --outtype f16 \
+  --outfile <work>/mmproj-qwen4-35b-f16.gguf
+```
+
+The result is 858 MB and is shared by both points. It is not part of the
+ternary or IQ quantization. Test it with `llama-mtmd-cli` on one real image
+before the vision150 run.
+
 ## 6. Top-k and per-layer k
 
 The release GGUF metadata is baked at 12 experts/token (A4B). The runtime
@@ -161,10 +177,13 @@ point measured PPL 8.5844 (small) and 8.3840
 | token embd / head | Q5_K | Q5_K |
 | MTP | F16 | Q8_0 |
 | PLE table | Q4_G128 (full) | Q4_G128 (full) |
+| vision mmproj | F16 (27 blocks, 858 MB) | F16 (27 blocks, 858 MB) |
 
 ## 8. Verify
 
-- Body sizes: 15.00 GB (quality), 12.85 GB (small), 10.56 GB table.
+- Body sizes: 15.00 GB (quality), 12.85 GB (small), 10.56 GB table, 0.90 GB
+  mmproj.
 - `llama-perplexity` 20x512 smoke, then 200x512.
 - `llama-server` with `--ple`, baked top-12, and `--spec-type draft-mtp`.
+- `llama-mtmd-cli` with `--mmproj` on one real image, then vision150.
 - SHA256 sums in the HF repo.

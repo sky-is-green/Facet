@@ -22,33 +22,54 @@ The patch is required for the Facet release:
    applied to the physical core and the extra pass slots.
 4. **MTP + loop guard.** The engine rejects MTP while looping; keep that.
 
-## Build (HIP)
+## Build
+
+The local HIP build passed with the UI disabled; the prebuilt UI download is
+also disabled so the build works without network access to the HF bucket. The
+CUDA build is the NVIDIA release gate (G1) and has not yet been smoke-tested.
+
+HIP:
 
 ```bash
-git clone https://github.com/sky-is-green/scion-llama.cpp
-cd scion-llama.cpp
-git checkout mtp/qwen4-35b
-git apply ../Facet/patches/engine-facet.patch
-
-cmake -B build-hip -DGGML_HIP=ON -DCMAKE_BUILD_TYPE=Release
+cmake -B build-hip -DGGML_HIP=ON -DCMAKE_BUILD_TYPE=Release \
+  -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_CURL=OFF
 cmake --build build-hip -j
 ```
 
-Set `AMDGPU_TARGETS` if the build needs it. The local build used
-`build-hip-qwen4`; any build directory works.
+CUDA (set the arch from `nvidia-smi --query-gpu=compute_cap --format=csv,noheader`):
+
+```bash
+cmake -B build-cuda -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=89 \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF \
+  -DGGML_CUDA_NCCL=OFF -DLLAMA_CURL=OFF
+cmake --build build-cuda -j
+```
+
+- `-DLLAMA_USE_PREBUILT_UI=OFF` is required on hosts that cannot reach the HF
+  UI bucket; without it the build tries to download `dist.tar.gz` and fails.
+- `-DGGML_CUDA_NCCL=OFF` is the single-GPU build; NCCL 2.14 lacks
+  `ncclConfig_t.maxCTAs` and the CUDA compile fails with NCCL enabled.
+- CPU-only builds use the same UI flags without `GGML_HIP`/`GGML_CUDA`.
 
 ## Runtime
 
-The Qwen4 architecture is not in mainline llama.cpp. Use the fork.
+Current llama.cpp has Qwen4 architecture support. This package uses our
+`Q4_0_G128` PLE-table type (not in mainline) and the fork's top-k/MTP controls;
+the release was validated on this fork.
 
 ```bash
 ./build-hip/bin/llama-server \
-  -m Facet-Qwen4-35B-A4B-IQ2XS-IQ2S-Q6-PLE-MTP-Q8.gguf \
-  --ple Facet-Qwen4-35B-A4B-PLE-Q4G128.gguf \
+  -m Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf \
+  --ple Facet-Qwen4-35B-A4B-table-PLE.gguf \
   -c 16384 -ngl 99 -fa on \
   --spec-type draft-mtp --spec-draft-n-max 2
+# vision: add --mmproj Facet-Qwen4-35B-A4B-mmproj-F16.gguf
 # for A3B speed: --override-kv qwen4exp.expert_used_count=int:8
 ```
+
+- `--mmproj` loads the 0.90 GB F16 vision tower. Keep it F16; it is not part of
+  the ternary or IQ quantization.
 
 - `--ple` loads the separate 10.56 GB table. Keep it on host/SSD; it is not
   GPU-resident.

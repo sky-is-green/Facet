@@ -46,6 +46,23 @@ The first 30 items of the frozen reasoning family (25 AIME 2025 + 5 HMMT
 
 Fixed 36-token compiler prompt, 512 completion tokens, greedy.
 
+## Vision150
+
+| file | subset | correct | n |
+|---|---|---:|---:|
+| `vision150-small-top12.jsonl` | DocVQA | 50 | 50 |
+| `vision150-small-top12.jsonl` | ChartQA | 48 | 50 |
+| `vision150-small-top12.jsonl` | MMMU | 33 | 50 |
+| `vision150-small-top12.jsonl` | **all** | **131** | **150** |
+
+Frozen 50 DocVQA + 50 ChartQA + 50 MMMU, F16 mmproj, temperature 0, thinking
+high, 1024 completion tokens (MMMU raised from the frozen 64 cap; this model
+reasons before the option letter). DocVQA is ANLS >= 0.5; ChartQA is 5%
+numeric relaxation or normalized exact; MMMU is the option letter. 15/50 MMMU
+items hit the 1024 cap and are counted as misses; raise the cap for longer
+reasoning. Images are not redistributed; the frozen items and manifest are in
+the GitHub repo.
+
 ## PPL
 
 | file | point | experts | PPL 200x512 |
