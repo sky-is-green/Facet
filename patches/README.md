@@ -1,9 +1,11 @@
 # Engine patch
 
-Base: `sky-is-green/scion-llama.cpp`, branch `mtp/qwen4-35b`, commit
-`41be8af16`.
+Base: `sky-is-green/loom-llama.cpp`, branch `mtp/qwen4-35b`, commit
+`41be8af16`. The patch is included in commit `d74cdfa06` and the
+`loom-v1.0.0` release; use the prebuilt release or the branch. The patch file is
+retained for provenance and for building older commits.
 
-Apply:
+Apply to an older commit:
 
 ```bash
 git checkout mtp/qwen4-35b

@@ -33,12 +33,18 @@ generation at 122 tok/s and MTP at 142.9 tok/s (short chat, acceptance 0.474).
 
 ## Quickstart
 
+Download the prebuilt engine for your backend:
+
+- https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0
+- Linux CUDA 12.4, Linux ROCm gfx1100, Linux CPU, Windows CUDA/CPU, macOS CPU.
+- The binary is `./bin/llama-server` (or `./bin/llama-server.exe`).
+
+Source build (optional):
+
 ```bash
-# engine
-git clone https://github.com/sky-is-green/scion-llama.cpp
-cd scion-llama.cpp
-git checkout mtp/qwen4-35b        # 41be8af16
-git apply ../Facet/patches/engine-facet.patch
+git clone https://github.com/sky-is-green/loom-llama.cpp
+cd loom-llama.cpp
+git checkout loom-v1.0.0        # includes the Facet patch
 cmake -B build-hip -DGGML_HIP=ON -DCMAKE_BUILD_TYPE=Release \
   -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_CURL=OFF
 cmake --build build-hip -j
@@ -48,14 +54,19 @@ cmake --build build-hip -j
 #   -DCMAKE_BUILD_TYPE=Release -DLLAMA_BUILD_UI=OFF \
 #   -DLLAMA_USE_PREBUILT_UI=OFF -DGGML_CUDA_NCCL=OFF -DLLAMA_CURL=OFF
 # cmake --build build-cuda -j
+```
 
-# model + table + vision projector from the HF package
-#   Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf
-#   Facet-Qwen4-35B-A4B-table-PLE.gguf
-#   Facet-Qwen4-35B-A4B-mmproj-F16.gguf
+Model files:
 
-# serve the small point at the baked A4B default
-./build-hip/bin/llama-server \
+- `Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf`
+- `Facet-Qwen4-35B-A4B-table-PLE.gguf`
+- `Facet-Qwen4-35B-A4B-mmproj-F16.gguf`
+
+Serve the small point at the baked A4B default:
+
+```bash
+# source build: ./build-hip/bin or ./build-cuda/bin
+./bin/llama-server \
   -m Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf \
   --ple Facet-Qwen4-35B-A4B-table-PLE.gguf \
   -c 16384 -ngl 99 -fa on \

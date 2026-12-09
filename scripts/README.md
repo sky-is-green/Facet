@@ -16,7 +16,7 @@ export GGUF_PY=/path/to/llama.cpp/gguf-py
 ```
 
 Without either, the GGUF scripts exit with a short message. The old local
-`scion-llama.cpp-qwen4/gguf-py` layout is still tried as a fallback, but it is
+`loom-llama.cpp/gguf-py` layout is still tried as a fallback, but it is
 not part of this repository.
 
 ## GGUF tools

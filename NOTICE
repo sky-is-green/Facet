@@ -19,9 +19,9 @@ Third-party components and attributions:
 3. llama.cpp (engine upstream)
    MIT License. https://github.com/ggml-org/llama.cpp
 
-4. scion-llama.cpp (the Qwen4 runtime used for this release)
-   Qwen4 graph, Q4_0_G128 PLE table, PLE remap.
-   MIT License. https://github.com/sky-is-green/scion-llama.cpp
+4. loom-llama.cpp (the Qwen4 runtime used for this release)
+   Qwen4 graph, Q4_0_G128 PLE table, PLE remap, MTP, vision.
+   MIT License. https://github.com/sky-is-green/loom-llama.cpp
 
 5. The MTP head is the official Qwen4 2026-12-08 head, re-exported at F16 and
    Q8_0.

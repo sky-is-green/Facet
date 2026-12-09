@@ -141,17 +141,19 @@ cap for longer reasoning.
 Current llama.cpp has Qwen4 architecture support. This package uses our
 `Q4_0_G128` PLE-table type (not in mainline) and the fork's
 top-k/per-layer-k/MTP controls, so use a build with those. The HIP and CUDA
-builds are validated on `sky-is-green/scion-llama.cpp` at `mtp/qwen4-35b` plus
-`patches/engine-facet.patch`; the CUDA smoke used an RTX 4090 (16k text + MTP).
-The body and expert quant types are standard (IQ2/IQ3, Q6_K, Q5_K, Q8_0, F16).
+builds are validated on `sky-is-green/loom-llama.cpp` at `mtp/qwen4-35b`; the
+Facet patch is included in `d74cdfa06` and the `loom-v1.0.0` release. The CUDA
+smoke used an RTX 4090 (16k text + MTP). The body and expert quant types are
+standard (IQ2/IQ3, Q6_K, Q5_K, Q8_0, F16).
 
 ```bash
-./build-hip/bin/llama-server \
+./bin/llama-server \
   -m Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf \
   --ple Facet-Qwen4-35B-A4B-table-PLE.gguf \
   --mmproj Facet-Qwen4-35B-A4B-mmproj-F16.gguf \
   -c 16384 -ngl 99 -fa on \
   --spec-type draft-mtp --spec-draft-n-max 2
+# source build: ./build-hip/bin or ./build-cuda/bin
 # text only: drop --mmproj
 # A3B speed point:
 #   --override-kv qwen4exp.expert_used_count=int:8
@@ -174,8 +176,9 @@ code.
 
 - A build with the Qwen4 architecture and the `Q4_0_G128` table type. Mainline
   Qwen4 support is present; the G128 table type and the top-k/MTP controls are
-  fork features. `sky-is-green/scion-llama.cpp` at `mtp/qwen4-35b` plus the
-  patch is the validated HIP and CUDA build.
+  fork features. `sky-is-green/loom-llama.cpp` at `mtp/qwen4-35b` (patch
+  included) is the validated HIP and CUDA build; the `loom-v1.0.0` release is
+  prebuilt.
 - The 10.56 GB PLE table on host/SSD; the 0.90 GB mmproj; the body on a 20 GB
   GPU.
 - 16k context: about 15.3 GB VRAM; 48-64 GB host RAM is comfortable.
@@ -197,7 +200,7 @@ Method, engine patch, tensor maps, eval set, and raw results:
 
 - Base: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B),
   FP8 weights from `Qwen/Qwen4-35B-A3B-FP8`. Apache-2.0.
-- Engine: `sky-is-green/scion-llama.cpp` (llama.cpp fork, MIT).
+- Engine: `sky-is-green/loom-llama.cpp` (llama.cpp fork, MIT).
 - Exporter and training tools: [`sky-is-green/scion`](https://github.com/sky-is-green/scion).
 
 See `NOTICE` for attribution and `LICENSE` for the license.

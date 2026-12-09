@@ -67,6 +67,6 @@ The full 300-item/32k confirm is a post-release follow-up, not a flip gate.
 Apache-2.0. See `LICENSE` and `NOTICE`.
 
 - HF package (private): https://huggingface.co/SkyIsNotGreen/Facet-Qwen4-35B-A4B
-- Engine (private): https://github.com/sky-is-green/scion-llama.cpp (shared
-  code; the engine name will be settled separately)
+- Engine: https://github.com/sky-is-green/loom-llama.cpp (prebuilt
+  `loom-v1.0.0`: Linux CUDA/ROCm/CPU, Windows, macOS)
 - Release gates: `docs/release-gates.md`

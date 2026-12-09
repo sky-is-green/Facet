@@ -2,12 +2,16 @@
 
 ## Fork and patch
 
-- Repository: https://github.com/sky-is-green/scion-llama.cpp
+- Repository: https://github.com/sky-is-green/loom-llama.cpp
+- Release: `loom-v1.0.0` (prebuilt Linux CUDA/ROCm/CPU, Windows, macOS)
 - Branch: `mtp/qwen4-35b`
 - Base commit: `41be8af16` (`qwen4exp: dump target h_nextn for MTP training`)
-- Patch: `patches/engine-facet.patch`
+- Facet patch commit: `d74cdfa06`
+- Patch: `patches/engine-facet.patch` (retained for provenance; included in
+  `d74cdfa06` and `loom-v1.0.0`)
 
-The patch is required for the Facet release:
+The patch is included in the branch and the `loom-v1.0.0` release. The patch
+file documents the changes:
 
 1. **`n_embd_nextn` split.** The trunk output is 2048 wide; the MTP state is
    8192 wide (`hc_count=4`). The old code used one `n_embd_out` for both. That
@@ -28,6 +32,9 @@ The local HIP build passed with the UI disabled; the prebuilt UI download is
 also disabled so the build works without network access to the HF bucket. The
 CUDA build was smoke-tested on an RTX 4090 (24 GB, arch 89): 16k text
 generation and MTP both passed.
+
+The prebuilt `loom-v1.0.0` packages include this build. Build from source only
+for a custom backend or a newer commit.
 
 HIP:
 
