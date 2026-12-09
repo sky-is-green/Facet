@@ -35,7 +35,7 @@ generation at 122 tok/s and MTP at 142.9 tok/s (short chat, acceptance 0.474).
 
 Download the prebuilt engine for your backend:
 
-- https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0
+- [`loom-v1.0.0`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0)
 - Linux CUDA 12.4, Linux ROCm gfx1100, Linux CPU, Windows CUDA/CPU, macOS CPU.
 - The binary is `./bin/llama-server` (or `./bin/llama-server.exe`).
 
@@ -87,7 +87,8 @@ robust draft depth; n=3 is about 8% faster on formulaic math and worse on code.
 
 Totals: 26.46 GB (quality), 24.31 GB (small), including the table and projector.
 
-HF (private): https://huggingface.co/SkyIsNotGreen/Facet-Qwen4-35B-A4B
+HF (private):
+[SkyIsNotGreen/Facet-Qwen4-35B-A4B](https://huggingface.co/SkyIsNotGreen/Facet-Qwen4-35B-A4B)
 
 The method, maps, scripts, eval set, and raw logs are in this repository. The
 HF card carries the specs, file list, hashes, and benchmarks. The vision150

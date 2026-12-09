@@ -1,9 +1,17 @@
 # Engine patch
 
-Base: `sky-is-green/loom-llama.cpp`, branch `mtp/qwen4-35b`, commit
-`41be8af16`. The patch is included in commit `d74cdfa06` and the
-`loom-v1.0.0` release; use the prebuilt release or the branch. The patch file is
-retained for provenance and for building older commits.
+Base:
+[sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp),
+branch
+[`mtp/qwen4-35b`](https://github.com/sky-is-green/loom-llama.cpp/tree/mtp/qwen4-35b),
+commit
+[`41be8af16`](https://github.com/sky-is-green/loom-llama.cpp/commit/41be8af16).
+The patch is included in commit
+[`d74cdfa06`](https://github.com/sky-is-green/loom-llama.cpp/commit/d74cdfa06)
+and the
+[`loom-v1.0.0`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0)
+release; use the prebuilt release or the branch. The patch file is retained for
+provenance and for building older commits.
 
 Apply to an older commit:
 

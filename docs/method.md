@@ -1,17 +1,25 @@
 # Method
 
 This is the exact recipe for the two Facet points. Paths are placeholders:
-`<engine>` is a `loom-llama.cpp` checkout, `<scion>` is a checkout of
-the public [`sky-is-green/scion`](https://github.com/sky-is-green/scion)
-repository, `<work>` is a scratch directory.
+`<engine>` is a
+[`loom-llama.cpp`](https://github.com/sky-is-green/loom-llama.cpp) checkout,
+`<scion>` is a checkout of the public
+[`sky-is-green/scion`](https://github.com/sky-is-green/scion) repository,
+`<work>` is a scratch directory.
 
 ## 0. Base and tools
 
 - Base weights: `Qwen/Qwen4-35B-A3B-FP8` (Apache-2.0).
 - Exporter: `<scion>/qwen 3.8/moe/qwen4exp_export.py`.
-- Engine: `sky-is-green/loom-llama.cpp`, branch `mtp/qwen4-35b` (the Facet
-  patch is included in `d74cdfa06` and the `loom-v1.0.0` release; see
-  `docs/engine.md`).
+- Engine:
+  [sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp),
+  branch
+  [`mtp/qwen4-35b`](https://github.com/sky-is-green/loom-llama.cpp/tree/mtp/qwen4-35b)
+  (the Facet patch is included in
+  [`d74cdfa06`](https://github.com/sky-is-green/loom-llama.cpp/commit/d74cdfa06)
+  and the
+  [`loom-v1.0.0`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0)
+  release; see [`docs/engine.md`](engine.md)).
 - The exporter needs the full PLE table shards in the model directory.
 
 ## 1. F16 body and the PLE donor

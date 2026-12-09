@@ -26,7 +26,7 @@ def load_gguf():
     candidates += [
         root / "gguf-py",
         root / "llama.cpp" / "gguf-py",
-        root / "scion-llama.cpp-qwen4" / "gguf-py",
+        root / "loom-llama.cpp-qwen4" / "gguf-py",
     ]
     for candidate in candidates:
         if (candidate / "gguf").is_dir():
