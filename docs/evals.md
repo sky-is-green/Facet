@@ -30,7 +30,7 @@ python scripts/qwen4-hard-eval.py \
 sampler. The coding set is `coding.jsonl.gz`; the harness handles it. The
 tools harness sends the item's schemas, executes each call in a fresh mock
 environment, and loops up to 8 turns before grading the ordered calls. This is
-a post-release follow-up (G3), not a flip gate, and is not run yet.
+a post-release follow-up and is not run yet.
 
 ```bash
 # on a 32k-capable server

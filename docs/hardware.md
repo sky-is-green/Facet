@@ -20,11 +20,7 @@ reproduction.
   10,590 completion tokens in 192 s. The full 300 is long but fits.
 - MTP bench: `-c 4096 -np 1`, about 13-15 GB VRAM depending on the head.
 - CUDA release smoke: a 4090/3090-class 24 GB card is enough. Validated on an
-  RTX 4090: 14.1 GB VRAM at 16k with MTP. The A100 80 GB is for the
-  ternary/full-model correction work, not G1/G3.
-- The 4-layer slice is a random weight cut (PPL about 318k). It validates
-  containers, dequant, and wiring only; it is not a quality proxy.
+  RTX 4090: 14.1 GB VRAM at 16k with MTP.
 
-For the full ternary/Scion work, use a 48-80 GB GPU pod. The local box is
-enough for the Facet release, the 30-item screens, and the 150-item vision
-set.
+The local box is enough for both Facet points, the 30-item screen, and the
+150-item vision set. A 48-64 GB host is comfortable for side-by-side work.
