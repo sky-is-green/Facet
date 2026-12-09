@@ -57,6 +57,15 @@ for both points.
 - **Every number has a log.** The HF card holds the specs and benchmarks; this
   repo holds the method, scripts, raw JSONL, and logs.
 
+## Reproduce
+
+- [`docs/method.md`](docs/method.md) is the exact export, imatrix, PLE, MTP,
+  vision, and active-expert recipe.
+- [`recipes/`](recipes) holds the tensor-type maps for both points.
+- [`eval/`](eval) and [`docs/evals.md`](docs/evals.md) hold the frozen sets and
+  protocols.
+- [`results/`](results) holds the raw JSONL and benchmark logs.
+
 ## Repository layout
 
 - `releases/` - package-specific pages (starting with Qwen4-35B-A4B).
