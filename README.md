@@ -41,17 +41,13 @@ for the A3B speed point (quality MTP is 0.686 at top-8).
 
 - `releases/` - package-specific pages (starting with Qwen4-35B-A4B).
 - `docs/method.md` - the export, imatrix, tensor maps, PLE, MTP, vision, and top-k recipe.
-- `docs/engine.md` - the runtime fork, the patch, and the build.
+- `docs/engine.md` - the runtime fork, the Facet change set, and the build.
 - `docs/evals.md` - protocols, commands, and the raw evidence.
 - `docs/hardware.md` - the 30 GB host / 20 GB GPU envelope.
-- `docs/history.md` - what was tried, what won, what was closed.
-- `docs/release-gates.md` - the public-flip gate list.
 - `recipes/` - the exact tensor-type maps for both points.
 - `scripts/` - export/splice/quantize/eval helpers.
 - `eval/` - the frozen reasoning/coding/tools/vision sets and graders.
 - `results/` - raw AIME/vision JSONL, HS/PPL logs, and the MTP benches.
-- `patches/engine-facet.patch` - the engine changes against `41be8af16`.
-- `model-card/` - the source of the HF card, the sums, and the eval README.
 
 ## Family naming
 
@@ -62,14 +58,11 @@ for the A3B speed point (quality MTP is 0.686 at top-8).
 
 ## Status
 
-Pre-release, private. Not published. G1 (CUDA build), G2 (vision), and G4
-(docs) are closed; the only remaining step is the explicit visibility flip.
-The full 300-item/32k confirm is a post-release follow-up, not a flip gate.
-Apache-2.0. See `LICENSE` and `NOTICE`.
+Apache-2.0. The model cards and weights live on Hugging Face; this repository
+is the method, evaluation, and benchmark record. See `LICENSE` and `NOTICE`.
 
-- HF package (private):
+- HF package:
   [SkyIsNotGreen/Facet-Qwen4-35B-A4B](https://huggingface.co/SkyIsNotGreen/Facet-Qwen4-35B-A4B)
 - Engine: [sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp)
   (prebuilt [loom-v1.0.0](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0):
   Linux CUDA/ROCm/CPU, Windows, macOS)
-- Release gates: [docs/release-gates.md](docs/release-gates.md)

@@ -1,6 +1,6 @@
 # Engine
 
-## Fork and patch
+## Fork and change set
 
 - Repository:
   [sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp)
@@ -12,14 +12,12 @@
 - Base commit:
   [`41be8af16`](https://github.com/sky-is-green/loom-llama.cpp/commit/41be8af16)
   (`qwen4exp: dump target h_nextn for MTP training`)
-- Facet patch commit:
+- Facet change commit:
   [`d74cdfa06`](https://github.com/sky-is-green/loom-llama.cpp/commit/d74cdfa06)
-- Patch: [`patches/engine-facet.patch`](../patches/engine-facet.patch)
-  (retained for provenance; included in `d74cdfa06` and `loom-v1.0.0`)
 
-The patch is included in the branch and the
+The Facet change set is included in the branch and the
 [`loom-v1.0.0`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0)
-release. The patch file documents the changes:
+release. The changes:
 
 1. **`n_embd_nextn` split.** The trunk output is 2048 wide; the MTP state is
    8192 wide (`hc_count=4`). The old code used one `n_embd_out` for both. That
@@ -108,7 +106,7 @@ the release was validated on this fork.
 
 ## Embedding endpoint
 
-After the patch, `/embedding` with `--pooling last` returns clean 2048-wide
-vectors at 32k context. Before the patch it returned 8192 values (2048 real,
+After the change, `/embedding` with `--pooling last` returns clean 2048-wide
+vectors at 32k context. Before the change it returned 8192 values (2048 real,
 6144 garbage) and segfaulted in `common_embd_normalize` at 32k. The decision
 head experiments use this endpoint.

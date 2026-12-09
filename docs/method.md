@@ -15,7 +15,7 @@ This is the exact recipe for the two Facet points. Paths are placeholders:
   [sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp),
   branch
   [`mtp/qwen4-35b`](https://github.com/sky-is-green/loom-llama.cpp/tree/mtp/qwen4-35b)
-  (the Facet patch is included in
+  (the Facet change set is included in
   [`d74cdfa06`](https://github.com/sky-is-green/loom-llama.cpp/commit/d74cdfa06)
   and the
   [`loom-v1.0.0`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0)

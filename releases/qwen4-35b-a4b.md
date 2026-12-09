@@ -6,9 +6,8 @@ The first Facet package: an own imatrix quantization of Qwen4-35B-A3B, with the
 full PLE table as a separate shard, the full F16 vision projector, and the
 official MTP head. Two points share the table and the projector.
 
-**Status: pre-release, private.** G1 (CUDA), G2 (vision), and G4 (docs) are
-closed; the only remaining step is the explicit visibility flip. See
-[`docs/release-gates.md`](../docs/release-gates.md).
+**Status: Apache-2.0.** The model package lives on Hugging Face; this page is
+the package and benchmark record.
 
 | point | body | table | PPL 200x512 | HS1000 | AIME-30 | MTP n=2 |
 |---|---|---:|---:|---:|---:|---:|
@@ -44,7 +43,7 @@ Source build (optional):
 ```bash
 git clone https://github.com/sky-is-green/loom-llama.cpp
 cd loom-llama.cpp
-git checkout loom-v1.0.0        # includes the Facet patch
+git checkout loom-v1.0.0        # includes the Facet change set
 cmake -B build-hip -DGGML_HIP=ON -DCMAKE_BUILD_TYPE=Release \
   -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_CURL=OFF
 cmake --build build-hip -j
