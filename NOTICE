@@ -1,0 +1,32 @@
+Facet-Qwen4-35B-A4B
+Copyright 2026 the Facet-Qwen4-35B-A4B contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This is an independent compression release. It is not affiliated with,
+endorsed by, or supported by Alibaba Cloud or the Qwen team.
+
+Third-party components and attributions:
+
+1. Qwen4 (upstream model family)
+   Qwen4-35B-A3B, Copyright 2026 Alibaba Cloud. Apache License 2.0.
+   https://huggingface.co/Qwen/Qwen4-35B-A3B
+
+2. Qwen/Qwen4-35B-A3B-FP8 (the weights this build was derived from)
+   Copyright 2026 Alibaba Cloud. Apache License 2.0.
+   https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8
+
+3. llama.cpp (engine upstream)
+   MIT License. https://github.com/ggml-org/llama.cpp
+
+4. Prism ML llama.cpp fork / scion-llama.cpp runtime
+   Qwen4 graph, Q4_0_G128, TQ1_0_G128, PLE remap.
+   MIT License. https://github.com/sky-is-green/prism-ml-llama.cpp
+
+5. The MTP head is the official Qwen4 2026-12-08 head, re-exported at F16 and
+   Q8_0.
+
+The IQ2/IQ3 imatrix quantization recipe, the tensor-type maps, the PLE shard
+layout, the top-k and per-layer-k controls, and the eval harness are original
+to this project. The PLE table is the full 160,003,584 x 128 n-gram table
+quantized to Q4_G128 and shipped as a separate shard. It is not a pruned table.

@@ -1,0 +1,69 @@
+# Results
+
+## AIME-30 screen
+
+| file | model | experts | correct |
+|---|---|---|---:|
+| `aime30-quality-top12.jsonl` | quality IQ2_S/IQ3_XXS | top-12 | 19/30 |
+| `aime30-quality-top8.jsonl` | quality IQ2_S/IQ3_XXS | top-8 | 19/30 |
+| `aime30-small-top12.jsonl` | small IQ2_XS/IQ2_S | top-12 | **20/30** |
+| `aime30-small-top8.jsonl` | small IQ2_XS/IQ2_S | top-8 | 14/30 |
+| `aime30-small-k8-16.jsonl` | small IQ2_XS/IQ2_S | per-layer 8/16 | 18/30 |
+
+Count the `grade.correct` fields in each JSONL. The screen is 25 AIME 2025
+plus 5 HMMT 2024, 16k cap, thinking high, temperature 1.0. It is directional;
+the full confirm set has not been run.
+
+## HellaSwag
+
+| log | model | experts | accuracy |
+|---|---|---|---:|
+| `hs-top12.log` | quality IQ2_S/IQ3_XXS | top-12 | 81.3% |
+| `hs-squeeze-top12.log` | small IQ2_XS/IQ2_S | top-12 | 80.7% |
+
+1000 tasks, `--hellaswag`, `-c 512`.
+
+## MTP
+
+| log | model | head | n | acceptance | wall |
+|---|---|---|---:|---:|---:|
+| `mtp-small-q8-top12.log` | small | Q8 | 2 | 0.628 | 5.99 s / 512 |
+| HF `eval/mtp-compiler-n2.log` | quality | F16 | 2 | 0.686 | 5.40 s / 512 |
+
+Fixed 36-token compiler prompt, 512 completion tokens, greedy. The small
+per-layer 8/16 point measured 0.674 acceptance at 5.88 s / 512.
+
+## PPL
+
+| model | experts | PPL 200x512 |
+|---|---|---:|
+| quality | top-8 | 8.9543 |
+| quality | top-12 | **8.4371** |
+| quality | top-16 | 8.4393 |
+| quality | per-layer 8/16 | 8.3840 |
+| small | top-8 | 9.3012 |
+| small | top-12 | 8.6939 |
+| small | per-layer 8/16 | 8.5844 |
+
+`llama-perplexity` on `corpora/wikitext2-train.txt`, `-c 512 -b 512 -ub 512`,
+200 chunks.
+
+## Commands
+
+See `docs/evals.md`. The short version:
+
+```bash
+# PPL
+llama-perplexity -m <body> --ple <table> -f corpora/wikitext2-train.txt \
+  -c 512 -b 512 -ub 512 --chunks 200 \
+  --override-kv qwen4exp.expert_used_count=int:12
+
+# AIME
+python scripts/qwen4-hard-eval.py --url <server>/v1/chat/completions \
+  --family reasoning --max-tokens 16384 --concurrency 3 \
+  --temperature 1.0 --effort high --thinking on --limit 30 \
+  --out results/aime30-small-top12.jsonl
+
+# MTP
+scripts/spec_bench.sh <body> small-q8 2 512
+```

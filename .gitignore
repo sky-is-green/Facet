@@ -1,0 +1,8 @@
+*.gguf
+models-qwen4/
+scion-llama.cpp-qwen4/
+__pycache__/
+*.pyc
+.venv/
+results/spec-*.log
+results/spec-*.json
