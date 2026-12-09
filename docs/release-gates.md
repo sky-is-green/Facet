@@ -7,10 +7,14 @@ Status: private. Not ready. This file is the gate list for the public flip.
 | # | gate | current state | work | where |
 |---|---|---|---|---|
 | G1 | Engine build | local HIP build passes with `LLAMA_BUILD_UI=OFF` + `LLAMA_USE_PREBUILT_UI=OFF`; CUDA still untested | build CUDA with `GGML_CUDA_NCCL=OFF`; small-point 16k + MTP + 20x512 PPL smoke | local source + NVIDIA pod |
-| G2 | Vision | vision150 **131/150** (DocVQA 50/50, ChartQA 48/50, MMMU 33/50; 15 MMMU items hit the 1024 cap); full 27-block F16 mmproj (0.90 GB) | package/upload the mmproj and record the result | local |
+| G2 | Vision | **done:** vision150 **131/150** (DocVQA 50/50, ChartQA 48/50, MMMU 33/50; 15 MMMU items hit the 1024 cap); full 27-block F16 mmproj (0.90 GB) uploaded to the private HF repo | — | local |
 | G3 | Confirm | 30-item AIME screen only; the 300-item set and harness are now in `eval/` | the 300-item/32k `qwen4-hard-v1` (reasoning/coding/tools) | local or pod |
-| G4 | Docs/usability | names/runtime/vision/README/releases/docs/evals/card/SHA synced; HF upload pending | upload the card, SHA, eval, and mmproj to the private repo; final quickstart check | local |
+| G4 | Docs/usability | **done:** names/runtime/vision/README/releases/docs/evals/card/SHA synced; card, SHA, eval, and mmproj uploaded to the private HF repo (commit `ba07747`) | final quickstart check | local |
 | G5 | Public state | HF and GitHub private; the card links to private repos | engine/exporter public; the user’s explicit flip approval | user |
+
+Current: G2 and G4 are closed in the private staging repos. G1 (CUDA) and G3
+(300-item confirm) are the remaining hard gates; G5 needs the user's explicit
+approval after those.
 
 ## Critical path
 
