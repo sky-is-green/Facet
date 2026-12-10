@@ -1,0 +1,42 @@
+{"length": 16384, "depth": 0.0, "haystack_tokens": 14668, "prompt_tokens": 14706, "completion_tokens": 9, "wall_s": 7.6, "correct": true, "response": "7Q2X-91LM"}
+{"length": 16384, "depth": 0.25, "haystack_tokens": 14668, "prompt_tokens": 14706, "completion_tokens": 9, "wall_s": 7.3, "correct": true, "response": "7Q2X-91LM"}
+{"length": 16384, "depth": 0.5, "haystack_tokens": 14668, "prompt_tokens": 14706, "completion_tokens": 9, "wall_s": 7.3, "correct": true, "response": "7Q2X-91LM"}
+{"length": 16384, "depth": 0.75, "haystack_tokens": 14668, "prompt_tokens": 14706, "completion_tokens": 9, "wall_s": 7.2, "correct": true, "response": "7Q2X-91LM"}
+{"length": 16384, "depth": 1.0, "haystack_tokens": 14668, "prompt_tokens": 14706, "completion_tokens": 9, "wall_s": 7.3, "correct": true, "response": "7Q2X-91LM"}
+{"length": 65536, "depth": 0.0, "haystack_tokens": 58660, "prompt_tokens": 58698, "completion_tokens": 9, "wall_s": 29.9, "correct": true, "response": "7Q2X-91LM"}
+{"length": 65536, "depth": 0.25, "haystack_tokens": 58660, "prompt_tokens": 58698, "completion_tokens": 9, "wall_s": 29.8, "correct": true, "response": "7Q2X-91LM"}
+{"length": 65536, "depth": 0.5, "haystack_tokens": 58660, "prompt_tokens": 58698, "completion_tokens": 9, "wall_s": 29.8, "correct": true, "response": "7Q2X-91LM"}
+{"length": 65536, "depth": 0.75, "haystack_tokens": 58660, "prompt_tokens": 58698, "completion_tokens": 9, "wall_s": 29.8, "correct": true, "response": "7Q2X-91LM"}
+{"length": 65536, "depth": 1.0, "haystack_tokens": 58660, "prompt_tokens": 58698, "completion_tokens": 9, "wall_s": 29.6, "correct": true, "response": "7Q2X-91LM"}
+{"length": 131072, "depth": 0.0, "haystack_tokens": 117340, "prompt_tokens": 117378, "completion_tokens": 9, "wall_s": 61.6, "correct": true, "response": "7Q2X-91LM"}
+{"length": 131072, "depth": 0.25, "haystack_tokens": 117340, "prompt_tokens": 117378, "completion_tokens": 9, "wall_s": 61.7, "correct": true, "response": "7Q2X-91LM"}
+{"length": 131072, "depth": 0.5, "haystack_tokens": 117340, "prompt_tokens": 117378, "completion_tokens": 9, "wall_s": 61.7, "correct": true, "response": "7Q2X-91LM"}
+{"length": 131072, "depth": 0.75, "haystack_tokens": 117340, "prompt_tokens": 117378, "completion_tokens": 9, "wall_s": 61.4, "correct": true, "response": "7Q2X-91LM"}
+{"length": 131072, "depth": 1.0, "haystack_tokens": 117340, "prompt_tokens": 117378, "completion_tokens": 9, "wall_s": 61.3, "correct": true, "response": "7Q2X-91LM"}
+{"length": 262144, "depth": 0.0, "haystack_tokens": 234664, "prompt_tokens": 234702, "completion_tokens": 9, "wall_s": 131.7, "correct": true, "response": "7Q2X-91LM"}
+{"length": 262144, "depth": 0.25, "haystack_tokens": 234664, "prompt_tokens": 234702, "completion_tokens": 9, "wall_s": 132.4, "correct": true, "response": "7Q2X-91LM"}
+{"length": 262144, "depth": 0.5, "haystack_tokens": 234664, "prompt_tokens": 234702, "completion_tokens": 9, "wall_s": 132.2, "correct": true, "response": "7Q2X-91LM"}
+{"length": 262144, "depth": 0.75, "haystack_tokens": 234664, "prompt_tokens": 234702, "completion_tokens": 9, "wall_s": 132.1, "correct": true, "response": "7Q2X-91LM"}
+{"length": 262144, "depth": 1.0, "haystack_tokens": 234664, "prompt_tokens": 234702, "completion_tokens": 9, "wall_s": 131.5, "correct": true, "response": "7Q2X-91LM"}
+{"length": 262144, "depth": 0.0, "haystack_tokens": 234664, "prompt_tokens": 234702, "completion_tokens": 9, "wall_s": 128.7, "correct": true, "response": "7Q2X-91LM"}
+{"length": 262144, "depth": 0.25, "haystack_tokens": 234664, "prompt_tokens": 234702, "completion_tokens": 9, "wall_s": 129.1, "correct": true, "response": "7Q2X-91LM"}
+{"length": 262144, "depth": 0.5, "haystack_tokens": 234664, "prompt_tokens": 234702, "completion_tokens": 9, "wall_s": 129.1, "correct": true, "response": "7Q2X-91LM"}
+{"length": 262144, "depth": 0.75, "haystack_tokens": 234664, "prompt_tokens": 234702, "completion_tokens": 9, "wall_s": 128.9, "correct": true, "response": "7Q2X-91LM"}
+{"length": 262144, "depth": 1.0, "haystack_tokens": 234664, "prompt_tokens": 234702, "completion_tokens": 9, "wall_s": 128.5, "correct": true, "response": "7Q2X-91LM"}
+{"length": 262144, "depth": 0.0, "haystack_tokens": 234664, "prompt_tokens": 234702, "completion_tokens": 9, "wall_s": 128.9, "correct": true, "response": "7Q2X-91LM"}
+{"length": 262144, "depth": 0.25, "haystack_tokens": 234664, "prompt_tokens": 234702, "completion_tokens": 9, "wall_s": 129.3, "correct": true, "response": "7Q2X-91LM"}
+{"length": 262144, "depth": 0.5, "haystack_tokens": 234664, "prompt_tokens": 234702, "completion_tokens": 9, "wall_s": 129.2, "correct": true, "response": "7Q2X-91LM"}
+{"length": 262144, "depth": 0.75, "haystack_tokens": 234664, "prompt_tokens": 234702, "completion_tokens": 9, "wall_s": 129.1, "correct": true, "response": "7Q2X-91LM"}
+{"length": 262144, "depth": 1.0, "haystack_tokens": 234664, "prompt_tokens": 234702, "completion_tokens": 9, "wall_s": 128.7, "correct": true, "response": "7Q2X-91LM"}
+{"length": 1048576, "depth": 0.0, "haystack_tokens": 938608, "prompt_tokens": 938646, "completion_tokens": 9, "wall_s": 441.4, "correct": true, "response": "7Q2X-91LM"}
+{"length": 1048576, "depth": 0.5, "haystack_tokens": 938608, "prompt_tokens": 938646, "completion_tokens": 9, "wall_s": 442.2, "correct": true, "response": "7Q2X-91LM"}
+{"length": 1048576, "depth": 1.0, "haystack_tokens": 938608, "prompt_tokens": 938646, "completion_tokens": 9, "wall_s": 442.1, "correct": true, "response": "7Q2X-91LM"}
+{"length": 65536, "depth": 0.0, "haystack_tokens": 58660, "prompt_tokens": 58698, "completion_tokens": 9, "wall_s": 29.9, "correct": true, "response": "7Q2X-91LM"}
+{"length": 65536, "depth": 0.25, "haystack_tokens": 58660, "prompt_tokens": 58698, "completion_tokens": 9, "wall_s": 29.8, "correct": true, "response": "7Q2X-91LM"}
+{"length": 65536, "depth": 0.5, "haystack_tokens": 58660, "prompt_tokens": 58698, "completion_tokens": 9, "wall_s": 29.8, "correct": true, "response": "7Q2X-91LM"}
+{"length": 65536, "depth": 0.75, "haystack_tokens": 58660, "prompt_tokens": 58698, "completion_tokens": 9, "wall_s": 29.8, "correct": true, "response": "7Q2X-91LM"}
+{"length": 65536, "depth": 1.0, "haystack_tokens": 58660, "prompt_tokens": 58698, "completion_tokens": 9, "wall_s": 29.6, "correct": true, "response": "7Q2X-91LM"}
+{"length": 65536, "haystack_tokens": 57421, "prompt_tokens": 57463, "wall_s": 29.7, "found": {"AAA-111": true, "BBB-222": true, "CCC-333": true}, "all_correct": true, "response": "AAA-111, BBB-222, CCC-333"}
+{"length": 262144, "haystack_tokens": 229573, "prompt_tokens": 229615, "wall_s": 129.6, "found": {"AAA-111": true, "BBB-222": true, "CCC-333": true}, "all_correct": true, "response": "AAA-111, BBB-222, CCC-333"}
+{"length": 262144, "haystack_tokens": 229573, "prompt_tokens": 229615, "wall_s": 127.0, "found": {"AAA-111": true, "BBB-222": true, "CCC-333": true}, "all_correct": true, "response": "AAA-111, BBB-222, CCC-333"}
+{"length": 1048576, "haystack_tokens": 918217, "prompt_tokens": 918259, "wall_s": 430.8, "found": {"AAA-111": true, "BBB-222": true, "CCC-333": true}, "all_correct": true, "response": "AAA-111, BBB-222, CCC-333.\n\nThese three passcodes were embedded within the repetitive filler text in your message. I've extracted them for you. Note that I'm not able to verify whether these codes are legitimate or serve any legitimate purpose \u2014 they appear to be"}

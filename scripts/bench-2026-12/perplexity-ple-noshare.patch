@@ -1,0 +1,358 @@
+diff --git a/tools/perplexity/perplexity.cpp b/tools/perplexity/perplexity.cpp
+index 079c1625f..53bd2b2bd 100644
+--- a/tools/perplexity/perplexity.cpp
++++ b/tools/perplexity/perplexity.cpp
+@@ -723,9 +723,18 @@ static void compute_logprobs(const float * batch_logits, int n_vocab, std::vecto
+     }
+ }
+ 
++// qwen4exp PLE n-gram embeddings reject tokens shared by several sequences,
++// so multiple-choice scoring must duplicate the common prefix per choice.
++static bool ple_no_share_model(llama_context * ctx) {
++    char arch_buf[64] = {0};
++    llama_model_meta_val_str(llama_get_model(ctx), "general.architecture", arch_buf, sizeof(arch_buf));
++    return std::string(arch_buf) == "qwen4exp";
++}
++
+ static void hellaswag_score(llama_context * ctx, const common_params & params) {
+     const llama_model * model = llama_get_model(ctx);
+     const llama_vocab * vocab = llama_model_get_vocab(model);
++    const bool ple_no_share = ple_no_share_model(ctx);
+ 
+     // Calculates hellaswag score (acc_norm) from prompt
+     //
+@@ -820,7 +829,7 @@ static void hellaswag_score(llama_context * ctx, const common_params & params) {
+             }
+             hs_cur.common_prefix++;
+         }
+-        hs_cur.required_tokens = hs_cur.common_prefix +
++        hs_cur.required_tokens = (ple_no_share ? 4 : 1) * hs_cur.common_prefix +
+             hs_cur.seq_tokens[0].size() - hs_cur.common_prefix +
+             hs_cur.seq_tokens[1].size() - hs_cur.common_prefix +
+             hs_cur.seq_tokens[2].size() - hs_cur.common_prefix +
+@@ -879,11 +888,22 @@ static void hellaswag_score(llama_context * ctx, const common_params & params) {
+                 break;
+             }
+ 
+-            for (size_t i = 0; i < hs_cur.common_prefix; ++i) {
+-                batch.add(hs_cur.seq_tokens[0][i], i, { s0 + 0, s0 + 1, s0 + 2, s0 + 3 }, false);
++            if (ple_no_share) {
++                // one copy of the prefix per ending; logits only at its last token
++                for (int s = 0; s < 4; ++s) {
++                    for (size_t i = 0; i < hs_cur.common_prefix; ++i) {
++                        const bool needs_logits = i + 1 == hs_cur.common_prefix;
++                        batch.add(hs_cur.seq_tokens[s][i], i, s0 + s, needs_logits);
++                        n_logits += needs_logits;
++                    }
++                }
++            } else {
++                for (size_t i = 0; i < hs_cur.common_prefix; ++i) {
++                    batch.add(hs_cur.seq_tokens[0][i], i, { s0 + 0, s0 + 1, s0 + 2, s0 + 3 }, false);
++                }
++                batch.set_output(batch.size() - 1, true); // we need logits for the last token of the common prefix
++                n_logits += 1;
+             }
+-            batch.set_output(batch.size() - 1, true); // we need logits for the last token of the common prefix
+-            n_logits += 1;
+ 
+             for (int s = 0; s < 4; ++s) {
+                 const size_t seq_tokens_size = hs_cur.seq_tokens[s].size();
+@@ -922,7 +942,7 @@ static void hellaswag_score(llama_context * ctx, const common_params & params) {
+         eval_pairs.clear();
+         for (size_t i = i0; i < i1; ++i) {
+             auto & hs_cur = hs_data[i];
+-            size_t li = 1; // skip the last logit of the common prefix (computed separately below)
++            size_t li = ple_no_share ? 4 : 1; // skip the prefix logits (computed separately below)
+             for (int s = 0; s < 4; ++s) {
+                 for (size_t j = hs_cur.common_prefix; j < hs_cur.seq_tokens[s].size() - 1; j++) {
+                     eval_pairs.emplace_back(hs_cur.i_logits + li++, hs_cur.seq_tokens[s][j + 1]);
+@@ -944,8 +964,12 @@ static void hellaswag_score(llama_context * ctx, const common_params & params) {
+             const auto first_probs = softmax(tok_logits);
+ 
+             for (int s = 0; s < 4; ++s) {
++                // one prefix logit per ending when the prefix is duplicated
++                const size_t prefix_idx = hs_cur.i_logits + (ple_no_share ? (size_t) s : 0);
++                std::memcpy(tok_logits.data(), batch_logits.data() + prefix_idx*n_vocab, n_vocab*sizeof(float));
++                const auto first_probs_s = ple_no_share ? softmax(tok_logits) : first_probs;
+                 hs_cur.ending_logprob_count[s] = 1;
+-                hs_cur.ending_logprob[s] = std::log(first_probs[hs_cur.seq_tokens[s][hs_cur.common_prefix]]);
++                hs_cur.ending_logprob[s] = std::log(first_probs_s[hs_cur.seq_tokens[s][hs_cur.common_prefix]]);
+                 for (size_t j = hs_cur.common_prefix; j < hs_cur.seq_tokens[s].size() - 1; j++) {
+                     hs_cur.ending_logprob[s] += eval_results[ir++];
+                     hs_cur.ending_logprob_count[s]++;
+@@ -1082,6 +1106,7 @@ static std::vector<winogrande_entry> load_winogrande_from_csv(const std::string
+ static void winogrande_score(llama_context * ctx, const common_params & params) {
+     const llama_model * model = llama_get_model(ctx);
+     const llama_vocab * vocab = llama_model_get_vocab(model);
++    const bool ple_no_share = ple_no_share_model(ctx);
+ 
+     constexpr int k_min_trailing_ctx = 3;
+ 
+@@ -1127,7 +1152,7 @@ static void winogrande_score(llama_context * ctx, const common_params & params)
+         }
+ 
+         // TODO: the last token of each of the sequences don't need to be evaluated
+-        task.required_tokens = task.common_prefix +
++        task.required_tokens = (ple_no_share ? 2 : 1) * task.common_prefix +
+             task.seq_tokens[0].size() - task.common_prefix +
+             task.seq_tokens[1].size() - task.common_prefix;
+ 
+@@ -1173,11 +1198,22 @@ static void winogrande_score(llama_context * ctx, const common_params & params)
+                 break;
+             }
+ 
+-            for (size_t i = 0; i < data[i1].common_prefix; ++i) {
+-                batch.add(data[i1].seq_tokens[0][i], i, { s0 + 0, s0 + 1 }, false);
++            if (ple_no_share) {
++                // one copy of the prefix per choice; logits only at its last token
++                for (int s = 0; s < 2; ++s) {
++                    for (size_t i = 0; i < data[i1].common_prefix; ++i) {
++                        const bool needs_logits = i + 1 == data[i1].common_prefix;
++                        batch.add(data[i1].seq_tokens[s][i], i, s0 + s, needs_logits);
++                        n_logits += needs_logits;
++                    }
++                }
++            } else {
++                for (size_t i = 0; i < data[i1].common_prefix; ++i) {
++                    batch.add(data[i1].seq_tokens[0][i], i, { s0 + 0, s0 + 1 }, false);
++                }
++                batch.set_output(batch.size() - 1, true);
++                n_logits += 1;
+             }
+-            batch.set_output(batch.size() - 1, true);
+-            n_logits += 1;
+ 
+             for (int s = 0; s < 2; ++s) {
+                 // TODO: end before the last token, no need to predict past the end of the sequences
+@@ -1217,18 +1253,33 @@ static void winogrande_score(llama_context * ctx, const common_params & params)
+                 task.seq_tokens[0].size() - task.common_prefix > k_min_trailing_ctx &&
+                 task.seq_tokens[1].size() - task.common_prefix > k_min_trailing_ctx;
+ 
+-            const auto& n_base1 = skip_choice ? task.n_base1 : task.common_prefix;
+-            const int last_1st = task.seq_tokens[0].size() - n_base1 > 1 ? 1 : 0;
+-            size_t li = n_base1 - task.common_prefix;
+-            for (size_t j = n_base1-1; j < task.seq_tokens[0].size()-1-last_1st; ++j) {
+-                eval_pairs.emplace_back(task.i_logits + li++, task.seq_tokens[0][j+1]);
+-            }
+-            const auto& n_base2 = skip_choice ? task.n_base2 : task.common_prefix;
+-            const int last_2nd = task.seq_tokens[1].size() - n_base2 > 1 ? 1 : 0;
+-            // FIXME: this uses the wrong first logits when not skipping the choice word
+-            li = task.seq_tokens[0].size() - task.common_prefix + n_base2 - task.common_prefix;
+-            for (size_t j = n_base2-1; j < task.seq_tokens[1].size()-1-last_2nd; ++j) {
+-                eval_pairs.emplace_back(task.i_logits + li++, task.seq_tokens[1][j+1]);
++            if (ple_no_share) {
++                // logits: prefix0, prefix1, suffix0, suffix1; pairs cover suffix logits only
++                size_t suffix_off = 2;
++                for (int s = 0; s < 2; ++s) {
++                    const auto& N = task.seq_tokens[s].size();
++                    const auto& n_base = skip_choice ? (s == 0 ? task.n_base1 : task.n_base2) : task.common_prefix;
++                    const int last = N - n_base > 1 ? 1 : 0;
++                    const size_t start = n_base == task.common_prefix ? task.common_prefix : n_base - 1;
++                    for (size_t j = start; j < N - 1 - last; ++j) {
++                        eval_pairs.emplace_back(task.i_logits + suffix_off + (j - task.common_prefix), task.seq_tokens[s][j + 1]);
++                    }
++                    suffix_off += N - task.common_prefix;
++                }
++            } else {
++                const auto& n_base1 = skip_choice ? task.n_base1 : task.common_prefix;
++                const int last_1st = task.seq_tokens[0].size() - n_base1 > 1 ? 1 : 0;
++                size_t li = n_base1 - task.common_prefix;
++                for (size_t j = n_base1-1; j < task.seq_tokens[0].size()-1-last_1st; ++j) {
++                    eval_pairs.emplace_back(task.i_logits + li++, task.seq_tokens[0][j+1]);
++                }
++                const auto& n_base2 = skip_choice ? task.n_base2 : task.common_prefix;
++                const int last_2nd = task.seq_tokens[1].size() - n_base2 > 1 ? 1 : 0;
++                // FIXME: this uses the wrong first logits when not skipping the choice word
++                li = task.seq_tokens[0].size() - task.common_prefix + n_base2 - task.common_prefix;
++                for (size_t j = n_base2-1; j < task.seq_tokens[1].size()-1-last_2nd; ++j) {
++                    eval_pairs.emplace_back(task.i_logits + li++, task.seq_tokens[1][j+1]);
++                }
+             }
+         }
+         compute_logprobs(batch_logits.data(), n_vocab, workers, eval_pairs, eval_results);
+@@ -1242,20 +1293,41 @@ static void winogrande_score(llama_context * ctx, const common_params & params)
+                 task.seq_tokens[1].size() - task.common_prefix > k_min_trailing_ctx;
+ 
+             float score_1st = 0;
+-            const auto& n_base1 = skip_choice ? task.n_base1 : task.common_prefix;
+-            const int last_1st = task.seq_tokens[0].size() - n_base1 > 1 ? 1 : 0;
+-            for (size_t j = n_base1-1; j < task.seq_tokens[0].size()-1-last_1st; ++j) {
+-                score_1st += eval_results[ir++];
+-            }
+-            score_1st /= (task.seq_tokens[0].size() - n_base1 - last_1st);
+-
+             float score_2nd = 0;
+-            const auto& n_base2 = skip_choice ? task.n_base2 : task.common_prefix;
+-            const int last_2nd = task.seq_tokens[1].size() - n_base2 > 1 ? 1 : 0;
+-            for (size_t j = n_base2-1; j < task.seq_tokens[1].size()-1-last_2nd; ++j) {
+-                score_2nd += eval_results[ir++];
++
++            if (ple_no_share) {
++                for (int s = 0; s < 2; ++s) {
++                    const auto& N = task.seq_tokens[s].size();
++                    const auto& n_base = skip_choice ? (s == 0 ? task.n_base1 : task.n_base2) : task.common_prefix;
++                    const int last = N - n_base > 1 ? 1 : 0;
++                    const size_t start = n_base == task.common_prefix ? task.common_prefix : n_base - 1;
++                    float score = 0;
++                    if (n_base == task.common_prefix) {
++                        std::memcpy(tok_logits.data(), batch_logits.data() + (task.i_logits + s)*n_vocab, n_vocab*sizeof(float));
++                        const auto prefix_probs = softmax(tok_logits);
++                        score += std::log(prefix_probs[task.seq_tokens[s][task.common_prefix]]);
++                    }
++                    for (size_t j = start; j < N - 1 - last; ++j) {
++                        score += eval_results[ir++];
++                    }
++                    score /= (N - n_base - last);
++                    if (s == 0) score_1st = score; else score_2nd = score;
++                }
++            } else {
++                const auto& n_base1 = skip_choice ? task.n_base1 : task.common_prefix;
++                const int last_1st = task.seq_tokens[0].size() - n_base1 > 1 ? 1 : 0;
++                for (size_t j = n_base1-1; j < task.seq_tokens[0].size()-1-last_1st; ++j) {
++                    score_1st += eval_results[ir++];
++                }
++                score_1st /= (task.seq_tokens[0].size() - n_base1 - last_1st);
++
++                const auto& n_base2 = skip_choice ? task.n_base2 : task.common_prefix;
++                const int last_2nd = task.seq_tokens[1].size() - n_base2 > 1 ? 1 : 0;
++                for (size_t j = n_base2-1; j < task.seq_tokens[1].size()-1-last_2nd; ++j) {
++                    score_2nd += eval_results[ir++];
++                }
++                score_2nd /= (task.seq_tokens[1].size() - n_base2 - last_2nd);
+             }
+-            score_2nd /= (task.seq_tokens[1].size() - n_base2 - last_2nd);
+ 
+             int result = score_1st > score_2nd ? 1 : 2;
+ 
+@@ -1324,7 +1396,7 @@ struct multiple_choice_task {
+     std::vector<float> log_probs;
+ };
+ 
+-static bool multiple_choice_prepare_one_task(llama_context * ctx, multiple_choice_task& task, bool log_error) {
++static bool multiple_choice_prepare_one_task(llama_context * ctx, multiple_choice_task& task, bool log_error, bool ple_no_share) {
+     if (task.question.empty() || task.mc1.answers.empty()) {
+         if (log_error) {
+             LOG_ERR("%s: found bad task with empty question and/or answers\n", __func__);
+@@ -1360,7 +1432,7 @@ static bool multiple_choice_prepare_one_task(llama_context * ctx, multiple_choic
+         }
+         ++task.common_prefix;
+     }
+-    task.required_tokens = task.common_prefix;
++    task.required_tokens = (ple_no_share ? task.seq_tokens.size() : 1) * task.common_prefix;
+     for (auto& seq : task.seq_tokens) {
+         task.required_tokens += seq.size() - task.common_prefix;
+     }
+@@ -1386,6 +1458,7 @@ static bool multiple_choice_prepare_one_task(llama_context * ctx, multiple_choic
+ static void multiple_choice_score(llama_context * ctx, const common_params & params) {
+     const llama_model * model = llama_get_model(ctx);
+     const llama_vocab * vocab = llama_model_get_vocab(model);
++    const bool ple_no_share = ple_no_share_model(ctx);
+ 
+     std::istringstream strstream(params.prompt);
+     uint32_t n_task;
+@@ -1445,7 +1518,7 @@ static void multiple_choice_score(llama_context * ctx, const common_params & par
+         LOG("...");
+         std::atomic<int> counter(0);
+         std::atomic<int> n_bad(0);
+-        auto prepare = [&counter, &n_bad, &tasks, ctx] () {
++        auto prepare = [&counter, &n_bad, &tasks, ctx, ple_no_share] () {
+             int num_tasks = tasks.size();
+             int n_bad_local = 0;
+             while (true) {
+@@ -1456,7 +1529,7 @@ static void multiple_choice_score(llama_context * ctx, const common_params & par
+                 }
+                 int last = std::min(first + K_TOKEN_CHUNK, num_tasks);
+                 for (int i = first; i < last; ++i) {
+-                    if (!multiple_choice_prepare_one_task(ctx, tasks[i], false)) ++n_bad_local;
++                    if (!multiple_choice_prepare_one_task(ctx, tasks[i], false, ple_no_share)) ++n_bad_local;
+                 }
+             }
+         };
+@@ -1477,7 +1550,7 @@ static void multiple_choice_score(llama_context * ctx, const common_params & par
+         int i_task = 0;
+         for (auto& task : tasks) {
+             ++i_task;
+-            if (!multiple_choice_prepare_one_task(ctx, task, true)) {
++            if (!multiple_choice_prepare_one_task(ctx, task, true, ple_no_share)) {
+                 return;
+             }
+             if (i_task%n_dot == 0) {
+@@ -1547,12 +1620,23 @@ static void multiple_choice_score(llama_context * ctx, const common_params & par
+                 batch_indeces[s] = s0 + s;
+             }
+ 
+-            for (size_t i = 0; i < cur_task.common_prefix; ++i) {
+-                //llama_batch_add(batch, cur_task.seq_tokens[0][i], i, { s0 + 0, s0 + 1, s0 + 2, s0 + 3}, false);
+-                batch.add(cur_task.seq_tokens[0][i], i, batch_indeces, false);
++            if (ple_no_share) {
++                // one copy of the prefix per answer; logits only at its last token
++                for (int s = 0; s < num_answers; ++s) {
++                    for (size_t i = 0; i < cur_task.common_prefix; ++i) {
++                        const bool needs_logits = i + 1 == cur_task.common_prefix;
++                        batch.add(cur_task.seq_tokens[s][i], i, s0 + s, needs_logits);
++                        n_logits += needs_logits;
++                    }
++                }
++            } else {
++                for (size_t i = 0; i < cur_task.common_prefix; ++i) {
++                    //llama_batch_add(batch, cur_task.seq_tokens[0][i], i, { s0 + 0, s0 + 1, s0 + 2, s0 + 3}, false);
++                    batch.add(cur_task.seq_tokens[0][i], i, batch_indeces, false);
++                }
++                batch.set_output(batch.size() - 1, true); // we need logits for the last token of the common prefix
++                n_logits += 1;
+             }
+-            batch.set_output(batch.size() - 1, true); // we need logits for the last token of the common prefix
+-            n_logits += 1;
+ 
+             for (int s = 0; s < int(cur_task.seq_tokens.size()); ++s) {
+                 const size_t seq_tokens_size = cur_task.seq_tokens[s].size();
+@@ -1593,10 +1677,23 @@ static void multiple_choice_score(llama_context * ctx, const common_params & par
+         eval_pairs.clear();
+         for (size_t i = i0; i < i1; ++i) {
+             auto& cur_task = tasks[i];
+-            size_t li = 1; // skip the last logit of the common prefix (computed separately below)
+-            for (int s = 0; s < int(cur_task.seq_tokens.size()); ++s) {
+-                for (size_t j = cur_task.common_prefix; j < cur_task.seq_tokens[s].size() - 1; j++) {
+-                    eval_pairs.emplace_back(cur_task.i_logits + li++, cur_task.seq_tokens[s][j + 1]);
++            const int num_answers = int(cur_task.seq_tokens.size());
++            if (ple_no_share) {
++                // logits: all prefix logits first, then one suffix block per answer
++                size_t suffix_off = num_answers;
++                for (int s = 0; s < num_answers; ++s) {
++                    const size_t N = cur_task.seq_tokens[s].size();
++                    for (size_t j = cur_task.common_prefix; j < N - 1; ++j) {
++                        eval_pairs.emplace_back(cur_task.i_logits + suffix_off + (j - cur_task.common_prefix), cur_task.seq_tokens[s][j + 1]);
++                    }
++                    suffix_off += N - cur_task.common_prefix;
++                }
++            } else {
++                size_t li = 1; // skip the last logit of the common prefix (computed separately below)
++                for (int s = 0; s < num_answers; ++s) {
++                    for (size_t j = cur_task.common_prefix; j < cur_task.seq_tokens[s].size() - 1; j++) {
++                        eval_pairs.emplace_back(cur_task.i_logits + li++, cur_task.seq_tokens[s][j + 1]);
++                    }
+                 }
+             }
+         }
+@@ -1620,11 +1717,19 @@ static void multiple_choice_score(llama_context * ctx, const common_params & par
+             std::memcpy(tok_logits.data(), batch_logits.data() + cur_task.i_logits*n_vocab, n_vocab*sizeof(float));
+ 
+             const auto first_probs = softmax(tok_logits);
++            const int num_answers = int(cur_task.seq_tokens.size());
+ 
+             cur_task.log_probs.resize(cur_task.seq_tokens.size());
+-            for (int s = 0; s < int(cur_task.seq_tokens.size()); ++s) {
++            for (int s = 0; s < num_answers; ++s) {
+                 size_t count = 1;
+-                float  log_prob  = std::log(first_probs[cur_task.seq_tokens[s][cur_task.common_prefix]]);
++                float log_prob;
++                if (ple_no_share) {
++                    std::memcpy(tok_logits.data(), batch_logits.data() + (cur_task.i_logits + s)*n_vocab, n_vocab*sizeof(float));
++                    const auto prefix_probs = softmax(tok_logits);
++                    log_prob = std::log(prefix_probs[cur_task.seq_tokens[s][cur_task.common_prefix]]);
++                } else {
++                    log_prob = std::log(first_probs[cur_task.seq_tokens[s][cur_task.common_prefix]]);
++                }
+                 for (size_t j = cur_task.common_prefix; j < cur_task.seq_tokens[s].size() - 1; j++) {
+                     //LOG("        %zu  %g\n", ir, eval_results[ir]);
+                     ++count;

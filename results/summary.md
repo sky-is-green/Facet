@@ -1,5 +1,17 @@
 # Results
 
+## 2026-12 campaign
+
+The small point was re-measured on Loom v1.0.1 with the Tier A suite, a
+context-fit sweep, NIAH, and serving concurrency. Full report:
+[`docs/benchmark-2026-12.md`](../docs/benchmark-2026-12.md); raw cells:
+[`results/2026-12/`](2026-12/).
+
+Headline: PPL 8.6627, HellaSwag 80.3%, WinoGrande 74.3%, ARC-C 95.05%,
+ARC-E 96.97%, GSM8K 93.25% (400), IFEval 79.3% strict, HumanEval 75.61%,
+MBPP 50.5% (200), AIME-30 15/30 at 16k / 19/30 with a 32k extension. One card
+reaches 256k f16 / 512k q8_0; two cards reach 1M q8_0.
+
 ## AIME-30 screen
 
 | file | model | experts | correct |

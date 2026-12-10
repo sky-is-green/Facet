@@ -9,6 +9,11 @@ expert count is the runtime override under test.
 **HellaSwag.** `llama-perplexity --hellaswag --hellaswag-tasks 1000` on
 `corpora/hellaswag_val_full.txt`, same context settings.
 
+**WinoGrande.** `llama-perplexity --winogrande --winogrande-tasks 1000` on
+`corpora/winogrande-debiased-eval.csv`, same context settings. On `qwen4exp`,
+apply the eval-only no-share patch from `scripts/bench-2026-12/`; the stock
+shared-prefix batch trips the PLE multi-sequence guard.
+
 The PPL and HellaSwag corpora are the standard wikitext-2 train file and the
 HellaSwag validation set; they are not redistributed here. The 30-item AIME
 set and the grader are in `eval/`.
@@ -73,6 +78,36 @@ The server command:
   --mmproj Facet-Qwen4-35B-A4B-mmproj-F16.gguf \
   -c 8192 -np 1 -ngl 99 -fa on --jinja --image-min-tokens 1024
 ```
+
+### 2026-12 campaign
+
+The campaign reran the small point at top-12 on Loom v1.0.1 and added context,
+retrieval, and serving measurements. Full tables and failure modes are in
+[`benchmark-2026-12.md`](benchmark-2026-12.md); raw cells are in
+`results/2026-12/`.
+
+| task | protocol | n | score |
+| :--- | :--- | ---: | ---: |
+| PPL 200x512 | f16 KV | 200 | 8.6627 |
+| HellaSwag | raw loglikelihood | 1000 | 80.3% |
+| WinoGrande | raw loglikelihood | 1000 | 74.3% |
+| ARC-Challenge / Easy | 0-shot chat, letter answer | 1172 / 2376 | 95.05% / 96.97% |
+| GSM8K | 5-shot chat, thinking high | 400 | 93.25% |
+| IFEval | 0-shot chat, thinking off | 541 | 79.3% strict |
+| HumanEval | 0-shot chat, body-only prompt | 164 | 75.61% pass@1 |
+| MBPP | 3-shot chat, thinking off | 200 | 50.5% pass@1 |
+| AIME-30 | thinking high, temp 1.0 | 30 | 15/30 at 16k; 19/30 with 32k extension |
+
+ARC uses a generative protocol because raw loglikelihood scored near chance on
+this chat model. HumanEval uses a body-only prompt and a filter that repairs
+the first-line indentation lost by the chat template; the stock prompt scored
+0 because the model repeated the signature and the `\ndef` stop sequence cut
+it. GSM8K and MBPP are subsets (400/1319 and 200/500); the full sets are open.
+
+Context-fit, NIAH, and serving protocols and results are in the campaign
+report. In short: one card reaches 256k f16 / 512k q8_0, and 1M q4_0 with
+`-b 128 -ub 32`; two cards reach 1M f16/q8_0. Single- and 3-needle NIAH pass
+at 1M.
 
 ## Results
 

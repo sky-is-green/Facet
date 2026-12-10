@@ -20,6 +20,15 @@ Vision150: **131/150** (DocVQA 50/50, ChartQA 48/50, MMMU 33/50) on the small
 point with the F16 mmproj. The CUDA engine build is validated on an RTX 4090
 (16k text + MTP).
 
+The **2026-12 campaign** re-measured the small point at top-12 and added
+context, retrieval, and serving: PPL 8.6627, HellaSwag 80.3%, WinoGrande 74.3%,
+ARC-C 95.05%, ARC-E 96.97%, GSM8K 93.25% (400), IFEval 79.3% strict,
+HumanEval 75.61%, MBPP 50.5% (200), and AIME-30 15/30 strict 16k / 19/30 with
+a 32k extension. One card reaches 256k f16 / 512k q8_0; two cards reach 1M
+q8_0. Full tables and raw cells:
+[`docs/benchmark-2026-12.md`](docs/benchmark-2026-12.md) and
+[`results/2026-12/`](results/2026-12).
+
 The first package is the small/quality pair for Qwen4-35B-A3B. Both points share
 one table and one F16 vision projector (0.90 GB). The release default is 12
 experts/token (A4B), baked into the GGUF metadata; top-8 is a runtime override
@@ -58,11 +67,13 @@ for both points.
 - `docs/method.md` - the export, imatrix, tensor maps, PLE, MTP, vision, and top-k recipe.
 - `docs/engine.md` - the runtime fork, the Facet change set, and the build.
 - `docs/evals.md` - protocols, commands, and the raw evidence.
+- `docs/benchmark-2026-12.md` - the 2026-12 campaign report and failure modes.
 - `docs/hardware.md` - the 30 GB host / 20 GB GPU envelope.
 - `recipes/` - the exact tensor-type maps for both points.
 - `scripts/` - export/splice/quantize/eval helpers.
 - `eval/` - the frozen reasoning/coding/tools/vision sets and graders.
-- `results/` - raw AIME/vision JSONL, HS/PPL logs, and the MTP benches.
+- `results/` - raw AIME/vision JSONL, HS/PPL logs, the MTP benches, and
+  `results/2026-12/` campaign cells.
 
 ## Status
 

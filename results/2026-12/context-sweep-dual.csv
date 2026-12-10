@@ -1,0 +1,4 @@
+length,kv,gpus,mtp,load,load_s,vram_before,vram_loaded,n_ctx,prompt_n,prompt_ms,predicted_n,predicted_ms,prefill_tps,decode_tps,wall_s,result
+524288,f16,2,none,ok,6.0,1410 MB/26 MB,14324 MB/12768 MB,524288,495161,187043.2,16,502.8,2647.31,31.82,187.7,ok
+1048576,f16,2,none,ok,7.0,1410 MB/26 MB,20441 MB/19448 MB,1048576,990321,664194.5,16,730.6,1491.01,21.9,665.3,ok
+1048576,q8_0,2,none,ok,6.0,64 MB/26 MB,14272 MB/14064 MB,1048576,990321,469564.0,16,646.1,2109.02,24.76,470.6,ok
