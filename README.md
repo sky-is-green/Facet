@@ -73,5 +73,6 @@ is the method, evaluation, and benchmark record. See `LICENSE` and `NOTICE`.
   [SkyIsNotGreen/Facet-Qwen4-35B-A4B](https://huggingface.co/SkyIsNotGreen/Facet-Qwen4-35B-A4B)
 - Engine: [sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp)
   (prebuilt [loom-v1.0.1](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1):
-  Facet/RDNA3 Linux ROCm gfx1100 now; additional packages follow. Scion stays
-  on [loom-v1.0.0](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0).)
+  Facet/RDNA3 Linux ROCm gfx1100 now; other platform packages can be built from
+  the tag. Scion stays on
+  [loom-v1.0.0](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0).)

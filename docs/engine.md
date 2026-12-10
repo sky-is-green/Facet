@@ -6,7 +6,8 @@
   [sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp)
 - Release:
   [`loom-v1.0.1`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1)
-  (Linux ROCm gfx1100 attached; additional packages follow. Scion stays on
+  (Linux ROCm gfx1100 attached; other platform packages can be built from the
+  tag. Scion stays on
   [`loom-v1.0.0`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0).)
 - Branch:
   [`loom-v1.0.1-src`](https://github.com/sky-is-green/loom-llama.cpp/tree/loom-v1.0.1-src)
@@ -43,8 +44,8 @@ generation and MTP both passed.
 
 The prebuilt
 [`loom-v1.0.1`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1)
-Linux ROCm package is attached; additional packages follow. Build from source
-only for a custom backend or a newer commit.
+Linux ROCm package is attached; other platform packages can be built from the
+tag. Build from source only for a custom backend or a newer commit.
 
 HIP:
 
