@@ -35,7 +35,7 @@ generation at 122 tok/s and MTP at 142.9 tok/s (short chat, acceptance 0.474).
 Download the prebuilt engine for your backend:
 
 - [`loom-v1.0.1`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1)
-- Linux ROCm gfx1100 is attached now; other platform packages can be built
+- Linux ROCm gfx1100 plus Linux/Windows CPU are attached now; CUDA/macOS build
   from the tag. Scion users stay on
   [`loom-v1.0.0`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0).
 - The binary is `./bin/llama-server` (or `./bin/llama-server.exe`).
