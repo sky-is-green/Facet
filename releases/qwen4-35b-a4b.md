@@ -34,8 +34,10 @@ generation at 122 tok/s and MTP at 142.9 tok/s (short chat, acceptance 0.474).
 
 Download the prebuilt engine for your backend:
 
-- [`loom-v1.0.0`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0)
-- Linux CUDA 12.4, Linux ROCm gfx1100, Linux CPU, Windows CUDA/CPU, macOS CPU.
+- [`loom-v1.0.1`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1)
+- Linux ROCm gfx1100 is attached now; Linux CUDA/CPU, Windows, and macOS
+  packages follow. Scion users stay on
+  [`loom-v1.0.0`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0).
 - The binary is `./bin/llama-server` (or `./bin/llama-server.exe`).
 
 Source build (optional):
@@ -43,7 +45,7 @@ Source build (optional):
 ```bash
 git clone https://github.com/sky-is-green/loom-llama.cpp
 cd loom-llama.cpp
-git checkout loom-v1.0.0        # includes the Facet change set
+git checkout loom-v1.0.1        # Facet/RDNA3 engine
 cmake -B build-hip -DGGML_HIP=ON -DCMAKE_BUILD_TYPE=Release \
   -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_CURL=OFF
 cmake --build build-hip -j

@@ -13,13 +13,10 @@ This is the exact recipe for the two Facet points. Paths are placeholders:
 - Exporter: `<scion>/qwen 3.8/moe/qwen4exp_export.py`.
 - Engine:
   [sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp),
-  branch
-  [`mtp/qwen4-35b`](https://github.com/sky-is-green/loom-llama.cpp/tree/mtp/qwen4-35b)
-  (the Facet change set is included in
-  [`d74cdfa06`](https://github.com/sky-is-green/loom-llama.cpp/commit/d74cdfa06)
-  and the
-  [`loom-v1.0.0`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0)
-  release; see [`docs/engine.md`](engine.md)).
+  tag
+  [`loom-v1.0.1`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1)
+  (Facet/RDNA3 engine; Scion stays on `loom-v1.0.0`; see
+  [`docs/engine.md`](engine.md)).
 - The exporter needs the full PLE table shards in the model directory.
 
 ## 1. F16 body and the PLE donor

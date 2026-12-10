@@ -5,19 +5,21 @@
 - Repository:
   [sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp)
 - Release:
-  [`loom-v1.0.0`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0)
-  (prebuilt Linux CUDA/ROCm/CPU, Windows, macOS)
+  [`loom-v1.0.1`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1)
+  (Linux ROCm gfx1100 attached; additional packages follow. Scion stays on
+  [`loom-v1.0.0`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0).)
 - Branch:
-  [`mtp/qwen4-35b`](https://github.com/sky-is-green/loom-llama.cpp/tree/mtp/qwen4-35b)
-- Base commit:
-  [`41be8af16`](https://github.com/sky-is-green/loom-llama.cpp/commit/41be8af16)
-  (`qwen4exp: dump target h_nextn for MTP training`)
-- Facet change commit:
-  [`d74cdfa06`](https://github.com/sky-is-green/loom-llama.cpp/commit/d74cdfa06)
+  [`loom-v1.0.1-src`](https://github.com/sky-is-green/loom-llama.cpp/tree/loom-v1.0.1-src)
+- Base: RDNA fork r463, upstream `8e821c729`
+- Loom type-147 commit:
+  [`2e98f28e6`](https://github.com/sky-is-green/loom-llama.cpp/commit/2e98f28e6)
+- Release commit:
+  [`7da4e564f`](https://github.com/sky-is-green/loom-llama.cpp/commit/7da4e564f)
 
-The Facet change set is included in the branch and the
-[`loom-v1.0.0`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0)
-release. The changes:
+v1.0.1 is the RDNA3 fork r463 plus the Loom `Q4_0_G128` (type 147) patch, the
+separate `--ple` shard, in-file MTP, and the single-GPU default. The v1.0.0
+change history below is kept for reference; v1.0.1 does not include the Scion
+containers. The v1.0.0 changes:
 
 1. **`n_embd_nextn` split.** The trunk output is 2048 wide; the MTP state is
    8192 wide (`hc_count=4`). The old code used one `n_embd_out` for both. That
@@ -40,14 +42,15 @@ CUDA build was smoke-tested on an RTX 4090 (24 GB, arch 89): 16k text
 generation and MTP both passed.
 
 The prebuilt
-[`loom-v1.0.0`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0)
-packages include this build. Build from source only for a custom backend or a
-newer commit.
+[`loom-v1.0.1`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1)
+Linux ROCm package is attached; additional packages follow. Build from source
+only for a custom backend or a newer commit.
 
 HIP:
 
 ```bash
 cmake -B build-hip -DGGML_HIP=ON -DCMAKE_BUILD_TYPE=Release \
+  -DAMDGPU_TARGETS=gfx1100 -DGGML_HIP_NO_VMM=ON -DGGML_HIP_RCCL=OFF \
   -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_CURL=OFF
 cmake --build build-hip -j
 ```
