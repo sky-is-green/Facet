@@ -1,6 +1,38 @@
 # Engine
 
-## Fork and change set
+## Strata (default runtime)
+
+Facet's default recommended runtime is the
+[`strata-facet` fork](https://github.com/sky-is-green/Strata/tree/strata-facet)
+of [sky-is-green/Strata](https://github.com/sky-is-green/Strata).
+
+From a checkout on Linux with AMD ROCm:
+
+```bash
+git clone -b strata-facet https://github.com/sky-is-green/Strata
+cd Strata
+./strata-setup                 # small, 32K context, stock single-pass
+./strata-setup --loop          # optional T=2 loop adapter (thinking requests)
+```
+
+`strata-setup` builds the `q4_facet` engine (HIP, `STRATA_GEOMETRY=q4_facet`;
+the `q4_lite` shape with 12 active experts), downloads the released body and
+`Q4_0_G128` PLE table, writes the 40-layer trunk view, native pack and in-file
+MTP runtime, and starts the OpenAI/Anthropic-compatible server on port 8080.
+Use `--size quality` for the 15.00 GB body, `--models-dir DIR` to reuse local
+files, `--draft-vocab en|cjk`, `--engine PATH`, or `--no-start`.
+
+- The fork adds the `q4_facet` top-12 geometry, per-layer
+  `expert_used_count` lists (Facet ships 41 x 12), the Facet Q4_0_G128 PLE
+  reader, in-file MTP runtime support and the optional loop adapter.
+- Setup notes, flags and measurements:
+  [`Strata docs/FACET.md`](https://github.com/sky-is-green/Strata/blob/strata-facet/docs/FACET.md).
+- Measured on one RX 7900 XT: frozen 32K AIME-30 screen 21/30 with 0 caps
+  both stock (29.7 min) and loop T=2 (47.3 min), vs Loom small 20/30 with 4
+  caps (109.9 min); long decode 176-192 tok/s stock, 110-111 tok/s loop T=2.
+- Coverage: Linux ROCm gfx1100, text only; vision remains on the Loom backup.
+
+## Loom backup fork and change set
 
 - Repository:
   [sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp)
@@ -35,7 +67,7 @@ containers. The v1.0.0 changes:
    applied to the physical core and the extra pass slots.
 4. **MTP + loop guard.** The engine rejects MTP while looping; keep that.
 
-## Build
+## Build (Loom backup)
 
 The local HIP build passed with the UI disabled; the prebuilt UI download is
 also disabled so the build works without network access to the HF bucket. The
@@ -72,11 +104,12 @@ cmake --build build-cuda -j
   `ncclConfig_t.maxCTAs` and the CUDA compile fails with NCCL enabled.
 - CPU-only builds use the same UI flags without `GGML_HIP`/`GGML_CUDA`.
 
-## Runtime
+## Runtime (Loom backup)
 
 Current llama.cpp has Qwen4 architecture support. This package uses our
 `Q4_0_G128` PLE-table type (not in mainline) and the fork's top-k/MTP controls;
-the release was validated on this fork.
+the release was validated on this fork. Strata is the default recommended
+runtime (above); use Loom for vision, other platforms, or the llama.cpp server.
 
 ```bash
 ./build-hip/bin/llama-server \

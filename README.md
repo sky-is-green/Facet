@@ -64,14 +64,42 @@ post (`FACET-COMMUNITY-NOTES.md` in the program archive).
 | [`docs/quality-plus.md`](docs/quality-plus.md) | partial precision-headroom ablation (weights scrubbed; results kept) |
 | [`docs/runtime.md`](docs/runtime.md) | 12 GB / 32 GB serving profiles, cache sweep, context, MTP, vision, warm start |
 | [`docs/benchmark-2026-12.md`](docs/benchmark-2026-12.md) | full 2026-12 Tier A / context / NIAH / serving campaign report |
-| [`docs/engine.md`](docs/engine.md) | Loom fork, change set, build |
+| [`docs/engine.md`](docs/engine.md) | Strata default runtime (setup/build in the fork) and Loom backup fork, change set, build |
 | [`docs/hardware.md`](docs/hardware.md) | measured hardware envelope |
 | [`recipes/`](recipes) | tensor-type maps for small and quality |
 | [`eval/`](eval) | frozen reasoning/coding/tools/vision sets and graders |
 | [`results/`](results) | raw AIME/vision JSONL, PPL/HS logs, MTP benches, 2026-12 cells, summary tables |
 | [`scripts/`](scripts) | GGUF helpers, `qwen4-hard-eval.py`, `vision150_eval.py`, `spec_bench.sh` |
 
-## Quick start (release small, 12 GB profile)
+## Quick start (Strata, recommended)
+
+From a checkout of the `strata-facet` fork on Linux with AMD ROCm:
+
+```bash
+git clone -b strata-facet https://github.com/sky-is-green/Strata
+cd Strata
+./strata-setup                 # small point, 32K context, stock single-pass
+./strata-setup --loop          # optional T=2 loop adapter (thinking requests)
+```
+
+`strata-setup` builds the `q4_facet` engine, downloads the released small
+body and Q4_0_G128 table, prepares the pack and in-file MTP runtime, and
+serves the OpenAI/Anthropic-compatible API on `http://127.0.0.1:8080`. Pass
+`--size quality` for the 15.00 GB body, `--models-dir DIR` to reuse downloaded
+files, or `--no-start` to prepare only. Setup notes and measurements are in
+[`Strata docs/FACET.md`](https://github.com/sky-is-green/Strata/blob/strata-facet/docs/FACET.md).
+
+Strata is the recommended engine: on one RX 7900 XT, the frozen 32K AIME-30
+screen scored 21/30 with 0 caps for both stock and loop T=2, in 29.7 / 47.3
+min, against 20/30 with 4 caps in 109.9 min for Loom small. Long decode was
+176-192 tok/s stock and 110-111 tok/s with loop T=2. Vision stays on the
+backup runtime.
+
+### Loom backup (llama.cpp, release small 12 GB profile)
+
+Use [Loom v1.0.1](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1)
+when you need vision, another platform, or the llama.cpp server. It adds the
+Q4_G128 PLE type and in-file MTP; stock llama.cpp lacks them.
 
 ```bash
 export MOE_EXPERT_CACHE_MIB=6144 MOE_EXPERT_HEATMAP=0
@@ -83,12 +111,11 @@ export MOE_EXPERT_CACHE_MIB=6144 MOE_EXPERT_HEATMAP=0
   -ctk f16 -ctv f16 --spec-type draft-mtp --spec-draft-n-max 2
 ```
 
-Use a [Loom v1.0.1](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1)
-build; stock llama.cpp lacks the Q4_G128 PLE type. Add `--override-kv
-qwen4exp.expert_used_count=int:8` only on scalar-metadata files; the released
-A4B bodies use a per-layer metadata array (bake/patch it for top-k A/B).
-Build and runtime notes are in [`docs/method.md`](docs/method.md),
-[`docs/engine.md`](docs/engine.md), and [`docs/runtime.md`](docs/runtime.md).
+Add `--override-kv qwen4exp.expert_used_count=int:8` only on scalar-metadata
+files; the released A4B bodies use a per-layer metadata array (bake/patch it
+for top-k A/B). Build and runtime notes are in
+[`docs/method.md`](docs/method.md), [`docs/engine.md`](docs/engine.md), and
+[`docs/runtime.md`](docs/runtime.md).
 
 ## Repository layout
 
@@ -99,14 +126,15 @@ Build and runtime notes are in [`docs/method.md`](docs/method.md),
 - `docs/metrics.md` - measurement quality, gaps, evaluation ladder.
 - `docs/eval-scope.md` - benchmark portfolio scoping for quantization damage.
 - `docs/codebooks.md` - comparison with ISTA GSQ-RCO and Huawei MACaQ-R.
-- `docs/runtime.md` - 12 GB serving profiles and runtime evidence.
+- `docs/runtime.md` - Loom backup 12 GB serving profiles and runtime evidence;
+  Strata setup lives in the fork's `docs/FACET.md`.
 - `docs/strong-gate.md` - 2026-12-24..26 cap-extended capability gate and audit.
 - `docs/overthinking.md` - marker logit-bias exploratory results.
 - `docs/calibration-allocation.md` - calibration/proxy/allocation findings.
 - `docs/quality-plus.md` - partial precision-headroom ablation (weights scrubbed).
 - `docs/benchmark-2026-12.md` - 2026-12 campaign report.
 - `docs/research/` - quantization allocation literature memo.
-- `docs/engine.md` - runtime fork, change set, build.
+- `docs/engine.md` - Strata default runtime setup and Loom backup fork, change set, build.
 - `docs/hardware.md` - 20 GB GPU / 30-32 GB host envelope.
 - `recipes/` - tensor-type maps.
 - `eval/` - frozen reasoning/coding/tools/vision sets and graders.
@@ -122,7 +150,11 @@ repository is the method, evaluation, and benchmark record.
 
 - HF package:
   [SkyIsNotGreen/Facet-Qwen4-35B-A4B](https://huggingface.co/SkyIsNotGreen/Facet-Qwen4-35B-A4B)
-- Engine:
+- Default engine:
+  [sky-is-green/Strata](https://github.com/sky-is-green/Strata/tree/strata-facet)
+  (`strata-facet` branch: `q4_facet` geometry, `./strata-setup`, Linux ROCm
+  gfx1100 verified).
+- Backup engine:
   [sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp)
   ([loom-v1.0.1](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1):
   Linux ROCm gfx1100 and Linux/Windows CPU attached; CUDA/macOS build from the

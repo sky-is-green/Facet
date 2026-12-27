@@ -48,16 +48,43 @@ capped items to 32K and solved 4 of them (19/30).
 - `Facet-Qwen4-35B-A4B-table-PLE.gguf` - 10.56 GB full PLE table
 - `Facet-Qwen4-35B-A4B-mmproj-F16.gguf` - 0.90 GB full 27-block vision tower
 
-Totals: **24.31 GB (small)** and **26.46 GB (quality)**. The table is loaded
-with `--ple` and stays on host/SSD; the projector is loaded with `--mmproj`.
+Totals: **24.31 GB (small)** and **26.46 GB (quality)**. The table stays on
+host/SSD: Strata loads it with `--ple-gguf` (set by `strata-setup`); the Loom
+backup loads it with `--ple` and the projector with `--mmproj`.
 
 HF:
 [SkyIsNotGreen/Facet-Qwen4-35B-A4B](https://huggingface.co/SkyIsNotGreen/Facet-Qwen4-35B-A4B)
 
 ## Quickstart
 
+### Strata (recommended, Linux ROCm/HIP)
+
+```bash
+git clone -b strata-facet https://github.com/sky-is-green/Strata
+cd Strata
+./strata-setup                 # small, 32K context, stock single-pass
+./strata-setup --loop          # optional T=2 loop adapter (thinking requests)
+```
+
+`strata-setup` builds the `q4_facet` engine, downloads the released body and
+Q4_0_G128 table, prepares the 40-layer trunk view, native pack and in-file MTP
+runtime, and serves the OpenAI/Anthropic-compatible API on
+`http://127.0.0.1:8080`. Use `--size quality` for the 15.00 GB body,
+`--models-dir DIR` for files already on disk, `--context N`, `--port N`,
+`--draft-vocab en|cjk`, or `--no-start`. The Strata path is text-only; vision
+stays on the Loom backup. Setup notes and measurements:
+[`Strata docs/FACET.md`](https://github.com/sky-is-green/Strata/blob/strata-facet/docs/FACET.md).
+
+On one RX 7900 XT, the frozen 32K AIME-30 screen scored **21/30 with 0 caps**
+for both Strata stock (29.7 min) and loop T=2 (47.3 min), against 20/30 with 4
+caps (109.9 min) for Loom small; long decode was 176-192 tok/s stock and
+110-111 tok/s loop T=2.
+
+### Loom backup (llama.cpp, 12 GB / 16K profile)
+
 Use [Loom v1.0.1](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1)
-(the `Q4_0_G128` type and `--ple` alias are Loom features).
+(the `Q4_0_G128` type and `--ple` alias are Loom features); needed for vision,
+other platforms and the llama.cpp server.
 
 ```bash
 # 12 GB / 16K profile: small body + Q4 table + F16 mmproj + MTP n=2
@@ -130,14 +157,19 @@ for all candidate runtime rows.
   practical 1M profile.
 - RULER/LongBench/long summarization and full GSM8K (1319) / MBPP (500) remain
   open.
-- Platform coverage: Linux ROCm gfx1100 hardware-verified; Linux/Windows CPU
-  packages CI-built; CUDA path smoke-tested on RTX 4090; CUDA/macOS build from
-  the tag.
+- Strata runtime coverage: the `q4_facet` path is hardware-verified on Linux
+  ROCm gfx1100 only; `strata-setup` is text-only and the Strata strong-gate
+  screen covers the small point. The 12 GB Strata profile is not yet measured.
+- Loom backup platform coverage: Linux ROCm gfx1100 hardware-verified;
+  Linux/Windows CPU packages CI-built; CUDA path smoke-tested on RTX 4090;
+  CUDA/macOS build from the tag.
 
 ## License
 
 Apache-2.0, inherited from the base model. See `LICENSE` and `NOTICE`.
 Base weights: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 and [`Qwen/Qwen4-35B-A3B-FP8`](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8).
-Engine: [sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp)
+Default engine: [sky-is-green/Strata](https://github.com/sky-is-green/Strata)
+(`strata-facet` branch, MIT). Backup engine:
+[sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp)
 v1.0.1 (MIT).

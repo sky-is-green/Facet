@@ -7,8 +7,10 @@ by model-specific constants; the decisions and rejected alternatives are in
 [`selection.md`](selection.md).
 
 Paths are placeholders: `<engine>` is a
-[`loom-llama.cpp`](https://github.com/sky-is-green/loom-llama.cpp) checkout,
-`<scion>` is a checkout of the public
+[`loom-llama.cpp`](https://github.com/sky-is-green/loom-llama.cpp) checkout
+(used here for export/quantization tooling; the default runtime for the
+released files is Strata's `strata-facet` fork, setup in
+[`engine.md`](engine.md)), `<scion>` is a checkout of the public
 [`sky-is-green/scion`](https://github.com/sky-is-green/scion) repository,
 `<work>` is a scratch/imatrix directory.
 
@@ -16,10 +18,11 @@ Paths are placeholders: `<engine>` is a
 
 - Base weights: `Qwen/Qwen4-35B-A3B-FP8` (Apache-2.0).
 - Exporter: `<scion>/qwen 3.8/moe/qwen4exp_export.py`.
-- Engine:
+- Quantization/build engine (Loom backup toolchain):
   [sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp),
   tag [`loom-v1.0.1`](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1)
-  (Facet/RDNA3 engine; see [`engine.md`](engine.md)).
+  (Facet/RDNA3; see [`engine.md`](engine.md)). The default runtime for the
+  released files is Strata's `strata-facet` fork (`./strata-setup`).
 - The exporter needs the full PLE table shards in the model directory.
 - One base checkpoint, two names: the base model runs **top-8** experts natively
   (A3B); Facet bakes **top-12** into the GGUF metadata and calls that A4B. No

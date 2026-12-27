@@ -1,4 +1,11 @@
-# Running under 12 GB VRAM and 32 GB RAM
+# Running under 12 GB VRAM and 32 GB RAM (Loom backup profiles)
+
+Strata is the default runtime; its setup, exact-parity flags and measurements
+(on a 20 GB card, where all 10,240 experts fit in VRAM) are in the fork's
+[`docs/FACET.md`](https://github.com/sky-is-green/Strata/blob/strata-facet/docs/FACET.md).
+Run `./strata-setup` from a `sky-is-green/Strata` `strata-facet` checkout. The
+profiles below are the Loom v1.0.1 backup runtime's 12 GB / 32 GB-host results
+(and the source of the vision profiles).
 
 All numbers here were measured on one RX 7900 XT 20 GB (gfx1100), Loom v1.0.1
 (`loom-scion-absorb/build-hip-release`), with the small body, the Q4_G128 PLE
@@ -6,8 +13,9 @@ table and the shipped vision projector + MTP where noted. "VRAM" is
 `amd-smi` VRAM; "MEM_USAGE" in parentheses includes GTT. Host RAM is the
 server's VmHWM.
 
-The PLE table (10.56 GB) stays on host/SSD and is loaded with `--ple`; it is
-not part of VRAM residency. The `small`/`quality` bodies are baked top-12.
+The PLE table (10.56 GB) stays on host/SSD and is loaded with `--ple` (Strata
+passes it as `--ple-gguf` with `--ple-io direct`); it is not part of VRAM
+residency. The `small`/`quality` bodies are baked top-12.
 
 ## 1. 12 GB ship profile
 
