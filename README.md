@@ -73,7 +73,11 @@ post (`FACET-COMMUNITY-NOTES.md` in the program archive).
 
 ## Quick start (Strata, recommended)
 
-From a checkout of the `strata-facet` fork on Linux with AMD ROCm:
+Requirements: Linux x86-64 with AMD ROCm (`hipconfig`, `rocminfo`), Python
+3.10+ with `venv`, CMake, Ninja, curl, and about 40 GB free disk for the small
+point (~45 GB for quality). No prebuilt engine, virtualenv, or model files are
+needed; the first run creates `.venv`, builds `q4_facet`, and downloads the
+weights.
 
 ```bash
 git clone -b strata-facet https://github.com/sky-is-green/Strata

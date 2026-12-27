@@ -6,7 +6,10 @@ Facet's default recommended runtime is the
 [`strata-facet` fork](https://github.com/sky-is-green/Strata/tree/strata-facet)
 of [sky-is-green/Strata](https://github.com/sky-is-green/Strata).
 
-From a checkout on Linux with AMD ROCm:
+Requirements: Linux x86-64 with AMD ROCm (`hipconfig`, `rocminfo`), Python
+3.10+ with `venv`, CMake, Ninja, curl, and about 40 GB free disk for the small
+point (~45 GB for quality). The first run creates `.venv`, builds `q4_facet`,
+and downloads the weights; verified from a clean clone on Linux ROCm gfx1100.
 
 ```bash
 git clone -b strata-facet https://github.com/sky-is-green/Strata

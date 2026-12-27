@@ -59,6 +59,11 @@ HF:
 
 ### Strata (recommended, Linux ROCm/HIP)
 
+Requirements: Linux x86-64 with AMD ROCm (`hipconfig`, `rocminfo`), Python
+3.10+ with `venv`, CMake, Ninja, curl, and about 40 GB free disk for the small
+point (~45 GB for quality). The first run creates `.venv`, builds `q4_facet`,
+and downloads the weights; no prebuilt engine or model files are required.
+
 ```bash
 git clone -b strata-facet https://github.com/sky-is-green/Strata
 cd Strata

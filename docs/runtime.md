@@ -3,9 +3,11 @@
 Strata is the default runtime; its setup, exact-parity flags and measurements
 (on a 20 GB card, where all 10,240 experts fit in VRAM) are in the fork's
 [`docs/FACET.md`](https://github.com/sky-is-green/Strata/blob/strata-facet/docs/FACET.md).
-Run `./strata-setup` from a `sky-is-green/Strata` `strata-facet` checkout. The
-profiles below are the Loom v1.0.1 backup runtime's 12 GB / 32 GB-host results
-(and the source of the vision profiles).
+Run `./strata-setup` from a `sky-is-green/Strata` `strata-facet` checkout
+(Linux x86-64, AMD ROCm, Python 3.10+ with venv, CMake, Ninja, curl, ~40 GB
+free disk; the first run creates `.venv`, builds `q4_facet` and downloads the
+weights). The profiles below are the Loom v1.0.1 backup runtime's 12 GB /
+32 GB-host results (and the source of the vision profiles).
 
 All numbers here were measured on one RX 7900 XT 20 GB (gfx1100), Loom v1.0.1
 (`loom-scion-absorb/build-hip-release`), with the small body, the Q4_G128 PLE
