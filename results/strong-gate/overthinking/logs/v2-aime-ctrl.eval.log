@@ -1,0 +1,37 @@
+rerun: 30 items, 0 done, 30 to run
+[1/30] reasoning:aime2025:6 ok 3480 tok 58s
+[2/30] reasoning:aime2025:24 ok 3665 tok 61s
+[3/30] reasoning:aime2025:0 ok 596 tok 10s
+[4/30] reasoning:aime2025:26 ok 2405 tok 40s
+[5/30] reasoning:aime2025:5 ok 1142 tok 19s
+  elapsed 121s
+[6/30] reasoning:aime2025:1 ok 7463 tok 125s
+[7/30] reasoning:aime2025:21 ok 1210 tok 20s
+[8/30] reasoning:aime2025:28 ok 6055 tok 102s
+[9/30] reasoning:aime2025:3 ok 1084 tok 19s
+[10/30] reasoning:aime2025:18 ok 1693 tok 29s
+  elapsed 271s
+[11/30] reasoning:aime2025:15 ok 1098 tok 19s
+[12/30] reasoning:aime2025:12 ok 17159 tok 292s
+[13/30] reasoning:aime2025:11 ok 7810 tok 136s
+[14/30] reasoning:aime2025:22 ok 26575 tok 462s
+[15/30] reasoning:aime2025:10 ok 15316 tok 276s
+  elapsed 884s
+[16/30] reasoning:aime2025:14 ok 32677 tok 586s
+[17/30] reasoning:aime2025:23 ok 2171 tok 39s
+[18/30] reasoning:aime2025:13 ok 32619 tok 588s
+[19/30] reasoning:aime2025:17 ok 8961 tok 155s
+[20/30] reasoning:aime2025:9 ok 4280 tok 75s
+  elapsed 1216s
+[21/30] reasoning:aime2025:16 ok 929 tok 17s
+[22/30] reasoning:aime2025:4 ok 4245 tok 76s
+[23/30] reasoning:aime2025:29 ok 17049 tok 297s
+[24/30] reasoning:aime2025:2 ok 826 tok 15s
+[25/30] reasoning:hmmt2024:19 ok 2035 tok 36s
+  elapsed 1360s
+[26/30] reasoning:aime2025:27 ok 29058 tok 515s
+[27/30] reasoning:hmmt2024:16 ok 17775 tok 309s
+[28/30] reasoning:hmmt2024:8 ok 32641 tok 581s
+[29/30] reasoning:hmmt2024:15 ok 32648 tok 573s
+[30/30] reasoning:hmmt2024:21 ok 32655 tok 510s
+  elapsed 2180s

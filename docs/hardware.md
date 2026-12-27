@@ -1,26 +1,33 @@
 # Hardware envelope
 
-The release was built and evaluated on one workstation. The limits matter for
-reproduction.
+The release and the 2026-12 follow-up were built and evaluated on one
+workstation; all runtime numbers are single-card cold-start measurements
+unless noted.
 
-- Host RAM: 30 GB. The full PLE table is 10.56 GB and stays on host/SSD; the
-  F16 vision projector is 0.90 GB.
-- GPU1: 20 GB, non-display card. This is the large-model card.
-- GPU0: display card, about 18 GB usable. Use it only for a second job when
-  host RAM allows.
-- One large model at a time. A 12-15 GB body plus the 10.56 GB table plus the
-  0.90 GB projector is about 24-27 GB; a second large model does not fit in
-  30 GB.
-- Two large models plus the table want about 37.5 GB working set. 48 GB total
-  is the practical minimum; 64 GB is comfortable.
-- 16k AIME with three slots: `-c 49152 -np 3`, about 13 GB VRAM on GPU1.
-- 32k embedding server: `-c 32768 -np 1`, about 13.7 GB VRAM. It cannot run
-  beside a second large model on the 30 GB host.
-- 32k confirm smoke: small point, `-c 32768 -np 1`, one reasoning item used
-  10,590 completion tokens in 192 s. The full 300 is long but fits.
-- MTP bench: `-c 4096 -np 1`, about 13-15 GB VRAM depending on the head.
-- CUDA release smoke: a 4090/3090-class 24 GB card is enough. Validated on an
-  RTX 4090: 14.1 GB VRAM at 16k with MTP.
-
-The local box is enough for both Facet points, the 30-item screen, and the
-150-item vision set. A 48-64 GB host is comfortable for side-by-side work.
+- **GPU (measurement card):** one RX 7900 XT 20 GB (gfx1100, ROCm, Loom
+  v1.0.1); a second card is used only for dual-GPU 1M context tests and for
+  running a second benchmark.
+- **Host RAM:** 30 GB on the original box; 32 GB is the shipping target. The
+  PLE table (10.56 GB) stays on host/SSD and is loaded with `--ple`; it is not
+  GPU-resident. The F16 projector is 0.90 GB, the Q8 candidate 0.614 GB.
+- **12 GB ship profile (release small):** `MOE_EXPERT_CACHE_MIB=6144`, 16K f16
+  KV, MTP n=2, F16 mmproj: peak **11.1 GB VRAM / 11.6 GB MEM_USAGE**, host
+  VmHWM ~14.5-14.9 GiB. 32K q8_0 profile: 11.2/11.6 GB peak. Details in
+  [`runtime.md`](runtime.md).
+- **Smaller candidates:** small-MTP-Q4K peak 11.2/11.7 GB at cache 6912;
+  quality-MTP-Q4K peak 11.0/11.5 GB at cache 6656. Host VmHWM 14.5-16.7 GiB
+  depending on package/cache.
+- **Large-context single-card envelope:** 16k f16 12.1 GB; 256k f16 18.0 GB;
+  512k q8_0 19.0 GB; 1M q4_0 20.4 GB with `-b 128 -ub 32` (~45 min prefill).
+- **Two-card 1M:** q8_0 14.3/14.1 GB per card (2109 tok/s prefill, 24.8 tok/s
+  decode); f16 20.4/19.4 GB per card (tight). Use explicit
+  `--split-mode layer` and `--device ROCm0,ROCm1`.
+- **AIME / server concurrency:** AIME-30 16K cap `-c 49152 -np 3` uses about
+  13 GB VRAM on the measurement card; 32K confirm `-c 98304 -np 3` fits the
+  20 GB card. Only run one large model at a time on a 30 GB host; 48-64 GB is
+  comfortable for side-by-side work.
+- **CUDA:** validated on an RTX 4090 24 GB (16k text and MTP pass; 14.1 GB
+  VRAM at 16k with MTP). Linux and Windows CPU packages are CI-built; CUDA and
+  macOS build from the `loom-v1.0.1` tag.
+- **Local box:** 2 x RX 7900 XT 20 GB, 30 GB RAM (32 GB target); the package,
+  AIME screen, and Vision150 all fit and run locally.

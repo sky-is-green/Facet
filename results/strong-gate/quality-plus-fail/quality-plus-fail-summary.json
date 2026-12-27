@@ -1,0 +1,1356 @@
+{
+  "aime-gpqa": [
+    {
+      "id": "reasoning:aime2025:6",
+      "status": "SOLVED",
+      "pred": "821",
+      "gold": "821",
+      "tok": 2831
+    },
+    {
+      "id": "reasoning:aime2025:14",
+      "status": "STILL_CAP",
+      "tok": 65445
+    },
+    {
+      "id": "reasoning:hmmt2024:19",
+      "status": "STILL_CAP",
+      "tok": 65387
+    },
+    {
+      "id": "reasoning:hmmt2024:8",
+      "status": "SOLVED",
+      "pred": "7521",
+      "gold": "7521",
+      "tok": 9860
+    },
+    {
+      "id": "reasoning:hmmt2024:15",
+      "status": "SOLVED",
+      "pred": "840+35=875",
+      "gold": "875",
+      "tok": 14075
+    },
+    {
+      "id": "reasoning:aime2025:9",
+      "status": "SOLVED",
+      "pred": "81",
+      "gold": "81",
+      "tok": 33589
+    },
+    {
+      "id": "gpqa_diamond:10",
+      "status": "SOLVED",
+      "pred": "D",
+      "gold": "D",
+      "tok": 9468
+    },
+    {
+      "id": "reasoning:hmmt2024:21",
+      "status": "STILL_CAP",
+      "tok": 65423
+    },
+    {
+      "id": "gpqa_diamond:21",
+      "status": "WRONG",
+      "pred": "B",
+      "gold": "C",
+      "tok": 2238
+    },
+    {
+      "id": "gpqa_diamond:8",
+      "status": "STILL_CAP",
+      "tok": 65269
+    },
+    {
+      "id": "gpqa_diamond:17",
+      "status": "WRONG",
+      "pred": "A",
+      "gold": "D",
+      "tok": 1929
+    },
+    {
+      "id": "gpqa_diamond:30",
+      "status": "WRONG",
+      "pred": "A",
+      "gold": "B",
+      "tok": 1038
+    },
+    {
+      "id": "gpqa_diamond:15",
+      "status": "STILL_CAP",
+      "tok": 65310
+    },
+    {
+      "id": "gpqa_diamond:47",
+      "status": "SOLVED",
+      "pred": "C",
+      "gold": "C",
+      "tok": 11987
+    },
+    {
+      "id": "gpqa_diamond:63",
+      "status": "WRONG",
+      "pred": "B",
+      "gold": "C",
+      "tok": 4335
+    },
+    {
+      "id": "gpqa_diamond:32",
+      "status": "STILL_CAP",
+      "tok": 65214
+    }
+  ],
+  "reasoning": [],
+  "ifeval": [
+    {
+      "id": "ifeval:7",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 352
+    },
+    {
+      "id": "ifeval:19",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": false,
+      "tok": 46
+    },
+    {
+      "id": "ifeval:23",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 328
+    },
+    {
+      "id": "ifeval:13",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 908
+    },
+    {
+      "id": "ifeval:33",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 210
+    },
+    {
+      "id": "ifeval:74",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 58
+    },
+    {
+      "id": "ifeval:59",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 344
+    },
+    {
+      "id": "ifeval:85",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 199
+    },
+    {
+      "id": "ifeval:90",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 319
+    },
+    {
+      "id": "ifeval:89",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 422
+    },
+    {
+      "id": "ifeval:97",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 121
+    },
+    {
+      "id": "ifeval:99",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 300
+    },
+    {
+      "id": "ifeval:102",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 230
+    },
+    {
+      "id": "ifeval:95",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 1294
+    },
+    {
+      "id": "ifeval:122",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 13
+    },
+    {
+      "id": "ifeval:115",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 704
+    },
+    {
+      "id": "ifeval:124",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 310
+    },
+    {
+      "id": "ifeval:131",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 215
+    },
+    {
+      "id": "ifeval:139",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 3
+    },
+    {
+      "id": "ifeval:133",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 1257
+    },
+    {
+      "id": "ifeval:145",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 1344
+    },
+    {
+      "id": "ifeval:152",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 36
+    },
+    {
+      "id": "ifeval:151",
+      "status": "SOLVED_LOOSE_ONLY",
+      "strict": false,
+      "loose": true,
+      "tok": 738
+    },
+    {
+      "id": "ifeval:153",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 841
+    },
+    {
+      "id": "ifeval:156",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 617
+    },
+    {
+      "id": "ifeval:161",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 604
+    },
+    {
+      "id": "ifeval:162",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 304
+    },
+    {
+      "id": "ifeval:163",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 118
+    },
+    {
+      "id": "ifeval:165",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 418
+    },
+    {
+      "id": "ifeval:175",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 123
+    },
+    {
+      "id": "ifeval:180",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 123
+    },
+    {
+      "id": "ifeval:185",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 350
+    },
+    {
+      "id": "ifeval:170",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 941
+    },
+    {
+      "id": "ifeval:188",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 4
+    },
+    {
+      "id": "ifeval:203",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 43
+    },
+    {
+      "id": "ifeval:206",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 73
+    },
+    {
+      "id": "ifeval:209",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 325
+    },
+    {
+      "id": "ifeval:193",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 1243
+    },
+    {
+      "id": "ifeval:212",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 846
+    },
+    {
+      "id": "ifeval:214",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 169
+    },
+    {
+      "id": "ifeval:215",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 72
+    },
+    {
+      "id": "ifeval:217",
+      "status": "SOLVED_LOOSE_ONLY",
+      "strict": false,
+      "loose": true,
+      "tok": 183
+    },
+    {
+      "id": "ifeval:251",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 563
+    },
+    {
+      "id": "ifeval:261",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 276
+    },
+    {
+      "id": "ifeval:264",
+      "status": "SOLVED_LOOSE_ONLY",
+      "strict": false,
+      "loose": true,
+      "tok": 364
+    },
+    {
+      "id": "ifeval:257",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 1399
+    },
+    {
+      "id": "ifeval:267",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 615
+    },
+    {
+      "id": "ifeval:270",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 447
+    },
+    {
+      "id": "ifeval:272",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 356
+    },
+    {
+      "id": "ifeval:277",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 206
+    },
+    {
+      "id": "ifeval:290",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 221
+    },
+    {
+      "id": "ifeval:288",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 307
+    },
+    {
+      "id": "ifeval:316",
+      "status": "SOLVED_LOOSE_ONLY",
+      "strict": false,
+      "loose": true,
+      "tok": 263
+    },
+    {
+      "id": "ifeval:296",
+      "status": "SOLVED_LOOSE_ONLY",
+      "strict": false,
+      "loose": true,
+      "tok": 373
+    },
+    {
+      "id": "ifeval:317",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 45
+    },
+    {
+      "id": "ifeval:325",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 204
+    },
+    {
+      "id": "ifeval:337",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 170
+    },
+    {
+      "id": "ifeval:322",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 514
+    },
+    {
+      "id": "ifeval:341",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 24
+    },
+    {
+      "id": "ifeval:339",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 772
+    },
+    {
+      "id": "ifeval:369",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 643
+    },
+    {
+      "id": "ifeval:377",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 203
+    },
+    {
+      "id": "ifeval:394",
+      "status": "SOLVED_LOOSE_ONLY",
+      "strict": false,
+      "loose": true,
+      "tok": 226
+    },
+    {
+      "id": "ifeval:402",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 389
+    },
+    {
+      "id": "ifeval:403",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 411
+    },
+    {
+      "id": "ifeval:400",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 896
+    },
+    {
+      "id": "ifeval:415",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 15
+    },
+    {
+      "id": "ifeval:413",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 170
+    },
+    {
+      "id": "ifeval:421",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 151
+    },
+    {
+      "id": "ifeval:419",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 736
+    },
+    {
+      "id": "ifeval:433",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 532
+    },
+    {
+      "id": "ifeval:435",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 166
+    },
+    {
+      "id": "ifeval:440",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 72
+    },
+    {
+      "id": "ifeval:438",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 380
+    },
+    {
+      "id": "ifeval:443",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 638
+    },
+    {
+      "id": "ifeval:444",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 756
+    },
+    {
+      "id": "ifeval:453",
+      "status": "SOLVED_LOOSE_ONLY",
+      "strict": false,
+      "loose": true,
+      "tok": 72
+    },
+    {
+      "id": "ifeval:445",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 870
+    },
+    {
+      "id": "ifeval:454",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 567
+    },
+    {
+      "id": "ifeval:461",
+      "status": "SOLVED_LOOSE_ONLY",
+      "strict": false,
+      "loose": true,
+      "tok": 106
+    },
+    {
+      "id": "ifeval:455",
+      "status": "SOLVED_LOOSE_ONLY",
+      "strict": false,
+      "loose": true,
+      "tok": 232
+    },
+    {
+      "id": "ifeval:463",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 199
+    },
+    {
+      "id": "ifeval:472",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 24
+    },
+    {
+      "id": "ifeval:477",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 214
+    },
+    {
+      "id": "ifeval:478",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 147
+    },
+    {
+      "id": "ifeval:479",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 819
+    },
+    {
+      "id": "ifeval:483",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 521
+    },
+    {
+      "id": "ifeval:486",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 604
+    },
+    {
+      "id": "ifeval:468",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 3209
+    },
+    {
+      "id": "ifeval:503",
+      "status": "SOLVED_LOOSE_ONLY",
+      "strict": false,
+      "loose": true,
+      "tok": 19
+    },
+    {
+      "id": "ifeval:509",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 297
+    },
+    {
+      "id": "ifeval:492",
+      "status": "STILL_FAIL",
+      "strict": false,
+      "loose": false,
+      "tok": 1113
+    },
+    {
+      "id": "ifeval:523",
+      "status": "SOLVED_LOOSE_ONLY",
+      "strict": false,
+      "loose": true,
+      "tok": 486
+    },
+    {
+      "id": "ifeval:514",
+      "status": "SOLVED_STRICT",
+      "strict": true,
+      "loose": true,
+      "tok": 712
+    },
+    {
+      "id": "ifeval:528",
+      "status": "SOLVED_LOOSE_ONLY",
+      "strict": false,
+      "loose": true,
+      "tok": 83
+    }
+  ],
+  "vision": [
+    {
+      "id": "vision:chartqa_00729",
+      "status": "STILL_FAIL",
+      "finish": "stop",
+      "answer": "31 and 55.88",
+      "grade": {
+        "id": "vision:chartqa_00729",
+        "correct": false,
+        "prediction": "31 and 55.88"
+      }
+    },
+    {
+      "id": "vision:chartqa_00102",
+      "status": "STILL_FAIL",
+      "finish": "stop",
+      "answer": "8",
+      "grade": {
+        "id": "vision:chartqa_00102",
+        "correct": false,
+        "prediction": "8"
+      }
+    },
+    {
+      "id": "vision:mmmu:validation_Agriculture_21",
+      "status": "SOLVED",
+      "finish": "stop",
+      "answer": "The pods display irregular dark necrotic lesions, water\u2011soaked spots, and localized blackening typical of fungal/bacterial infection (e.g., chocolate spot or ascochyta blight), rather than uniform environmental damage. These lesion patterns indicate a living pathogen.\n\nB",
+      "grade": {
+        "id": "vision:mmmu:validation_Agriculture_21",
+        "correct": true,
+        "prediction": "B"
+      }
+    },
+    {
+      "id": "vision:mmmu:validation_History_5",
+      "status": "STILL_FAIL",
+      "finish": "stop",
+      "answer": "B",
+      "grade": {
+        "id": "vision:mmmu:validation_History_5",
+        "correct": false,
+        "prediction": "B"
+      }
+    },
+    {
+      "id": "vision:mmmu:validation_Math_13",
+      "status": "STILL_FAIL",
+      "finish": "stop",
+      "answer": "Setting the center at the origin, the octagon's top edge $AB$ lies at $y=\\frac{4}{2}(1+\\sqrt2)=2+2\\sqrt2$ with $x=\\pm2$, so $A=(-2,2+2\\sqrt2)$, $B=(2,2+2\\sqrt2)$. The hexagon's top edge $DC$ lies at $y=4\\sin60^\\circ=2\\sqrt3$ with $x=\\pm2$, so $D=(-2,2\\sqrt3)$, $C=(2,2\\sqrt3)$.\n\nThus $ABCD$ is a rectangle of width $4$ and height $(2+2\\sqrt2)-2\\sqrt3$, giving area $8+8\\sqrt2-8\\sqrt3$, which matches none of the listed options.\n\nE",
+      "grade": {
+        "id": "vision:mmmu:validation_Math_13",
+        "correct": false,
+        "prediction": "E"
+      }
+    },
+    {
+      "id": "vision:mmmu:validation_Marketing_12",
+      "status": "STILL_FAIL",
+      "finish": "length",
+      "answer": "",
+      "grade": {
+        "id": "vision:mmmu:validation_Marketing_12",
+        "correct": false,
+        "prediction": ""
+      }
+    },
+    {
+      "id": "vision:mmmu:validation_Accounting_5",
+      "status": "STILL_FAIL",
+      "finish": "stop",
+      "answer": "The weighted\u2011average equivalent units for conversion = Units transferred out + (Ending WIP \u00d7 conversion %). Ending WIP = Beginning + Started \u2212 Transferred.\n\n- Q1: 235,000 + (20,000 \u00d7 50%) = 245,000\n- Q2: 250,000 + (27,500 \u00d7 40%) = 261,000\n- Q3: 275,000 + (18,600 \u00d7 45%) = 283,370\n- Q4: 280,000 + (26,500 \u00d7 60%) = 295,900\n\nD",
+      "grade": {
+        "id": "vision:mmmu:validation_Accounting_5",
+        "correct": false,
+        "prediction": "D"
+      }
+    },
+    {
+      "id": "vision:mmmu:validation_Music_30",
+      "status": "STILL_FAIL",
+      "finish": "stop",
+      "answer": "B",
+      "grade": {
+        "id": "vision:mmmu:validation_Music_30",
+        "correct": false,
+        "prediction": "B"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "id": "tools:files:21",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:21",
+        "correct": false,
+        "calls": 7
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:22",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:22",
+        "correct": false,
+        "calls": 8
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:23",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:23",
+        "correct": false,
+        "calls": 7
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:24",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:24",
+        "correct": false,
+        "calls": 8
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:25",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:25",
+        "correct": false,
+        "calls": 9
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:26",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:26",
+        "correct": false,
+        "calls": 7
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:27",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:27",
+        "correct": false,
+        "calls": 7
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:28",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:28",
+        "correct": false,
+        "calls": 7
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:29",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:29",
+        "correct": false,
+        "calls": 7
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:30",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:30",
+        "correct": false,
+        "calls": 10
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:31",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:31",
+        "correct": false,
+        "calls": 8
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:32",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:32",
+        "correct": false,
+        "calls": 8
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:33",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:33",
+        "correct": false,
+        "calls": 7
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:34",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:34",
+        "correct": false,
+        "calls": 7
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:35",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:35",
+        "correct": false,
+        "calls": 7
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:36",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:36",
+        "correct": false,
+        "calls": 7
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:37",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:37",
+        "correct": false,
+        "error": "call 4 fs_move: no such file /inbox/batch16_c.log"
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:38",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:38",
+        "correct": false,
+        "calls": 9
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:39",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:39",
+        "correct": false,
+        "calls": 7
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:files:40",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:files:40",
+        "correct": false,
+        "calls": 7
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:api:41",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:api:41",
+        "correct": false,
+        "calls": 1
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:api:51",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:api:51",
+        "correct": false,
+        "calls": 6
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:api:54",
+      "status": "SOLVED",
+      "grade": {
+        "id": "tools:api:54",
+        "correct": true,
+        "calls": 8
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:api:59",
+      "status": "SOLVED",
+      "grade": {
+        "id": "tools:api:59",
+        "correct": true,
+        "calls": 5
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:tabular:81",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:81",
+        "correct": false,
+        "error": "call 1 table_delete: bad op =="
+      },
+      "finish": "tool_calls"
+    },
+    {
+      "id": "tools:tabular:83",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:83",
+        "correct": false,
+        "error": "call 0 table_delete: bad op =="
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:tabular:84",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:84",
+        "correct": false,
+        "error": "call 0 table_delete: bad op eq"
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:tabular:85",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:85",
+        "correct": false,
+        "error": "call 0 table_delete: bad op eq"
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:tabular:86",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:86",
+        "correct": false,
+        "error": "call 0 table_delete: bad op =="
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:tabular:87",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:87",
+        "correct": false,
+        "error": "call 0 table_delete: bad op =="
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:tabular:90",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:90",
+        "correct": false,
+        "error": "call 0 table_delete: bad op =="
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:tabular:91",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:91",
+        "correct": false,
+        "error": "call 1 table_delete: bad op eq"
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:tabular:92",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:92",
+        "correct": false,
+        "error": "call 0 table_delete: bad op =="
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:tabular:93",
+      "status": "SOLVED",
+      "grade": {
+        "id": "tools:tabular:93",
+        "correct": true,
+        "calls": 4
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:tabular:94",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:94",
+        "correct": false,
+        "error": "call 0 table_delete: bad op eq"
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:tabular:95",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:95",
+        "correct": false,
+        "error": "call 0 table_delete: bad op =="
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:tabular:96",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:96",
+        "correct": false,
+        "error": "call 0 table_delete: bad op =="
+      },
+      "finish": "tool_calls"
+    },
+    {
+      "id": "tools:tabular:97",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:97",
+        "correct": false,
+        "error": "call 0 table_delete: bad op =="
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:tabular:98",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:98",
+        "correct": false,
+        "error": "call 0 table_delete: bad op eq"
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:tabular:99",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:99",
+        "correct": false,
+        "error": "call 0 table_delete: bad op =="
+      },
+      "finish": "stop"
+    },
+    {
+      "id": "tools:tabular:100",
+      "status": "STILL_FAIL",
+      "grade": {
+        "id": "tools:tabular:100",
+        "correct": false,
+        "error": "call 1 table_delete: bad op =="
+      },
+      "finish": "stop"
+    }
+  ],
+  "coding": [
+    {
+      "id": "coding:cf:1575_B._Building_an_Amusement_Park",
+      "status": "WRONG",
+      "detail": "tests failed",
+      "finish": "stop"
+    },
+    {
+      "id": "coding:cf:1579_G._Minimal_Coverage",
+      "status": "STILL_CAP",
+      "tok": 32768
+    },
+    {
+      "id": "coding:cf:1598_E._Staircases",
+      "status": "STILL_CAP",
+      "tok": 32768
+    },
+    {
+      "id": "coding:cf:1599_H._Hidden_Fortress",
+      "status": "WRONG",
+      "detail": "tests failed",
+      "finish": "stop"
+    },
+    {
+      "id": "coding:cf:1601_C._Optimal_Insertion",
+      "status": "STILL_CAP",
+      "tok": 32768
+    },
+    {
+      "id": "coding:cf:1604_E._Extreme_Extension",
+      "status": "STILL_CAP",
+      "tok": 32768
+    },
+    {
+      "id": "coding:cf:1606_E._Arena",
+      "status": "STILL_CAP",
+      "tok": 32768
+    },
+    {
+      "id": "coding:cf:1615_D._X(or)-mas_Tree",
+      "status": "WRONG",
+      "detail": "tests failed",
+      "finish": "stop"
+    },
+    {
+      "id": "coding:cf:1615_E._Purple_Crayon",
+      "status": "STILL_CAP",
+      "tok": 32768
+    },
+    {
+      "id": "coding:cf:1618_F._Reverse",
+      "status": "STILL_CAP",
+      "tok": 32768
+    },
+    {
+      "id": "coding:cf:1619_F._Let's_Play_the_Hat?",
+      "status": "WRONG",
+      "detail": "tests failed",
+      "finish": "stop"
+    },
+    {
+      "id": "coding:lcb:abc392_d",
+      "status": "WRONG",
+      "detail": "tests failed",
+      "finish": "stop"
+    },
+    {
+      "id": "coding:lcb:abc397_g",
+      "status": "STILL_CAP",
+      "tok": 32768
+    },
+    {
+      "id": "coding:lcb:arc191_a",
+      "status": "STILL_CAP",
+      "tok": 32768
+    },
+    {
+      "id": "coding:lcb:arc192_b",
+      "status": "STILL_CAP",
+      "tok": 32768
+    }
+  ]
+}

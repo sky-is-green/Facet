@@ -1,0 +1,415 @@
+{
+ "marker_list": [
+  "_perhaps",
+  "_maybe",
+  "_wait",
+  "_Wait",
+  "_actually",
+  "_hold",
+  "_Hmm",
+  "_hmm",
+  "_Alternatively",
+  "_alternatively",
+  "_However",
+  "_however",
+  "_instead",
+  "_Instead",
+  "_But",
+  "_but",
+  "_though",
+  "_although",
+  "_yet",
+  "_rather",
+  "_unless",
+  "_otherwise",
+  "_nonetheless",
+  "_nevertheless",
+  "_regardless",
+  "_still",
+  "_anyway",
+  "_Or",
+  "_or",
+  "_either",
+  "_whether",
+  "_uncertain",
+  "_unsure",
+  "_possibly",
+  "_might",
+  "_could",
+  "_another",
+  "_different",
+  "_reconsider",
+  "_rethink",
+  "_backtrack",
+  "_retry",
+  "_recheck",
+  "_revisit",
+  "_doubt",
+  "_confused",
+  "_wrong",
+  "_mistake",
+  "_error",
+  "_incorrect"
+ ],
+ "single_token_markers": [
+  {
+   "marker": "_perhaps",
+   "text": " perhaps",
+   "id": 8106,
+   "token": "\u0120perhaps"
+  },
+  {
+   "marker": "_maybe",
+   "text": " maybe",
+   "id": 6970,
+   "token": "\u0120maybe"
+  },
+  {
+   "marker": "_wait",
+   "text": " wait",
+   "id": 3655,
+   "token": "\u0120wait"
+  },
+  {
+   "marker": "_Wait",
+   "text": " Wait",
+   "id": 13428,
+   "token": "\u0120Wait"
+  },
+  {
+   "marker": "_actually",
+   "text": " actually",
+   "id": 3404,
+   "token": "\u0120actually"
+  },
+  {
+   "marker": "_hold",
+   "text": " hold",
+   "id": 3222,
+   "token": "\u0120hold"
+  },
+  {
+   "marker": "_Hmm",
+   "text": " Hmm",
+   "id": 85152,
+   "token": "\u0120Hmm"
+  },
+  {
+   "marker": "_hmm",
+   "text": " hmm",
+   "id": 84485,
+   "token": "\u0120hmm"
+  },
+  {
+   "marker": "_Alternatively",
+   "text": " Alternatively",
+   "id": 37201,
+   "token": "\u0120Alternatively"
+  },
+  {
+   "marker": "_alternatively",
+   "text": " alternatively",
+   "id": 66073,
+   "token": "\u0120alternatively"
+  },
+  {
+   "marker": "_However",
+   "text": " However",
+   "id": 4213,
+   "token": "\u0120However"
+  },
+  {
+   "marker": "_however",
+   "text": " however",
+   "id": 4611,
+   "token": "\u0120however"
+  },
+  {
+   "marker": "_instead",
+   "text": " instead",
+   "id": 4370,
+   "token": "\u0120instead"
+  },
+  {
+   "marker": "_Instead",
+   "text": " Instead",
+   "id": 11746,
+   "token": "\u0120Instead"
+  },
+  {
+   "marker": "_But",
+   "text": " But",
+   "id": 1921,
+   "token": "\u0120But"
+  },
+  {
+   "marker": "_but",
+   "text": " but",
+   "id": 694,
+   "token": "\u0120but"
+  },
+  {
+   "marker": "_though",
+   "text": " though",
+   "id": 3384,
+   "token": "\u0120though"
+  },
+  {
+   "marker": "_although",
+   "text": " although",
+   "id": 7643,
+   "token": "\u0120although"
+  },
+  {
+   "marker": "_yet",
+   "text": " yet",
+   "id": 3482,
+   "token": "\u0120yet"
+  },
+  {
+   "marker": "_rather",
+   "text": " rather",
+   "id": 4598,
+   "token": "\u0120rather"
+  },
+  {
+   "marker": "_unless",
+   "text": " unless",
+   "id": 7014,
+   "token": "\u0120unless"
+  },
+  {
+   "marker": "_otherwise",
+   "text": " otherwise",
+   "id": 5752,
+   "token": "\u0120otherwise"
+  },
+  {
+   "marker": "_nonetheless",
+   "text": " nonetheless",
+   "id": 36563,
+   "token": "\u0120nonetheless"
+  },
+  {
+   "marker": "_nevertheless",
+   "text": " nevertheless",
+   "id": 35999,
+   "token": "\u0120nevertheless"
+  },
+  {
+   "marker": "_regardless",
+   "text": " regardless",
+   "id": 15029,
+   "token": "\u0120regardless"
+  },
+  {
+   "marker": "_still",
+   "text": " still",
+   "id": 1990,
+   "token": "\u0120still"
+  },
+  {
+   "marker": "_anyway",
+   "text": " anyway",
+   "id": 13264,
+   "token": "\u0120anyway"
+  },
+  {
+   "marker": "_Or",
+   "text": " Or",
+   "id": 2441,
+   "token": "\u0120Or"
+  },
+  {
+   "marker": "_or",
+   "text": " or",
+   "id": 466,
+   "token": "\u0120or"
+  },
+  {
+   "marker": "_either",
+   "text": " either",
+   "id": 2892,
+   "token": "\u0120either"
+  },
+  {
+   "marker": "_whether",
+   "text": " whether",
+   "id": 3315,
+   "token": "\u0120whether"
+  },
+  {
+   "marker": "_uncertain",
+   "text": " uncertain",
+   "id": 33955,
+   "token": "\u0120uncertain"
+  },
+  {
+   "marker": "_unsure",
+   "text": " unsure",
+   "id": 41484,
+   "token": "\u0120unsure"
+  },
+  {
+   "marker": "_possibly",
+   "text": " possibly",
+   "id": 10451,
+   "token": "\u0120possibly"
+  },
+  {
+   "marker": "_might",
+   "text": " might",
+   "id": 2493,
+   "token": "\u0120might"
+  },
+  {
+   "marker": "_could",
+   "text": " could",
+   "id": 1362,
+   "token": "\u0120could"
+  },
+  {
+   "marker": "_another",
+   "text": " another",
+   "id": 2361,
+   "token": "\u0120another"
+  },
+  {
+   "marker": "_different",
+   "text": " different",
+   "id": 2086,
+   "token": "\u0120different"
+  },
+  {
+   "marker": "_reconsider",
+   "text": " reconsider",
+   "id": 37781,
+   "token": "\u0120reconsider"
+  },
+  {
+   "marker": "_rethink",
+   "text": " rethink",
+   "id": 73071,
+   "token": "\u0120rethink"
+  },
+  {
+   "marker": "_backtrack",
+   "text": " backtrack",
+   "id": 95500,
+   "token": "\u0120backtrack"
+  },
+  {
+   "marker": "_retry",
+   "text": " retry",
+   "id": 21979,
+   "token": "\u0120retry"
+  },
+  {
+   "marker": "_revisit",
+   "text": " revisit",
+   "id": 62586,
+   "token": "\u0120revisit"
+  },
+  {
+   "marker": "_doubt",
+   "text": " doubt",
+   "id": 10179,
+   "token": "\u0120doubt"
+  },
+  {
+   "marker": "_confused",
+   "text": " confused",
+   "id": 21143,
+   "token": "\u0120confused"
+  },
+  {
+   "marker": "_wrong",
+   "text": " wrong",
+   "id": 4808,
+   "token": "\u0120wrong"
+  },
+  {
+   "marker": "_mistake",
+   "text": " mistake",
+   "id": 16036,
+   "token": "\u0120mistake"
+  },
+  {
+   "marker": "_error",
+   "text": " error",
+   "id": 1412,
+   "token": "\u0120error"
+  },
+  {
+   "marker": "_incorrect",
+   "text": " incorrect",
+   "id": 14673,
+   "token": "\u0120incorrect"
+  }
+ ],
+ "skipped_multi_token": [
+  {
+   "marker": "_recheck",
+   "text": " recheck",
+   "ids": [
+    311,
+    1960
+   ],
+   "tokens": [
+    "\u0120re",
+    "check"
+   ]
+  }
+ ],
+ "unique_ids": [
+  466,
+  694,
+  1362,
+  1412,
+  1921,
+  1990,
+  2086,
+  2361,
+  2441,
+  2493,
+  2892,
+  3222,
+  3315,
+  3384,
+  3404,
+  3482,
+  3655,
+  4213,
+  4370,
+  4598,
+  4611,
+  4808,
+  5752,
+  6970,
+  7014,
+  7643,
+  8106,
+  10179,
+  10451,
+  11746,
+  13264,
+  13428,
+  14673,
+  15029,
+  16036,
+  21143,
+  21979,
+  33955,
+  35999,
+  36563,
+  37201,
+  37781,
+  41484,
+  62586,
+  66073,
+  73071,
+  84485,
+  85152,
+  95500
+ ]
+}

@@ -1,0 +1,48 @@
+{
+  "expert": {
+    "gate_up_maxdiff": 0.0,
+    "counts_gate_up_maxdiff": 0.0,
+    "counts_gate_down_maxdiff": 0.0,
+    "count_min": 0.0,
+    "count_median": 5237.5,
+    "count_max": 48427.0,
+    "count_cv": 0.7749039252299171,
+    "energy_vs_count_rho_mean": 0.9564016596938388,
+    "energy_vs_count_rho_median": 0.9962114997561413,
+    "eper_event_vs_count_rho_mean": 0.050849094727306365
+  },
+  "expert_wiki_vs_mixed": {
+    "spearman": 0.6847340622151129,
+    "top200_overlap": 73
+  },
+  "expert_reasoning_vs_codeinst": {
+    "spearman": 0.7396855791501932,
+    "top200_overlap": 15
+  },
+  "expert_mixed_vs_reasoning": {
+    "spearman": 0.8585396671536568,
+    "top200_overlap": 68
+  },
+  "expert_mixed_vs_codeinst": {
+    "spearman": 0.9204314534518974,
+    "top200_overlap": 46
+  },
+  "quality_role_bpw": {
+    "gate": 2.5625,
+    "up": 2.5625,
+    "down": 3.0625
+  },
+  "small_role_bpw": {
+    "gate": 2.3125,
+    "up": 2.3125,
+    "down": 2.5625
+  },
+  "mixed_energy_vs_quality_bpw": {
+    "total_rho": -0.7624831119025873,
+    "rms_rho": -0.4777002628787294
+  },
+  "mixed_energy_vs_small_bpw": {
+    "total_rho": -0.7624831119025873,
+    "rms_rho": -0.4777002628787294
+  }
+}

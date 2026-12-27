@@ -1,0 +1,13 @@
+{
+ "n": 14,
+ "correct": 10,
+ "accuracy": 0.7143,
+ "subsets": {
+  "mmmu": {
+   "correct": 10,
+   "n": 14,
+   "accuracy": 0.7143
+  }
+ },
+ "seconds": 406.7
+}

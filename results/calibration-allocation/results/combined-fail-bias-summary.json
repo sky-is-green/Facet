@@ -1,0 +1,85 @@
+{
+  "arm": "quality-calibmix + global lambda=2.0 marker bias (combined)",
+  "protocol": "32K, xhigh, temp 1.0/top-p .95/top-k 20, no -cmoe, concurrency 3",
+  "aime30_fails_7": {
+    "control_quality": {
+      "correct": 1,
+      "caps": 5
+    },
+    "quality_lam2": {
+      "correct": 2,
+      "caps": 4
+    },
+    "combined": {
+      "correct": 2,
+      "caps": 4
+    },
+    "quality_calibmix_no_bias_effective_after_64k_cont": 3,
+    "combined_vs_lam2": {
+      "wins": 1,
+      "losses": 1,
+      "exact_p": 1.0
+    },
+    "combined_vs_control": {
+      "wins": 1,
+      "losses": 0,
+      "exact_p": 1.0
+    }
+  },
+  "gpqa_fails_37": {
+    "control_quality": {
+      "correct": 6,
+      "caps": 17
+    },
+    "quality_lam2": {
+      "correct": 9,
+      "caps": 17
+    },
+    "combined": {
+      "correct": 8,
+      "caps": 16
+    },
+    "combined_vs_lam2": {
+      "wins": 3,
+      "losses": 4,
+      "exact_p": 1.0,
+      "wins_ids": [
+        "gpqa_diamond:15",
+        "gpqa_diamond:89",
+        "gpqa_diamond:157"
+      ],
+      "losses_ids": [
+        "gpqa_diamond:21",
+        "gpqa_diamond:17",
+        "gpqa_diamond:63",
+        "gpqa_diamond:91"
+      ]
+    },
+    "combined_vs_control": {
+      "wins": 4,
+      "losses": 2,
+      "exact_p": 0.688
+    }
+  },
+  "pooled_44": {
+    "control_quality": 7,
+    "quality_lam2": 11,
+    "combined": 10,
+    "combined_vs_lam2": {
+      "wins": 4,
+      "losses": 5,
+      "exact_p": 1.0
+    },
+    "combined_vs_control": {
+      "wins": 5,
+      "losses": 2,
+      "exact_p": 0.453
+    }
+  },
+  "caveats": [
+    "AIME7 calibmix-no-bias effective 3/7 includes +32K continuations for its caps; combined AIME caps (4) were not continued, so raw combined vs effective calibmix is not apples-to-apples.",
+    "GPQA37 calibmix-without-bias arm was not run; no factorial calibmix-alone comparison on GPQA.",
+    "Small n; single temperature=1 sample per item; combined did not outperform lam2-only on either set."
+  ],
+  "conclusion": "No evidence of additive/stacked gains from combining quality-calibmix calibration body with global lambda=2.0 marker bias on previously failed AIME+GPQA items. Combined is between control and lam2, slightly below lam2 alone (pooled 10 vs 11, p=1.0)."
+}

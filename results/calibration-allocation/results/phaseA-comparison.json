@@ -1,0 +1,107 @@
+{
+  "arm": "quality-calibmix vs released quality",
+  "ppl": {
+    "wikitext2-test": {
+      "calibmix": 7.4644,
+      "se": 0.08815,
+      "baseline": 7.4728,
+      "delta": -0.0084
+    },
+    "c4-val": {
+      "calibmix": 12.7231,
+      "se": 0.33006,
+      "baseline": 12.7687,
+      "delta": -0.0456
+    },
+    "gsm8k-train": {
+      "calibmix": 1.6129,
+      "se": 0.0216,
+      "baseline": 1.6153,
+      "delta": -0.0024
+    },
+    "code-eval": {
+      "calibmix": 1.6214,
+      "se": 0.01928,
+      "baseline": 1.6229,
+      "delta": -0.0015
+    }
+  },
+  "aime30": {
+    "calibmix_raw": {
+      "correct": 21,
+      "caps": 8,
+      "wrong_noncap": 1
+    },
+    "baseline_raw": {
+      "correct": 21,
+      "caps": 6,
+      "wrong_noncap": 3
+    },
+    "calibmix_effective": {
+      "correct": 26,
+      "still_capped": 3,
+      "wrong": 1,
+      "cap_solved": 5,
+      "cap_total": 8
+    },
+    "baseline_effective": {
+      "correct": 23,
+      "still_capped": 4,
+      "wrong": 3,
+      "cap_solved": 2,
+      "cap_total": 6
+    },
+    "paired_effective": {
+      "cal_only_wins": 3,
+      "baseline_only_wins": 0,
+      "exact_two_sided_p": 0.25,
+      "wins": [
+        "reasoning:aime2025:9",
+        "reasoning:hmmt2024:8",
+        "reasoning:hmmt2024:15"
+      ]
+    },
+    "continuation": "exact-prefix +32768 tokens, 64K single-slot server without -cmoe"
+  },
+  "ifeval": {
+    "calibmix_raw_1024": {
+      "strict": 432,
+      "loose": 446,
+      "caps": 43,
+      "n": 541
+    },
+    "baseline_raw_1024": {
+      "strict": 435,
+      "loose": 454,
+      "n": 541
+    },
+    "calibmix_effective_4096": {
+      "strict": 448,
+      "loose": 463,
+      "strict_pct": 82.81,
+      "loose_pct": 85.58,
+      "caps_rerun": 43,
+      "still_capped": 2
+    },
+    "baseline_effective_4096": {
+      "strict": 446,
+      "loose": 465,
+      "strict_pct": 82.44,
+      "loose_pct": 85.95,
+      "caps_rerun": 18
+    },
+    "paired_effective": {
+      "strict": {
+        "cal_only_wins": 34,
+        "baseline_only_wins": 32,
+        "exact_two_sided_p": 0.902
+      },
+      "loose": {
+        "cal_only_wins": 28,
+        "baseline_only_wins": 30,
+        "exact_two_sided_p": 0.896
+      }
+    }
+  },
+  "verdict": "Mixed-domain imatrix: PPL marginally better all four domains (within SE); IFEval cap-corrected tied; AIME effective +3/30 (3 wins, 0 losses, p=0.25) with more raw caps (8 vs 6). Small positive signal, not conclusive."
+}

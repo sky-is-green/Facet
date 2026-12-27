@@ -1,0 +1,76 @@
+{"id": "cal:000", "category": "math", "prompt": "Solve for x: 4x + 13 = 25. Give the result and briefly check it."}
+{"id": "cal:001", "category": "math", "prompt": "Solve for x: 8x + 7 = 87. Give the result and briefly check it."}
+{"id": "cal:002", "category": "math", "prompt": "Solve for x: 8x + 4 = 44. Give the result and briefly check it."}
+{"id": "cal:003", "category": "math", "prompt": "Solve for x: 3x + 9 = 42. Give the result and briefly check it."}
+{"id": "cal:004", "category": "math", "prompt": "Solve for x: 2x + 12 = 30. Give the result and briefly check it."}
+{"id": "cal:005", "category": "math", "prompt": "Find all real roots of x^2 - 14x + 45 = 0. Show the factorization."}
+{"id": "cal:006", "category": "math", "prompt": "Find all real roots of x^2 - 8x + 15 = 0. Show the factorization."}
+{"id": "cal:007", "category": "math", "prompt": "Find all real roots of x^2 - 10x + 24 = 0. Show the factorization."}
+{"id": "cal:008", "category": "math", "prompt": "Find all real roots of x^2 - 9x + 20 = 0. Show the factorization."}
+{"id": "cal:009", "category": "math", "prompt": "How many ways are there to choose 4 students from a group of 10 students for a committee? Compute the number and explain."}
+{"id": "cal:010", "category": "math", "prompt": "How many ways are there to choose 4 students from a group of 10 students for a committee? Compute the number and explain."}
+{"id": "cal:011", "category": "math", "prompt": "How many ways are there to choose 2 students from a group of 12 students for a committee? Compute the number and explain."}
+{"id": "cal:012", "category": "math", "prompt": "How many ways are there to choose 2 students from a group of 10 students for a committee? Compute the number and explain."}
+{"id": "cal:013", "category": "math", "prompt": "Compute 48 modulo 9 and find the multiplicative inverse of 9 modulo 2 if it exists. If it does not exist, say why."}
+{"id": "cal:014", "category": "math", "prompt": "Compute 56 modulo 10 and find the multiplicative inverse of 10 modulo 1 if it exists. If it does not exist, say why."}
+{"id": "cal:015", "category": "math", "prompt": "Compute 21 modulo 7 and find the multiplicative inverse of 7 modulo 5 if it exists. If it does not exist, say why."}
+{"id": "cal:016", "category": "math", "prompt": "Compute 48 modulo 9 and find the multiplicative inverse of 9 modulo 5 if it exists. If it does not exist, say why."}
+{"id": "cal:017", "category": "math", "prompt": "A rectangular box has dimensions 7 cm, 14 cm, and 2 cm. Compute its surface area and volume, with units."}
+{"id": "cal:018", "category": "math", "prompt": "A rectangular box has dimensions 16 cm, 9 cm, and 6 cm. Compute its surface area and volume, with units."}
+{"id": "cal:019", "category": "math", "prompt": "A rectangular box has dimensions 14 cm, 12 cm, and 5 cm. Compute its surface area and volume, with units."}
+{"id": "cal:020", "category": "math", "prompt": "A rectangular box has dimensions 16 cm, 12 cm, and 4 cm. Compute its surface area and volume, with units."}
+{"id": "cal:021", "category": "math", "prompt": "A sequence is defined by a_1 = 5 and a_n = 2 a_(n-1) + 1 for n >= 2. Compute a_28 and explain the recurrence."}
+{"id": "cal:022", "category": "math", "prompt": "A sequence is defined by a_1 = 5 and a_n = 2 a_(n-1) + 5 for n >= 2. Compute a_16 and explain the recurrence."}
+{"id": "cal:023", "category": "math", "prompt": "A sequence is defined by a_1 = 4 and a_n = 2 a_(n-1) + 3 for n >= 2. Compute a_29 and explain the recurrence."}
+{"id": "cal:024", "category": "math", "prompt": "A sequence is defined by a_1 = 4 and a_n = 2 a_(n-1) + 5 for n >= 2. Compute a_26 and explain the recurrence."}
+{"id": "cal:025", "category": "math", "prompt": "A sequence is defined by a_1 = 3 and a_n = 2 a_(n-1) + 3 for n >= 2. Compute a_16 and explain the recurrence."}
+{"id": "cal:026", "category": "math", "prompt": "A bag has 3 red, 2 blue, and 4 green marbles. Two are drawn without replacement. What is the probability they have different colors? Simplify."}
+{"id": "cal:027", "category": "math", "prompt": "A bag has 1 red, 4 blue, and 4 green marbles. Two are drawn without replacement. What is the probability they have different colors? Simplify."}
+{"id": "cal:028", "category": "math", "prompt": "A bag has 3 red, 6 blue, and 2 green marbles. Two are drawn without replacement. What is the probability they have different colors? Simplify."}
+{"id": "cal:029", "category": "math", "prompt": "A bag has 3 red, 4 blue, and 2 green marbles. Two are drawn without replacement. What is the probability they have different colors? Simplify."}
+{"id": "cal:030", "category": "math", "prompt": "In how many ways can 14 identical books be distributed among two shelves with at most 4 on the first and at most 6 on the second? Explain the counting carefully."}
+{"id": "cal:031", "category": "math", "prompt": "In how many ways can 10 identical books be distributed among two shelves with at most 6 on the first and at most 4 on the second? Explain the counting carefully."}
+{"id": "cal:032", "category": "math", "prompt": "In how many ways can 24 identical books be distributed among two shelves with at most 5 on the first and at most 4 on the second? Explain the counting carefully."}
+{"id": "cal:033", "category": "math", "prompt": "In how many ways can 25 identical books be distributed among two shelves with at most 6 on the first and at most 7 on the second? Explain the counting carefully."}
+{"id": "cal:034", "category": "instruction", "prompt": "Write exactly three bullet points about autumn leaves. Each bullet must start with \"- \" and contain at most 15 words."}
+{"id": "cal:035", "category": "instruction", "prompt": "Write exactly three bullet points about a small harbor town. Each bullet must start with \"- \" and contain at most 15 words."}
+{"id": "cal:036", "category": "instruction", "prompt": "Write exactly three bullet points about the history of paper. Each bullet must start with \"- \" and contain at most 15 words."}
+{"id": "cal:037", "category": "instruction", "prompt": "Write exactly three bullet points about why bridges need expansion joints. Each bullet must start with \"- \" and contain at most 15 words."}
+{"id": "cal:038", "category": "instruction", "prompt": "Write exactly three bullet points about how a bicycle gear works. Each bullet must start with \"- \" and contain at most 15 words."}
+{"id": "cal:039", "category": "instruction", "prompt": "Write exactly three bullet points about the water cycle. Each bullet must start with \"- \" and contain at most 15 words."}
+{"id": "cal:040", "category": "instruction", "prompt": "Write exactly three bullet points about a busy train station. Each bullet must start with \"- \" and contain at most 15 words."}
+{"id": "cal:041", "category": "instruction", "prompt": "Write exactly three bullet points about the invention of the pencil. Each bullet must start with \"- \" and contain at most 15 words."}
+{"id": "cal:042", "category": "instruction", "prompt": "Write exactly three bullet points about a hidden garden. Each bullet must start with \"- \" and contain at most 15 words."}
+{"id": "cal:043", "category": "instruction", "prompt": "Write exactly three bullet points about why bread rises. Each bullet must start with \"- \" and contain at most 15 words."}
+{"id": "cal:044", "category": "instruction", "prompt": "Return a compact JSON object with keys \"title\", \"summary\", and \"tags\" (an array of 3 lowercase strings) for the topic \"Solar Panels\". Output JSON only."}
+{"id": "cal:045", "category": "instruction", "prompt": "Return a compact JSON object with keys \"title\", \"summary\", and \"tags\" (an array of 3 lowercase strings) for the topic \"Remote Work\". Output JSON only."}
+{"id": "cal:046", "category": "instruction", "prompt": "Return a compact JSON object with keys \"title\", \"summary\", and \"tags\" (an array of 3 lowercase strings) for the topic \"Urban Gardens\". Output JSON only."}
+{"id": "cal:047", "category": "instruction", "prompt": "Return a compact JSON object with keys \"title\", \"summary\", and \"tags\" (an array of 3 lowercase strings) for the topic \"Open Source Software\". Output JSON only."}
+{"id": "cal:048", "category": "instruction", "prompt": "Return a compact JSON object with keys \"title\", \"summary\", and \"tags\" (an array of 3 lowercase strings) for the topic \"Public Libraries\". Output JSON only."}
+{"id": "cal:049", "category": "instruction", "prompt": "Write a short first-person paragraph in the voice of a lighthouse keeper, using exactly two sentences and no exclamation marks."}
+{"id": "cal:050", "category": "instruction", "prompt": "Write a short first-person paragraph in the voice of an astronomer, using exactly two sentences and no exclamation marks."}
+{"id": "cal:051", "category": "instruction", "prompt": "Write a short first-person paragraph in the voice of a translator, using exactly two sentences and no exclamation marks."}
+{"id": "cal:052", "category": "instruction", "prompt": "Write a short first-person paragraph in the voice of a bicycle mechanic, using exactly two sentences and no exclamation marks."}
+{"id": "cal:053", "category": "instruction", "prompt": "Write a short first-person paragraph in the voice of a baker, using exactly two sentences and no exclamation marks."}
+{"id": "cal:054", "category": "code", "prompt": "Write a Python function encode_rle(s) that returns a list of (character, count) pairs for consecutive runs. Include a short explanation and fenced python."}
+{"id": "cal:055", "category": "code", "prompt": "Write a Python function is_balanced(s) for a string containing (), [], and {}. Explain the stack invariant and give the code."}
+{"id": "cal:056", "category": "code", "prompt": "Write a Python function merge_intervals(intervals) that merges overlapping closed integer intervals. Include a short example and code."}
+{"id": "cal:057", "category": "code", "prompt": "Write a Python function first_ge(nums, target) returning the first index whose value is >= target in a sorted list, or len(nums). Explain the invariant."}
+{"id": "cal:058", "category": "code", "prompt": "Write a Python function rotate90(grid) rotating an N x N matrix clockwise in place. Explain the layer loop and give the code."}
+{"id": "cal:059", "category": "code", "prompt": "Write a Python function top_words(text, k) returning the k most common lowercase words tied alphabetically. Include code and one example."}
+{"id": "cal:060", "category": "code", "prompt": "Write a Python function valid_rows(board) that verifies every row of a 9x9 Sudoku board has digits 1-9 once. Explain briefly and give code."}
+{"id": "cal:061", "category": "code", "prompt": "Write a Python class QueueTwoStacks with push, pop, and peek, and explain amortized time complexity."}
+{"id": "cal:062", "category": "code", "prompt": "Write a Python function min_steps(grid, start, goal) using BFS on 4-neighbor walkable cells. Explain the BFS layers."}
+{"id": "cal:063", "category": "code", "prompt": "Write a Python function isqrt_floor(n) using binary search without floats. Explain the bounds and code."}
+{"id": "cal:064", "category": "code", "prompt": "Write a Python function count_overlaps(intervals) returning how many pairs overlap. Explain sorting by end time and code."}
+{"id": "cal:065", "category": "code", "prompt": "Write a Python function missing_columns(old, new) where old and new are lists of column names; return columns in new missing from old in order. Explain and give code."}
+{"id": "cal:066", "category": "general", "prompt": "Explain how glaciers shape valleys in two concise paragraphs for a curious adult."}
+{"id": "cal:067", "category": "general", "prompt": "Explain why Roman concrete was durable in two concise paragraphs for a curious adult."}
+{"id": "cal:068", "category": "general", "prompt": "Explain what makes a proof rigorous in two concise paragraphs for a curious adult."}
+{"id": "cal:069", "category": "general", "prompt": "Explain how GPS determines position in two concise paragraphs for a curious adult."}
+{"id": "cal:070", "category": "general", "prompt": "Explain the role of fungi in forests in two concise paragraphs for a curious adult."}
+{"id": "cal:071", "category": "general", "prompt": "Explain why musical scales differ across cultures in two concise paragraphs for a curious adult."}
+{"id": "cal:072", "category": "general", "prompt": "Explain how vaccines train the immune system in two concise paragraphs for a curious adult."}
+{"id": "cal:073", "category": "general", "prompt": "Explain the history of the compass in two concise paragraphs for a curious adult."}
+{"id": "cal:074", "category": "general", "prompt": "Explain why ocean currents matter for climate in two concise paragraphs for a curious adult."}
+{"id": "cal:075", "category": "general", "prompt": "Explain how compilers optimize loops in two concise paragraphs for a curious adult."}

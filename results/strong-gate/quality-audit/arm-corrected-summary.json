@@ -1,0 +1,153 @@
+{
+  "small": {
+    "aime30-32k-xhigh.jsonl": {
+      "n": 30,
+      "corrected": 20,
+      "salvage": 0,
+      "effective_noncap": 20,
+      "caps": 4,
+      "wrong": 6,
+      "wrong_ids": [
+        "reasoning:aime2025:6",
+        "reasoning:aime2025:26",
+        "reasoning:aime2025:4",
+        "reasoning:hmmt2024:19",
+        "reasoning:hmmt2024:15",
+        "reasoning:hmmt2024:8"
+      ]
+    },
+    "math500-100-32k-xhigh.jsonl": {
+      "n": 100,
+      "corrected": 89,
+      "salvage": 7,
+      "effective_noncap": 96,
+      "caps": 0,
+      "wrong": 4,
+      "wrong_ids": [
+        "math500:test/geometry/880.json",
+        "math500:test/intermediate_algebra/1422.json",
+        "math500:test/number_theory/911.json",
+        "math500:test/precalculus/1201.json"
+      ]
+    },
+    "gpqa-diamond-32k-xhigh.jsonl": {
+      "n": 198,
+      "corrected": 152,
+      "salvage": 0,
+      "effective_noncap": 152,
+      "caps": 29,
+      "wrong": 17,
+      "wrong_ids": [
+        "gpqa_diamond:17",
+        "gpqa_diamond:21",
+        "gpqa_diamond:30",
+        "gpqa_diamond:44",
+        "gpqa_diamond:75",
+        "gpqa_diamond:89",
+        "gpqa_diamond:100",
+        "gpqa_diamond:106",
+        "gpqa_diamond:113",
+        "gpqa_diamond:139",
+        "gpqa_diamond:151",
+        "gpqa_diamond:157",
+        "gpqa_diamond:159",
+        "gpqa_diamond:160",
+        "gpqa_diamond:167",
+        "gpqa_diamond:174",
+        "gpqa_diamond:182"
+      ]
+    },
+    "reasoning100-64k-xhigh.jsonl": {
+      "n": 100,
+      "corrected": 74,
+      "salvage": 7,
+      "effective_noncap": 81,
+      "caps": 14,
+      "wrong": 5,
+      "wrong_ids": [
+        "reasoning:aime2025:26",
+        "reasoning:aime2025:9",
+        "reasoning:hmmt2024:17",
+        "reasoning:hmmt2025:18",
+        "reasoning:math500:test/geometry/880.json"
+      ]
+    },
+    "coding25": {
+      "corrected": 7,
+      "caps": 14,
+      "wrong": 4
+    }
+  },
+  "quality": {
+    "aime30-32k-xhigh.jsonl": {
+      "n": 30,
+      "corrected": 21,
+      "salvage": 0,
+      "effective_noncap": 21,
+      "caps": 6,
+      "wrong": 3,
+      "wrong_ids": [
+        "reasoning:aime2025:6",
+        "reasoning:hmmt2024:19",
+        "reasoning:hmmt2024:15"
+      ]
+    },
+    "math500-100-32k-xhigh.jsonl": {
+      "n": 100,
+      "corrected": 92,
+      "salvage": 7,
+      "effective_noncap": 99,
+      "caps": 1,
+      "wrong": 0,
+      "wrong_ids": []
+    },
+    "gpqa-diamond-32k-xhigh.jsonl": {
+      "n": 198,
+      "corrected": 152,
+      "salvage": 0,
+      "effective_noncap": 152,
+      "caps": 28,
+      "wrong": 18,
+      "wrong_ids": [
+        "gpqa_diamond:10",
+        "gpqa_diamond:21",
+        "gpqa_diamond:30",
+        "gpqa_diamond:63",
+        "gpqa_diamond:90",
+        "gpqa_diamond:92",
+        "gpqa_diamond:91",
+        "gpqa_diamond:89",
+        "gpqa_diamond:106",
+        "gpqa_diamond:113",
+        "gpqa_diamond:102",
+        "gpqa_diamond:121",
+        "gpqa_diamond:136",
+        "gpqa_diamond:157",
+        "gpqa_diamond:160",
+        "gpqa_diamond:163",
+        "gpqa_diamond:167",
+        "gpqa_diamond:174"
+      ]
+    },
+    "reasoning100-64k-xhigh.jsonl": {
+      "n": 100,
+      "corrected": 80,
+      "salvage": 5,
+      "effective_noncap": 85,
+      "caps": 10,
+      "wrong": 5,
+      "wrong_ids": [
+        "reasoning:aime2025:23",
+        "reasoning:hmmt2024:17",
+        "reasoning:hmmt2025:26",
+        "reasoning:math500:test/algebra/297.json",
+        "reasoning:math500:test/geometry/880.json"
+      ]
+    },
+    "coding25": {
+      "corrected": 9,
+      "caps": 13,
+      "wrong": 3
+    }
+  }
+}

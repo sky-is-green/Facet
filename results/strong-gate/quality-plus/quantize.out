@@ -1,0 +1,8 @@
+PLUS_QUANT_START 2026-12-25T22:29:34Z
+PLUS_QUANT_DONE size=14666567680 2026-12-25T22:44:46Z
+[1015/1015] blk.39.indexer.q_proj.weight         - [  2048,    512,      1,      1], type =    f16, size = 2.00 MiB
+llama_model_quantize_impl: model size  = 66791.99 MiB (16.0008 BPW)
+llama_model_quantize_impl: quant size  = 13976.63 MiB ( 3.3483 BPW)
+
+llama_quantize: quantize time = 911802.33 ms
+llama_quantize:    total time = 911802.33 ms

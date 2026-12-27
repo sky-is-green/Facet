@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -uo pipefail
+source /home/penis/Desktop/work/facet-finish/strong-gate/rerun_caps_common.sh
+PORT=1341
+start_server "$LOGS/server-quality-reason-small-caps.log" $PORT \
+  -m "$MODEL" --ple "$TABLE" --lazy-mode auto -c 131072 -np 2 -ngl 99 -fa on -fit off -cmoe --jinja || exit 1
+echo "REASON_SMALL_CAPS start $(date -u +%FT%TZ)"
+"$PY" "$SG/rerun_hard_eval.py" --url "http://127.0.0.1:$PORT/v1/chat/completions" \
+  --family reasoning --items "$SG/items/rerun/aime-math-caps.jsonl" \
+  --out "$SG/results/quality-caps/aime30-math100-caps-64k-xhigh.jsonl" \
+  --max-tokens 65536 --concurrency 2 --temperature 1.0 --top-p 0.95 --top-k 20 \
+  --effort xhigh --thinking on > "$LOGS/quality-reason-small-caps.eval.log" 2>&1
+rc=$?; stop_server
+echo "REASON_SMALL_CAPS done rc=$rc $(date -u +%FT%TZ) $(tail -n1 "$LOGS/quality-reason-small-caps.eval.log")"
+exit $rc

@@ -1,0 +1,477 @@
+{
+  "n": 167,
+  "pos": 53,
+  "domains": [
+    "ifeval",
+    "tools",
+    "aime_gpqa"
+  ],
+  "groups": {
+    "behavioral_termination": {
+      "marker_rate_per_1k": {
+        "auc": 0.4422,
+        "best": 0.5578,
+        "dir": "-",
+        "ap": 0.3392,
+        "macro_domain_auc": 0.537,
+        "domain_auc": {
+          "ifeval": 0.388,
+          "tools": 0.618,
+          "aime_gpqa": 0.383
+        }
+      },
+      "marker_rate_comp_per_1k": {
+        "auc": 0.4425,
+        "best": 0.5575,
+        "dir": "-",
+        "ap": 0.3393,
+        "macro_domain_auc": 0.537,
+        "domain_auc": {
+          "ifeval": 0.388,
+          "tools": 0.618,
+          "aime_gpqa": 0.383
+        }
+      },
+      "marker_count": {
+        "auc": 0.4551,
+        "best": 0.5449,
+        "dir": "-",
+        "ap": 0.2995,
+        "macro_domain_auc": 0.491,
+        "domain_auc": {
+          "ifeval": 0.44,
+          "tools": 0.654,
+          "aime_gpqa": 0.433
+        }
+      },
+      "cap": {
+        "auc": 0.4494,
+        "best": 0.5506,
+        "dir": "-",
+        "ap": 0.3075,
+        "macro_domain_auc": 0.5167,
+        "domain_auc": {
+          "ifeval": 0.5,
+          "tools": 0.5,
+          "aime_gpqa": 0.45
+        }
+      },
+      "completion_tokens": {
+        "auc": 0.3198,
+        "best": 0.6802,
+        "dir": "-",
+        "ap": 0.2919,
+        "macro_domain_auc": 0.4413,
+        "domain_auc": {
+          "ifeval": 0.5,
+          "tools": 0.693,
+          "aime_gpqa": 0.483
+        }
+      },
+      "text_tokens": {
+        "auc": 0.4732,
+        "best": 0.5268,
+        "dir": "-",
+        "ap": 0.3031,
+        "macro_domain_auc": 0.4373,
+        "domain_auc": {
+          "ifeval": 0.512,
+          "tools": 0.693,
+          "aime_gpqa": 0.483
+        }
+      },
+      "rep8": {
+        "auc": 0.4401,
+        "best": 0.5599,
+        "dir": "-",
+        "ap": 0.298,
+        "macro_domain_auc": 0.4317,
+        "domain_auc": {
+          "ifeval": 0.482,
+          "tools": 0.64,
+          "aime_gpqa": 0.583
+        }
+      },
+      "unique_line": {
+        "auc": 0.6068,
+        "best": 0.6068,
+        "dir": "+",
+        "ap": 0.3796,
+        "macro_domain_auc": 0.604,
+        "domain_auc": {
+          "ifeval": 0.499,
+          "tools": 0.763,
+          "aime_gpqa": 0.55
+        }
+      },
+      "top_line": {
+        "auc": 0.5739,
+        "best": 0.5739,
+        "dir": "+",
+        "ap": 0.4035,
+        "macro_domain_auc": 0.416,
+        "domain_auc": {
+          "ifeval": 0.499,
+          "tools": 0.232,
+          "aime_gpqa": 0.517
+        }
+      },
+      "chars": {
+        "auc": 0.4865,
+        "best": 0.5135,
+        "dir": "-",
+        "ap": 0.3043,
+        "macro_domain_auc": 0.4783,
+        "domain_auc": {
+          "ifeval": 0.498,
+          "tools": 0.667,
+          "aime_gpqa": 0.4
+        }
+      },
+      "lines": {
+        "auc": 0.4066,
+        "best": 0.5934,
+        "dir": "-",
+        "ap": 0.282,
+        "macro_domain_auc": 0.452,
+        "domain_auc": {
+          "ifeval": 0.508,
+          "tools": 0.561,
+          "aime_gpqa": 0.575
+        }
+      }
+    },
+    "output_distribution": {
+      "next_entropy": {
+        "auc": 0.5417,
+        "best": 0.5417,
+        "dir": "+",
+        "ap": 0.4163,
+        "macro_domain_auc": 0.5093,
+        "domain_auc": {
+          "ifeval": 0.528,
+          "tools": 0.5,
+          "aime_gpqa": 0.5
+        }
+      },
+      "next_margin": {
+        "auc": 0.5035,
+        "best": 0.5035,
+        "dir": "+",
+        "ap": 0.3569,
+        "macro_domain_auc": 0.5233,
+        "domain_auc": {
+          "ifeval": 0.513,
+          "tools": 0.64,
+          "aime_gpqa": 0.417
+        }
+      },
+      "next_max_prob": {
+        "auc": 0.4816,
+        "best": 0.5184,
+        "dir": "-",
+        "ap": 0.3525,
+        "macro_domain_auc": 0.503,
+        "domain_auc": {
+          "ifeval": 0.497,
+          "tools": 0.544,
+          "aime_gpqa": 0.45
+        }
+      }
+    },
+    "router": {
+      "router_entropy_mean": {
+        "auc": 0.3757,
+        "best": 0.6243,
+        "dir": "-",
+        "ap": 0.2497,
+        "macro_domain_auc": 0.4493,
+        "domain_auc": {
+          "ifeval": 0.452,
+          "tools": 0.667,
+          "aime_gpqa": 0.533
+        }
+      },
+      "router_entropy_last": {
+        "auc": 0.6993,
+        "best": 0.6993,
+        "dir": "+",
+        "ap": 0.4842,
+        "macro_domain_auc": 0.4823,
+        "domain_auc": {
+          "ifeval": 0.493,
+          "tools": 0.237,
+          "aime_gpqa": 0.717
+        }
+      },
+      "router_max_prob_mean": {
+        "auc": 0.7018,
+        "best": 0.7018,
+        "dir": "+",
+        "ap": 0.4802,
+        "macro_domain_auc": 0.4443,
+        "domain_auc": {
+          "ifeval": 0.522,
+          "tools": 0.544,
+          "aime_gpqa": 0.267
+        }
+      },
+      "router_max_prob_last": {
+        "auc": 0.312,
+        "best": 0.688,
+        "dir": "-",
+        "ap": 0.2421,
+        "macro_domain_auc": 0.478,
+        "domain_auc": {
+          "ifeval": 0.553,
+          "tools": 0.746,
+          "aime_gpqa": 0.267
+        }
+      },
+      "router_top12_mass_mean": {
+        "auc": 0.7133,
+        "best": 0.7133,
+        "dir": "+",
+        "ap": 0.5008,
+        "macro_domain_auc": 0.4107,
+        "domain_auc": {
+          "ifeval": 0.532,
+          "tools": 0.333,
+          "aime_gpqa": 0.367
+        }
+      },
+      "router_top12_mass_last": {
+        "auc": 0.2905,
+        "best": 0.7095,
+        "dir": "-",
+        "ap": 0.2249,
+        "macro_domain_auc": 0.6077,
+        "domain_auc": {
+          "ifeval": 0.508,
+          "tools": 0.386,
+          "aime_gpqa": 0.283
+        }
+      }
+    },
+    "calibration_routing": {
+      "rarity_wiki_mean": {
+        "auc": 0.2946,
+        "best": 0.7054,
+        "dir": "-",
+        "ap": 0.2306,
+        "macro_domain_auc": 0.653,
+        "domain_auc": {
+          "ifeval": 0.484,
+          "tools": 0.14,
+          "aime_gpqa": 0.417
+        }
+      },
+      "rarity_wiki_last": {
+        "auc": 0.4206,
+        "best": 0.5794,
+        "dir": "-",
+        "ap": 0.3213,
+        "macro_domain_auc": 0.402,
+        "domain_auc": {
+          "ifeval": 0.426,
+          "tools": 0.851,
+          "aime_gpqa": 0.517
+        }
+      },
+      "rarity_mixed_mean": {
+        "auc": 0.6124,
+        "best": 0.6124,
+        "dir": "+",
+        "ap": 0.4335,
+        "macro_domain_auc": 0.5797,
+        "domain_auc": {
+          "ifeval": 0.532,
+          "tools": 0.474,
+          "aime_gpqa": 0.733
+        }
+      },
+      "rarity_mixed_last": {
+        "auc": 0.4606,
+        "best": 0.5394,
+        "dir": "-",
+        "ap": 0.2988,
+        "macro_domain_auc": 0.4743,
+        "domain_auc": {
+          "ifeval": 0.558,
+          "tools": 0.386,
+          "aime_gpqa": 0.633
+        }
+      },
+      "energy_wiki_mean": {
+        "auc": 0.7258,
+        "best": 0.7258,
+        "dir": "+",
+        "ap": 0.5341,
+        "macro_domain_auc": 0.444,
+        "domain_auc": {
+          "ifeval": 0.594,
+          "tools": 0.088,
+          "aime_gpqa": 0.65
+        }
+      },
+      "energy_wiki_last": {
+        "auc": 0.5879,
+        "best": 0.5879,
+        "dir": "+",
+        "ap": 0.4278,
+        "macro_domain_auc": 0.4497,
+        "domain_auc": {
+          "ifeval": 0.566,
+          "tools": 0.316,
+          "aime_gpqa": 0.467
+        }
+      },
+      "energy_mixed_mean": {
+        "auc": 0.7532,
+        "best": 0.7532,
+        "dir": "+",
+        "ap": 0.5739,
+        "macro_domain_auc": 0.517,
+        "domain_auc": {
+          "ifeval": 0.685,
+          "tools": 0.149,
+          "aime_gpqa": 0.717
+        }
+      },
+      "energy_mixed_last": {
+        "auc": 0.6091,
+        "best": 0.6091,
+        "dir": "+",
+        "ap": 0.4417,
+        "macro_domain_auc": 0.5113,
+        "domain_auc": {
+          "ifeval": 0.597,
+          "tools": 0.237,
+          "aime_gpqa": 0.7
+        }
+      }
+    },
+    "forward_geometry": {
+      "llmgd_diag_maha_mean": {
+        "auc": 0.7031,
+        "best": 0.7031,
+        "dir": "+",
+        "ap": 0.5659,
+        "macro_domain_auc": 0.4667,
+        "domain_auc": {
+          "ifeval": 0.611,
+          "tools": 0.439,
+          "aime_gpqa": 0.35
+        }
+      },
+      "llmgd_diag_maha_final": {
+        "auc": 0.6662,
+        "best": 0.6662,
+        "dir": "+",
+        "ap": 0.5572,
+        "macro_domain_auc": 0.4157,
+        "domain_auc": {
+          "ifeval": 0.655,
+          "tools": 0.325,
+          "aime_gpqa": 0.267
+        }
+      },
+      "llmgd_pca_maha_mean": {
+        "auc": 0.6701,
+        "best": 0.6701,
+        "dir": "+",
+        "ap": 0.4686,
+        "macro_domain_auc": 0.4067,
+        "domain_auc": {
+          "ifeval": 0.504,
+          "tools": 0.333,
+          "aime_gpqa": 0.383
+        }
+      },
+      "llmgd_pca_maha_final": {
+        "auc": 0.5667,
+        "best": 0.5667,
+        "dir": "+",
+        "ap": 0.4025,
+        "macro_domain_auc": 0.537,
+        "domain_auc": {
+          "ifeval": 0.548,
+          "tools": 0.596,
+          "aime_gpqa": 0.467
+        }
+      },
+      "llmgd_pca_resid_mean": {
+        "auc": 0.6778,
+        "best": 0.6778,
+        "dir": "+",
+        "ap": 0.5337,
+        "macro_domain_auc": 0.3483,
+        "domain_auc": {
+          "ifeval": 0.545,
+          "tools": 0.167,
+          "aime_gpqa": 0.333
+        }
+      },
+      "llmgd_pca_resid_final": {
+        "auc": 0.6696,
+        "best": 0.6696,
+        "dir": "+",
+        "ap": 0.5844,
+        "macro_domain_auc": 0.4467,
+        "domain_auc": {
+          "ifeval": 0.661,
+          "tools": 0.412,
+          "aime_gpqa": 0.267
+        }
+      },
+      "geom_cos_mean": {
+        "auc": 0.28,
+        "best": 0.72,
+        "dir": "-",
+        "ap": 0.2452,
+        "macro_domain_auc": 0.5593,
+        "domain_auc": {
+          "ifeval": 0.369,
+          "tools": 0.57,
+          "aime_gpqa": 0.383
+        }
+      },
+      "geom_cos_final": {
+        "auc": 0.2718,
+        "best": 0.7282,
+        "dir": "-",
+        "ap": 0.2248,
+        "macro_domain_auc": 0.4183,
+        "domain_auc": {
+          "ifeval": 0.34,
+          "tools": 0.588,
+          "aime_gpqa": 0.817
+        }
+      },
+      "hidden_norm_mean": {
+        "auc": 0.4823,
+        "best": 0.5177,
+        "dir": "-",
+        "ap": 0.3577,
+        "macro_domain_auc": 0.4833,
+        "domain_auc": {
+          "ifeval": 0.603,
+          "tools": 0.447,
+          "aime_gpqa": 0.5
+        }
+      },
+      "hidden_norm_final": {
+        "auc": 0.5551,
+        "best": 0.5551,
+        "dir": "+",
+        "ap": 0.4686,
+        "macro_domain_auc": 0.3993,
+        "domain_auc": {
+          "ifeval": 0.628,
+          "tools": 0.237,
+          "aime_gpqa": 0.333
+        }
+      }
+    }
+  }
+}

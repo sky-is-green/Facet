@@ -1,0 +1,16 @@
+{
+  "artifact": "quality-plus-IQ3_XXS-gateup-down.gguf",
+  "policy": "scrapped 2026-12-26; findings/results/scripts kept",
+  "files": [
+    {
+      "name": "quality-plus-IQ3_XXS-gateup-down.gguf",
+      "size_bytes": 16343083360,
+      "sha256": "c1308ddc8a677873b3729c8d84e2e2b6817fab308f8746cc9049507f7aa64c78"
+    },
+    {
+      "name": "plus-core.gguf",
+      "size_bytes": 14666567680,
+      "sha256": "662934fb63990cc10f1d8462a4a58f8f23c786a777a2e83765833e9dea4c0e31"
+    }
+  ]
+}

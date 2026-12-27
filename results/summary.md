@@ -1,5 +1,26 @@
 # Results
 
+## 2026-12-24..26 stronger gate, audits and follow-ups
+
+Corrected cap-extended scores for the two released points (small / quality):
+AIME-30 20/30 vs **23/30**; MATH-500-100 96/100 vs **100/100**; GPQA-Diamond
+160/198 vs **161/198**; reasoning100 88/100 both; IFEval strict/loose
+82.26%/85.03% vs **82.44%/85.95%**; Vision150 F16 **143/150** vs 142/150;
+coding25 diagnostic 9/25 vs **10/25**; tools100 state-correct diagnostic 75 vs
+**76** (stored strict 62 vs 59). PPL (WikiText-2 test / C4 / GSM8K-train /
+code-eval): small 7.6044 / 13.0761 / 1.7187 / 1.6309; quality **7.4728 /
+12.7687 / 1.6153 / 1.6229**. Exact paired differences are mostly
+non-significant.
+
+Full protocol, harness fixes and cap accounting:
+[`docs/strong-gate.md`](../docs/strong-gate.md); failure audit:
+[`results/strong-gate/quality-audit/QUALITY-FAILURE-AUDIT.md`](strong-gate/quality-audit/QUALITY-FAILURE-AUDIT.md).
+Follow-ups: [`docs/quality-plus.md`](../docs/quality-plus.md) (partial
+precision ablation, models scrubbed), [`docs/overthinking.md`](../docs/overthinking.md)
+(not default), [`docs/calibration-allocation.md`](../docs/calibration-allocation.md)
+(calibration/proxy/allocator experiments). Raw evidence:
+`results/strong-gate/` and `results/calibration-allocation/`.
+
 ## 2026-12 campaign
 
 The small point was re-measured on Loom v1.0.1 with the Tier A suite, a
@@ -129,3 +150,49 @@ python scripts/vision150_eval.py \
   --items eval/vision150/items.jsonl --images /path/to/vision150 \
   --out results/vision150-small-top12.jsonl --max-tokens 1024
 ```
+
+## 2026-12-21..23 selection and shrink campaign
+
+Full tables, paired statistics and decisions: [`docs/selection.md`](../docs/selection.md),
+[`docs/runtime.md`](../docs/runtime.md), and [`docs/evals.md`](../docs/evals.md).
+
+### PLE precision A/B (small body; only `--ple` swapped)
+
+| table | total package | PPL 20x512 | HS1000 | WG1000 | AIME-30 (3 runs) |
+|---|---:|---:|---:|---:|---:|
+| Q4_G128 | 23.41 GB | 9.1542 | 80.3% | 74.3% | 18, 15, 14 -> 15.67 mean |
+| Q8_0 | 34.61 GB | 9.1311 | 80.6% | 73.8% | - |
+| BF16 | 53.81 GB | 9.1322 | 80.0% | 73.6% | 20, 16, 16 -> 17.33 mean |
+
+100-item reasoning confirm: Q4 52/100 vs BF16 57/100 (p=.30; caps 22 vs 20).
+Paired HS/WG deltas are all ns. Q4_G128 stays.
+
+### Matched-size competitors (20x512 PPL; HS/WG 1000; AIME-30 screen)
+
+| arm | package | experts | PPL | HS | WG | AIME-30 |
+|---|---:|---:|---:|---:|---:|---:|
+| Facet small + Q4 | 23.41 GB | top-12 | 9.1542 | 80.3% | 74.3% | 15.67 mean |
+| Unsloth UD-IQ2_XXS | 23.40 GB | top-8 | 8.2308 | 80.7% | 72.5% | 15/30 |
+| ISTA IQ2_S + Q4 | 23.95 GB | top-8 | 8.9244 | 81.1% | 71.0% | 16/30 |
+| Facet quality + Q4 | 25.56 GB | top-12 | 8.7707 | 81.7% | 73.9% | 17/30 |
+| Unsloth UD-IQ2_S | 25.54 GB | top-8 | 8.1218 | 81.1% | 73.2% | 17/30 |
+| ISTA IQ3_XXS + Q4 | 26.10 GB | top-8 | 8.6494 | 83.3% | 72.7% | 18/30 |
+
+PPL order does not predict HS/WG/AIME; see `docs/selection.md` §4.
+
+### Shrink candidates (not yet on HF)
+
+| candidate | body | + Q8 mmproj | + table | evidence |
+|---|---:|---:|---:|---|
+| small-MTP-Q4K | 12.427 GB | 13.041 GB | 23.601 GB | core unchanged; -0.712 GB; MTP acc 0.567; runtime peak 11.2/11.7 GB |
+| quality-MTP-Q4K | 13.769 GB | 14.383 GB | 24.943 GB | core unchanged; -1.517 GB; fits 12 GB at cache 6656 (11.0/11.5 GB) |
+
+MACaQ-R external comparator, allocation arms and VQ refinement pilot:
+`docs/selection.md` §7. None promoted.
+
+### 12 GB ship profile
+
+`MOE_EXPERT_CACHE_MIB=6144`, 16K f16 KV, MTP n=2, F16 mmproj -> peak
+11.1 GB VRAM / 11.6 GB MEM_USAGE, host VmHWM ~14.5-14.9 GiB; 32K q8_0
+profile 11.2/11.6 GB. Cache sweep and context/vision/warm-start details:
+`docs/runtime.md`.

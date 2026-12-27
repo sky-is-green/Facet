@@ -1,0 +1,9 @@
+OT_control-aime30 start 2026-12-26T04:29:24Z
+OT_control-aime30 done rc=0 2026-12-26T04:50:12Z [7/7] reasoning:hmmt2024:21 ok 32655 tok 539s
+OT_control-reasoning start 2026-12-26T04:50:12Z
+OT_control-reasoning done rc=0 2026-12-26T06:01:00Z [12/12] reasoning:math500:test/geometry/880.json ok 37249 tok 556s
+OT_lam2-aime30 start 2026-12-26T06:01:00Z
+OT_lam2-aime30 done rc=0 2026-12-26T06:19:02Z [7/7] reasoning:hmmt2024:21 ok 32655 tok 465s
+OT_lam2-reasoning start 2026-12-26T06:19:02Z
+OT_lam2-reasoning done rc=0 2026-12-26T07:22:22Z [12/12] reasoning:hmmt2025:14 ok 32928 tok 517s
+OT_CONTROL_LAM2_DONE 2026-12-26T07:22:22Z

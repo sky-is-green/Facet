@@ -1,89 +1,132 @@
 # Facet
 
-Facet is the standard IQ-quantization side of the Scion/Facet work. It asks the
-same questions as Scion; how small can a MoE package be? Which experts
-matter? What does the whole package cost? But it answers those questions with imatrix IQ
-quantization rather than ternary experts and trained corrections.
+Facet is a **quantization-codebook recipe**: a repeatable method for choosing
+codecs, per-tensor bit allocations, active-expert counts, table precision, and
+packaging from measured capability gates — with the goal of making the
+smallest checkpoint possible while measuring capability loss as finely as
+possible. It does not treat perplexity as capability.
 
-The recipe is an importance-aware IQ2/IQ3 expert mix, a Q6_K body, the full PLE
-n-gram table as a separate host shard, the official MTP head, and the full F16
-vision projector. The active-expert count is chosen on hard-task accuracy, not
-only PPL. Both points share the table and projector.
+`Qwen4-35B-A4B` is the first released instance of the recipe, built from
+`Qwen/Qwen4-35B-A3B-FP8` (Apache-2.0). The method and decision record are
+model-agnostic; the measured tables in this repository are the Qwen4-35B
+worked instance. The current deployment constraint is sub-12 GB VRAM and
+32 GB host RAM with the PLE table on host/SSD; VRAM/RAM measurement is part of
+the build.
+
+**What is in the package:** a quantized body, the full 160M-row n-gram PLE
+table as a separate `Q4_0_G128` host/SSD shard (10.56 GB), the official MTP
+head, and the full 27-block vision projector. **Total size is the package, not
+the body alone.**
 
 ## Packages
 
-| package | base | body (small / quality) | table | PPL 200x512 | HS1000 | AIME-30 | MTP n=2 (top-12) |
-|---|---|---:|---:|---:|---:|---:|---:|
-| [Qwen4-35B-A4B](releases/qwen4-35b-a4b.md) | Qwen4-35B-A3B | 12.85 / 15.00 GB | 10.56 GB | 8.6939 / 8.4371 | 80.7 / 81.3% | 20/30 / 19/30 | 0.628 / 0.652 |
+### Released files (HF `SkyIsNotGreen/Facet-Qwen4-35B-A4B`)
 
-Vision150: **131/150** (DocVQA 50/50, ChartQA 48/50, MMMU 33/50) on the small
-point with the F16 mmproj. The CUDA engine build is validated on an RTX 4090
-(16k text + MTP).
+| point | body | + table (10.56 GB) | PPL 200x512 | HS1000 | AIME-30 | MTP n=2 | mmproj |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **small** (IQ2_XS / IQ2_S, Q6_K) | 12.85 GB | 23.41 GB | 8.6939 release / 8.6627 campaign | 80.7% / 80.3% | 20/30 release; 15/30 strict campaign, 19/30 with 32K ext. | 0.628 | F16 0.90 GB |
+| **quality** (IQ2_S / IQ3_XXS, Q6_K) | 15.00 GB | 25.56 GB | **8.4371** | **81.3%** | 19/30 | **0.652** | F16 0.90 GB |
 
-The **2026-12 campaign** re-measured the small point at top-12 and added
-context, retrieval, and serving: PPL 8.6627, HellaSwag 80.3%, WinoGrande 74.3%,
-ARC-C 95.05%, ARC-E 96.97%, GSM8K 93.25% (400), IFEval 79.3% strict,
-HumanEval 75.61%, MBPP 50.5% (200), and AIME-30 15/30 strict 16k / 19/30 with
-a 32k extension. One card reaches 256k f16 / 512k q8_0; two cards reach 1M
-q8_0. Full tables and raw cells:
-[`docs/benchmark-2026-12.md`](docs/benchmark-2026-12.md) and
-[`results/2026-12/`](results/2026-12).
+Campaign small also measured WinoGrande 74.3%. Vision150 small top-12 with
+F16 mmproj is **131/150** (DocVQA 50/50, ChartQA 48/50, MMMU 33/50; 15 MMMU
+items capped at 1024 tokens). The release files on HF remain unchanged.
 
-The first package is the small/quality pair for Qwen4-35B-A3B. Both points share
-one table and one F16 vision projector (0.90 GB). The release default is 12
-experts/token (A4B), baked into the GGUF metadata; top-8 is a runtime override
-for the A3B speed point (quality MTP is 0.686 at top-8).
+### 12 GB shrink candidates (evaluated; not yet promoted)
 
-This repository records the recipe, evaluation sets, and raw benchmark evidence
-for both points.
+| candidate | body | body + Q8 mmproj | + table total | core change | status |
+|---|---:|---:|---:|---|---|
+| **small-MTP-Q4K** | 12.427 GB | 13.041 GB | **23.601 GB** | Q4_K MTP, Q8 mmproj; core unchanged | -0.712 GB vs release small |
+| **quality-MTP-Q4K** | 13.769 GB | 14.383 GB | **24.943 GB** | Q4_K MTP, Q8 mmproj; core unchanged | -1.517 GB; quality now fits 12 GB at cache 6656 |
 
-## What Facet measures
+All candidates keep the released Q4_G128 table. Sizes and runtime peaks are
+in [`docs/selection.md`](docs/selection.md) §6 and
+[`docs/runtime.md`](docs/runtime.md). Released package totals: 24.31 GB
+(small) / 26.46 GB (quality) including the F16 projector.
 
-- **Total package, not body only.** The 10.56 GB table and the 0.90 GB vision
-  projector are part of the package; the table stays on host/SSD.
-- **Hard tasks, not only PPL.** The 30-item AIME/HMMT screen is the directional
-  check; the full 300-item/32k confirm set is a post-release follow-up.
-- **Importance-aware IQ quantization.** The IQ2/IQ3 mix is chosen per tensor
-  group, with the full table, the F16 vision tower, and the F16/Q8 MTP head.
-- **Active experts are measured.** Top-8, top-12, top-16, and a per-layer 8/16
-  schedule were all run; 12 is the default, 8/16 is an efficiency option.
-- **Vision is included.** The full 27-block F16 projector is a separate shard;
-  the text body stays quantized.
-- **Every number has a log.** The HF card holds the specs and benchmarks; this
-  repo holds the method, scripts, raw JSONL, and logs.
+Full findings, paired comparisons against similar quants, and rejected
+alternatives are in [`docs/selection.md`](docs/selection.md) and the community
+post (`FACET-COMMUNITY-NOTES.md` in the program archive).
 
-## Reproduce
+## Start here
 
-- [`docs/method.md`](docs/method.md) is the exact export, imatrix, PLE, MTP,
-  vision, and active-expert recipe.
-- [`recipes/`](recipes) holds the tensor-type maps for both points.
-- [`eval/`](eval) and [`docs/evals.md`](docs/evals.md) hold the frozen sets and
-  protocols.
-- [`results/`](results) holds the raw JSONL and benchmark logs.
+| document | what it covers |
+|---|---|
+| [`releases/qwen4-35b-a4b.md`](releases/qwen4-35b-a4b.md) | package-specific page: files, benchmarks, runtime, candidate status |
+| [`docs/selection.md`](docs/selection.md) | **the decision record**: how we picked the recipe, top-k, PLE table, quant maps, shrink candidates; all paired comparisons and rejected alternatives |
+| [`docs/method.md`](docs/method.md) | exact reproducible export, imatrix, quantize, PLE, MTP, vision, and top-k recipe + candidate builds |
+| [`docs/evals.md`](docs/evals.md) | frozen protocols, commands, paired statistics, result summary |
+| [`docs/metrics.md`](docs/metrics.md) | what HS/WG/PPL/AIME actually resolve, empirical power/noise, missing measurements and the evaluation ladder |
+| [`docs/eval-scope.md`](docs/eval-scope.md) | scoped benchmark portfolio, funnel/budgets, local-vs-fetch assets, and decisions to lock before running |
+| [`docs/codebooks.md`](docs/codebooks.md) | Facet vs ISTA GSQ-RCO vs Huawei MACaQ-R codebooks: methods, calibration, evaluations, what to borrow |
+| [`docs/strong-gate.md`](docs/strong-gate.md) | cap-extended, harness-audited stronger gate for small and quality; failure audit and paired statistics |
+| [`docs/overthinking.md`](docs/overthinking.md) | exploratory marker logit-bias results (not default) |
+| [`docs/calibration-allocation.md`](docs/calibration-allocation.md) | mixed imatrix, proxy bake-off and group-energy short-test findings |
+| [`docs/quality-plus.md`](docs/quality-plus.md) | partial precision-headroom ablation (weights scrubbed; results kept) |
+| [`docs/runtime.md`](docs/runtime.md) | 12 GB / 32 GB serving profiles, cache sweep, context, MTP, vision, warm start |
+| [`docs/benchmark-2026-12.md`](docs/benchmark-2026-12.md) | full 2026-12 Tier A / context / NIAH / serving campaign report |
+| [`docs/engine.md`](docs/engine.md) | Loom fork, change set, build |
+| [`docs/hardware.md`](docs/hardware.md) | measured hardware envelope |
+| [`recipes/`](recipes) | tensor-type maps for small and quality |
+| [`eval/`](eval) | frozen reasoning/coding/tools/vision sets and graders |
+| [`results/`](results) | raw AIME/vision JSONL, PPL/HS logs, MTP benches, 2026-12 cells, summary tables |
+| [`scripts/`](scripts) | GGUF helpers, `qwen4-hard-eval.py`, `vision150_eval.py`, `spec_bench.sh` |
+
+## Quick start (release small, 12 GB profile)
+
+```bash
+export MOE_EXPERT_CACHE_MIB=6144 MOE_EXPERT_HEATMAP=0
+./bin/llama-server \
+  -m Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf \
+  --ple Facet-Qwen4-35B-A4B-table-PLE.gguf \
+  --mmproj Facet-Qwen4-35B-A4B-mmproj-F16.gguf --image-min-tokens 1024 \
+  -c 16384 -np 1 -ngl 99 -fa on -fit off -cmoe --jinja \
+  -ctk f16 -ctv f16 --spec-type draft-mtp --spec-draft-n-max 2
+```
+
+Use a [Loom v1.0.1](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1)
+build; stock llama.cpp lacks the Q4_G128 PLE type. Add `--override-kv
+qwen4exp.expert_used_count=int:8` only on scalar-metadata files; the released
+A4B bodies use a per-layer metadata array (bake/patch it for top-k A/B).
+Build and runtime notes are in [`docs/method.md`](docs/method.md),
+[`docs/engine.md`](docs/engine.md), and [`docs/runtime.md`](docs/runtime.md).
 
 ## Repository layout
 
-- `releases/` - package-specific pages (starting with Qwen4-35B-A4B).
-- `docs/method.md` - the export, imatrix, tensor maps, PLE, MTP, vision, and top-k recipe.
-- `docs/engine.md` - the runtime fork, the Facet change set, and the build.
-- `docs/evals.md` - protocols, commands, and the raw evidence.
-- `docs/benchmark-2026-12.md` - the 2026-12 campaign report and failure modes.
-- `docs/hardware.md` - the 30 GB host / 20 GB GPU envelope.
-- `recipes/` - the exact tensor-type maps for both points.
-- `scripts/` - export/splice/quantize/eval helpers.
-- `eval/` - the frozen reasoning/coding/tools/vision sets and graders.
-- `results/` - raw AIME/vision JSONL, HS/PPL logs, the MTP benches, and
-  `results/2026-12/` campaign cells.
+- `releases/` - package pages.
+- `docs/selection.md` - how packages were chosen (selection record).
+- `docs/method.md` - exact export, imatrix, tensor maps, PLE, MTP, vision, top-k recipe.
+- `docs/evals.md` - protocols, commands, result tables.
+- `docs/metrics.md` - measurement quality, gaps, evaluation ladder.
+- `docs/eval-scope.md` - benchmark portfolio scoping for quantization damage.
+- `docs/codebooks.md` - comparison with ISTA GSQ-RCO and Huawei MACaQ-R.
+- `docs/runtime.md` - 12 GB serving profiles and runtime evidence.
+- `docs/strong-gate.md` - 2026-12-24..26 cap-extended capability gate and audit.
+- `docs/overthinking.md` - marker logit-bias exploratory results.
+- `docs/calibration-allocation.md` - calibration/proxy/allocation findings.
+- `docs/quality-plus.md` - partial precision-headroom ablation (weights scrubbed).
+- `docs/benchmark-2026-12.md` - 2026-12 campaign report.
+- `docs/research/` - quantization allocation literature memo.
+- `docs/engine.md` - runtime fork, change set, build.
+- `docs/hardware.md` - 20 GB GPU / 30-32 GB host envelope.
+- `recipes/` - tensor-type maps.
+- `eval/` - frozen reasoning/coding/tools/vision sets and graders.
+- `scripts/` - export/splice/quantize/eval helpers; `scripts/strong-gate/` and
+  `scripts/calibration-allocation/` hold the campaign runners.
+- `results/` - raw evidence and summary tables; `results/strong-gate/` and
+  `results/calibration-allocation/` hold the 2026-12-24..26 evidence.
 
-## Status
+## Status and links
 
-Apache-2.0. The model cards and weights live on Hugging Face; this repository
-is the method, evaluation, and benchmark record. See `LICENSE` and `NOTICE`.
+Apache-2.0. The released model files and model card live on Hugging Face; this
+repository is the method, evaluation, and benchmark record.
 
 - HF package:
   [SkyIsNotGreen/Facet-Qwen4-35B-A4B](https://huggingface.co/SkyIsNotGreen/Facet-Qwen4-35B-A4B)
-- Engine: [sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp)
-  (prebuilt [loom-v1.0.1](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1):
-  Facet/RDNA3 Linux ROCm gfx1100 and Linux/Windows CPU now; CUDA/macOS build
-  from the tag. Scion stays on
-  [loom-v1.0.0](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0).)
+- Engine:
+  [sky-is-green/loom-llama.cpp](https://github.com/sky-is-green/loom-llama.cpp)
+  ([loom-v1.0.1](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1):
+  Linux ROCm gfx1100 and Linux/Windows CPU attached; CUDA/macOS build from the
+  tag. Scion stays on [loom-v1.0.0](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.0).)
+- Older 2026-12 campaign measurements remain in
+  [`docs/benchmark-2026-12.md`](docs/benchmark-2026-12.md); the open gaps are
+  listed in its §8 and inherited by [`docs/evals.md`](docs/evals.md).

@@ -1,0 +1,374 @@
+{
+  "ppl": {
+    "wikitext2-test": {
+      "ppl": 7.4644,
+      "se": 0.08815,
+      "baseline": 7.4728,
+      "baseline_se": 0.08832,
+      "delta": -0.0084,
+      "present": true
+    },
+    "c4-val": {
+      "ppl": 12.7231,
+      "se": 0.33006,
+      "baseline": 12.7687,
+      "baseline_se": 0.3315,
+      "delta": -0.0456,
+      "present": true
+    },
+    "gsm8k-train": {
+      "ppl": 1.6129,
+      "se": 0.0216,
+      "baseline": 1.6153,
+      "baseline_se": 0.02157,
+      "delta": -0.0024,
+      "present": true
+    },
+    "code-eval": {
+      "ppl": 1.6214,
+      "se": 0.01928,
+      "baseline": 1.6229,
+      "baseline_se": 0.01939,
+      "delta": -0.0015,
+      "present": true
+    }
+  },
+  "aime30": {
+    "present": true,
+    "n": 30,
+    "errors": 0,
+    "correct": 21,
+    "caps": 8,
+    "wrong_noncap": 1,
+    "baseline_stored_correct": 21,
+    "baseline_caps": 6,
+    "baseline_effective_correct": 23,
+    "wrong_items": [
+      {
+        "id": "reasoning:aime2025:6",
+        "correct": false,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 2681,
+        "pred": "271",
+        "gold": "821"
+      }
+    ],
+    "details": [
+      {
+        "id": "reasoning:aime2025:24",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 1864,
+        "pred": "907",
+        "gold": "907"
+      },
+      {
+        "id": "reasoning:aime2025:0",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 710,
+        "pred": "70",
+        "gold": "70"
+      },
+      {
+        "id": "reasoning:aime2025:6",
+        "correct": false,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 2681,
+        "pred": "271",
+        "gold": "821"
+      },
+      {
+        "id": "reasoning:aime2025:26",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 2864,
+        "pred": "19",
+        "gold": "19"
+      },
+      {
+        "id": "reasoning:aime2025:5",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 674,
+        "pred": "504",
+        "gold": "504"
+      },
+      {
+        "id": "reasoning:aime2025:1",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 15734,
+        "pred": "588",
+        "gold": "588"
+      },
+      {
+        "id": "reasoning:aime2025:21",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 1074,
+        "pred": "237",
+        "gold": "237"
+      },
+      {
+        "id": "reasoning:aime2025:28",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 16469,
+        "pred": "n=104",
+        "gold": "104"
+      },
+      {
+        "id": "reasoning:aime2025:3",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 1025,
+        "pred": "117",
+        "gold": "117"
+      },
+      {
+        "id": "reasoning:aime2025:18",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 1055,
+        "pred": "106",
+        "gold": "106"
+      },
+      {
+        "id": "reasoning:aime2025:15",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 1075,
+        "pred": "468",
+        "gold": "468"
+      },
+      {
+        "id": "reasoning:aime2025:22",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 9094,
+        "pred": "610",
+        "gold": "610"
+      },
+      {
+        "id": "reasoning:aime2025:12",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 23642,
+        "pred": "204",
+        "gold": "204"
+      },
+      {
+        "id": "reasoning:aime2025:11",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 5692,
+        "pred": "510",
+        "gold": "510"
+      },
+      {
+        "id": "reasoning:aime2025:10",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 7995,
+        "pred": "259",
+        "gold": "259"
+      },
+      {
+        "id": "reasoning:aime2025:14",
+        "correct": false,
+        "cap": true,
+        "stored_grade": null,
+        "finish_reason": "length",
+        "completion_tokens": 32677,
+        "pred": "",
+        "gold": "735"
+      },
+      {
+        "id": "reasoning:aime2025:13",
+        "correct": false,
+        "cap": true,
+        "stored_grade": null,
+        "finish_reason": "length",
+        "completion_tokens": 32619,
+        "pred": "",
+        "gold": "60"
+      },
+      {
+        "id": "reasoning:aime2025:23",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 2879,
+        "pred": "149",
+        "gold": "149"
+      },
+      {
+        "id": "reasoning:aime2025:17",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 3558,
+        "pred": "82",
+        "gold": "82"
+      },
+      {
+        "id": "reasoning:aime2025:27",
+        "correct": false,
+        "cap": true,
+        "stored_grade": null,
+        "finish_reason": "length",
+        "completion_tokens": 32606,
+        "pred": "",
+        "gold": "248"
+      },
+      {
+        "id": "reasoning:aime2025:29",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 11035,
+        "pred": "240",
+        "gold": "240"
+      },
+      {
+        "id": "reasoning:aime2025:16",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 853,
+        "pred": "49",
+        "gold": "49"
+      },
+      {
+        "id": "reasoning:aime2025:2",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 828,
+        "pred": "16",
+        "gold": "16"
+      },
+      {
+        "id": "reasoning:aime2025:4",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 4049,
+        "pred": "279",
+        "gold": "279"
+      },
+      {
+        "id": "reasoning:aime2025:9",
+        "correct": true,
+        "cap": false,
+        "stored_grade": null,
+        "finish_reason": "stop",
+        "completion_tokens": 24084,
+        "pred": "81",
+        "gold": "81"
+      },
+      {
+        "id": "reasoning:hmmt2024:8",
+        "correct": false,
+        "cap": true,
+        "stored_grade": null,
+        "finish_reason": "length",
+        "completion_tokens": 32641,
+        "pred": "",
+        "gold": "7521"
+      },
+      {
+        "id": "reasoning:hmmt2024:19",
+        "correct": false,
+        "cap": true,
+        "stored_grade": null,
+        "finish_reason": "length",
+        "completion_tokens": 32619,
+        "pred": "",
+        "gold": "146"
+      },
+      {
+        "id": "reasoning:hmmt2024:16",
+        "correct": false,
+        "cap": true,
+        "stored_grade": null,
+        "finish_reason": "length",
+        "completion_tokens": 32689,
+        "pred": "",
+        "gold": "\\dfrac{1}{512}"
+      },
+      {
+        "id": "reasoning:hmmt2024:15",
+        "correct": false,
+        "cap": true,
+        "stored_grade": null,
+        "finish_reason": "length",
+        "completion_tokens": 32648,
+        "pred": "",
+        "gold": "875"
+      },
+      {
+        "id": "reasoning:hmmt2024:21",
+        "correct": false,
+        "cap": true,
+        "stored_grade": null,
+        "finish_reason": "length",
+        "completion_tokens": 32655,
+        "pred": "",
+        "gold": "\\dfrac{5}{3}"
+      }
+    ]
+  },
+  "ifeval": {
+    "present": true,
+    "n": 541,
+    "errors": 0,
+    "graded": 541,
+    "strict": 432,
+    "loose": 446,
+    "strict_pct": 79.85,
+    "loose_pct": 82.44,
+    "caps": 43,
+    "baseline_strict": 446,
+    "baseline_loose": 465
+  }
+}

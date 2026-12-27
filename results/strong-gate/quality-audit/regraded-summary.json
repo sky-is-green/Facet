@@ -1,0 +1,132 @@
+{
+  "regraded": {
+    "aime30-32k-xhigh.jsonl": {
+      "small": {
+        "n": 30,
+        "stored": 20,
+        "regraded": 20,
+        "caps": 4,
+        "diff": 0
+      },
+      "quality": {
+        "n": 30,
+        "stored": 21,
+        "regraded": 21,
+        "caps": 6,
+        "diff": 0
+      }
+    },
+    "reasoning100-64k-xhigh.jsonl": {
+      "small": {
+        "n": 100,
+        "stored": 57,
+        "regraded": 74,
+        "caps": 14,
+        "diff": 17
+      },
+      "quality": {
+        "n": 100,
+        "stored": 63,
+        "regraded": 80,
+        "caps": 10,
+        "diff": 17
+      }
+    },
+    "math500-100-32k-xhigh.jsonl": {
+      "small": {
+        "n": 100,
+        "stored": 54,
+        "regraded": 89,
+        "caps": 0,
+        "diff": 35
+      },
+      "quality": {
+        "n": 100,
+        "stored": 65,
+        "regraded": 92,
+        "caps": 1,
+        "diff": 27
+      }
+    },
+    "gpqa-diamond-32k-xhigh.jsonl": {
+      "small": {
+        "n": 198,
+        "stored": 152,
+        "regraded": 152,
+        "caps": 29,
+        "diff": 0
+      },
+      "quality": {
+        "n": 198,
+        "stored": 152,
+        "regraded": 152,
+        "caps": 28,
+        "diff": 0
+      }
+    }
+  },
+  "paired": {
+    "aime30-32k-xhigh.jsonl: quality vs small": {
+      "a_only": 2,
+      "b_only": 1,
+      "diff_pt": 3.3,
+      "p": 1.0
+    },
+    "reasoning100-64k-xhigh.jsonl: quality vs small": {
+      "a_only": 13,
+      "b_only": 7,
+      "diff_pt": 6.0,
+      "p": 0.2632
+    },
+    "math500-100-32k-xhigh.jsonl: quality vs small": {
+      "a_only": 8,
+      "b_only": 5,
+      "diff_pt": 3.0,
+      "p": 0.5811
+    },
+    "gpqa-diamond-32k-xhigh.jsonl: quality vs small": {
+      "a_only": 12,
+      "b_only": 12,
+      "diff_pt": 0.0,
+      "p": 1.0
+    }
+  },
+  "quality": {
+    "aime30-32k-xhigh.jsonl": {
+      "n": 30,
+      "stored_correct": 21,
+      "regraded_correct": 21,
+      "salvage": 0,
+      "effective_correct": 21,
+      "caps": 6,
+      "wrong_noncap": 3
+    },
+    "math500-100-32k-xhigh.jsonl": {
+      "n": 100,
+      "stored_correct": 65,
+      "regraded_correct": 92,
+      "salvage": 7,
+      "effective_correct": 99,
+      "caps": 1,
+      "wrong_noncap": 0
+    },
+    "gpqa-diamond-32k-xhigh.jsonl": {
+      "n": 198,
+      "stored_correct": 152,
+      "regraded_correct": 152,
+      "salvage": 0,
+      "effective_correct": 152,
+      "caps": 28,
+      "wrong_noncap": 18
+    },
+    "reasoning100-64k-xhigh.jsonl": {
+      "n": 100,
+      "stored_correct": 63,
+      "regraded_correct": 80,
+      "salvage": 5,
+      "effective_correct": 85,
+      "caps": 10,
+      "wrong_noncap": 5
+    }
+  }
+}

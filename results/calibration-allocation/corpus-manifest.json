@@ -1,0 +1,22 @@
+{
+  "source_items": 380,
+  "estimated_tokens": 159858,
+  "by_category": {
+    "code": 50218,
+    "general": 42593,
+    "instruction": 13870,
+    "math": 49014,
+    "logic": 4163
+  },
+  "by_source": {
+    "code": 92,
+    "general": 228,
+    "instruction": 18,
+    "math": 40,
+    "logic": 2
+  },
+  "self_trace_total_available": 148454,
+  "self_trace_used": 95978,
+  "wiki_used": 38377,
+  "code_used": 25503
+}

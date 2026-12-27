@@ -1,0 +1,20 @@
+{
+  "body": "calibration/quality-calibmix.gguf",
+  "size_bytes": 15000906080,
+  "sha256": "f2f311afbb92649cfc7e9b1c7c011b17bb89088cc19e0491cc2c8d8ca9973b88",
+  "release_body": "models/Facet/Facet-Qwen4-35B-A4B-quality-IQ2_S-IQ3_XXS.gguf",
+  "release_size_bytes": 15000906080,
+  "tensors": 1053,
+  "same_tensor_order_names_types_shapes_as_release": true,
+  "byte_identical_tensors": 743,
+  "changed_tensors": 310,
+  "changed_tensor_types": {
+    "Q6_K": 190,
+    "IQ2_S": 80,
+    "IQ3_XXS": 40
+  },
+  "imatrix": "calibration/imatrix-mixed.gguf",
+  "corpus": "calibration/corpus-mixed.txt",
+  "corpus_manifest": "calibration/corpus-manifest.json",
+  "merge_note": "773 matching core tensors replaced; 274 release tensors kept (242 hc Q6_K where local quantizer emitted Q8_0, 32 blk.40 MTP); 6 PLE small tensors kept from release"
+}

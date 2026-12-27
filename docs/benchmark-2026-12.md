@@ -195,3 +195,16 @@ it for 256k+.
 - `scripts/bench-2026-12/` — the as-run drivers and the eval-only
   `perplexity-ple-noshare.patch`.
 - `docs/evals.md` — the protocol reference.
+
+---
+
+## 10. Follow-up: 2026-12-21..23 selection and shrink campaign
+
+The campaign above is the released small/quality 2026-12 measurement. Later
+work added PLE precision A/B, matched-size competitor gates (Unsloth/ISTA),
+a matched-byte allocation sweep, the shrink sweep and 12 GB runtime profile,
+and a Huawei MACaQ-R external comparator. Tables and paired statistics:
+[`selection.md`](selection.md); server profiles: [`runtime.md`](runtime.md);
+protocols: [`evals.md`](evals.md); summary:
+[`../results/summary.md`](../results/summary.md). The released files remain
+the small and quality points above; shrink candidates are not yet promoted.

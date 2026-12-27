@@ -1,0 +1,18 @@
+{
+ "n": 8,
+ "correct": 1,
+ "accuracy": 0.125,
+ "subsets": {
+  "chartqa": {
+   "correct": 0,
+   "n": 2,
+   "accuracy": 0.0
+  },
+  "mmmu": {
+   "correct": 1,
+   "n": 6,
+   "accuracy": 0.1667
+  }
+ },
+ "seconds": 176.8
+}

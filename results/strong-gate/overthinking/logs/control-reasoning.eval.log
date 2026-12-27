@@ -1,0 +1,15 @@
+rerun: 12 items, 0 done, 12 to run
+[1/12] reasoning:aime2025:23 ok 2326 tok 34s
+[2/12] reasoning:aime2025:14 ok 65445 tok 1078s
+[3/12] reasoning:hmmt2024:21 ok 65423 tok 1085s
+[4/12] reasoning:hmmt2024:17 ok 22427 tok 343s
+[5/12] reasoning:hmmt2024:28 ok 65415 tok 1071s
+  elapsed 2149s
+[6/12] reasoning:hmmt2025:26 ok 7779 tok 130s
+[7/12] reasoning:hmmt2024:30 ok 65387 tok 1110s
+[8/12] reasoning:hmmt2025:13 ok 33341 tok 552s
+[9/12] reasoning:hmmt2025:19 ok 65475 tok 1084s
+[10/12] reasoning:math500:test/algebra/297.json ok 1753 tok 30s
+  elapsed 3686s
+[11/12] reasoning:hmmt2025:14 ok 65382 tok 1107s
+[12/12] reasoning:math500:test/geometry/880.json ok 37249 tok 556s

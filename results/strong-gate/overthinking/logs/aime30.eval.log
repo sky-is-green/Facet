@@ -1,0 +1,9 @@
+rerun: 7 items, 0 done, 7 to run
+[1/7] reasoning:aime2025:6 ok 3607 tok 62s
+[2/7] reasoning:aime2025:9 ok 14740 tok 257s
+[3/7] reasoning:hmmt2024:19 ok 32619 tok 582s
+[4/7] reasoning:aime2025:14 ok 32677 tok 584s
+[5/7] reasoning:hmmt2024:8 ok 31953 tok 582s
+  elapsed 901s
+[6/7] reasoning:hmmt2024:15 ok 29365 tok 505s
+[7/7] reasoning:hmmt2024:21 ok 32655 tok 549s

@@ -1,0 +1,158 @@
+reasoning_sensitivity 10
+ifeval_quant 10
+downstream_sensitivity 10
+layer_importance_gradient 3
+quantization_capability 10
+calibration_task_data 10
+mixed_precision_knapsack 10
+post_training_routing 10
+quantization_eval_subset 10
+group_quantization_sensitivity 5
+
+==== reasoning_sensitivity
+[2610.18642v1] MultiAlloc: Budget-Aware Precision Allocation for KV Cache Quantization (2026-10-13)
+   The Key-Value (KV) cache constitutes a dominant source of memory consumption during large language model (LLM) inference, particularly in long-context and complex reasoning scenarios. Existing KV cache quantization methods have explored different compression granularities, including layer-wise preci
+[2608.01078v1] Attend to Your Own Thoughts: Breaking the Barrier for Post-Training Quantization of Reasoning LLMs through the Lens of 1.58-Bit Quantization (2026-08-02)
+   We propose ScaleQ-1.58, a scalable ternary post-training quantization (PTQ) framework for reasoning LLMs. Its core insight stems from an empirical finding: although modern LLMs are typically trained to exhibit chain-of-thought reasoning capabilities, in the PTQ regime, even the latest CAT-Q method b
+[2501.18475v2] CLoQ: Enhancing Fine-Tuning of Quantized LLMs via Calibrated LoRA Initialization (2025-01-30)
+   Fine-tuning large language models (LLMs) using low-rank adaptation (LoRA) has become a highly efficient approach for downstream tasks, particularly in scenarios with limited computational resources. However, applying LoRA techniques to quantized LLMs poses unique challenges due to the reduced repres
+[2502.04420v5] KVTuner: Sensitivity-Aware Layer-Wise Mixed-Precision KV Cache Quantization for Efficient and Nearly Lossless LLM Inference (2025-02-06)
+   KV cache quantization can improve Large Language Models (LLMs) inference throughput and latency in long contexts and large batch-size scenarios while preserving LLMs effectiveness. However, current methods have three unsolved issues: overlooking layer-wise sensitivity to KV cache quantization, high 
+[2601.11200v1] FAQ: Mitigating Quantization Error via Regenerating Calibration Data with Family-Aware Quantization (2026-01-16)
+   Although post-training quantization (PTQ) provides an efficient numerical compression scheme for deploying large language models (LLMs) on resource-constrained devices, the representativeness and universality of calibration data remain a core bottleneck in determining the accuracy of quantization pa
+[2601.14888v1] What Makes Low-Bit Quantization-Aware Training Work for Reasoning LLMs? A Systematic Study (2026-01-21)
+   Reasoning models excel at complex tasks such as coding and mathematics, yet their inference is often slow and token-inefficient. To improve the inference efficiency, post-training quantization (PTQ) usually comes with the cost of large accuracy drops, especially for reasoning tasks under low-bit set
+[2611.10096v1] Coordinated Mixed-Precision KV Cache Quantization for Efficient LLM-based Multi-agent Systems (2026-11-06)
+   LLM-based multi-agent systems solve complex tasks through collaboration, but their growing, simultaneously resident key-value (KV) caches create a memory bottleneck. Applying single-model quantization policies independently ignores differences in agents' precision needs, potentially degrading collec
+
+==== ifeval_quant
+[2309.16119v2] ModuLoRA: Finetuning 2-Bit LLMs on Consumer GPUs by Integrating with Modular Quantizers (2023-09-28)
+   We propose a memory-efficient finetuning algorithm for large language models (LLMs) that supports finetuning LLMs with 65B parameters in 2/3/4-bit precision on as little as one 24GB GPU. Our method, modular low-rank adaptation (ModuLoRA), integrates any user-specified weight quantizer with finetunin
+[2608.22472v1] Small Reasoning Models are Instruction Followers in Function Calling (2026-08-23)
+   Function calling represents the core capability of agentic large language models (LLMs). Existing research has focused on enhancing LLMs function-calling accuracy through fine-tuning, reinforcement learning (RL), and multi-agent frameworks, particularly for native function-calling LLMs. This work de
+[2611.27424v1] Jagged Robustness: Uneven Safety Transfer and Emerging Vulnerabilities under LLM Quantization (2026-11-20)
+   Quantization enables efficient inference in language models through model parameter compression. This work audits the impact of quantization on capability and safety domains including model safeguards, instruction-following, ethics and bias. Through benchmarks, we find that model safeguards and bias
+[2506.09104v1] Unifying Block-wise PTQ and Distillation-based QAT for Progressive Quantization toward 2-bit Instruction-Tuned LLMs (2025-06-10)
+   As the rapid scaling of large language models (LLMs) poses significant challenges for deployment on resource-constrained devices, there is growing interest in extremely low-bit quantization, such as 2-bit. Although prior works have shown that 2-bit large models are pareto-optimal over their 4-bit sm
+[2504.12737v1] Chinese-Vicuna: A Chinese Instruction-following Llama-based Model (2025-04-17)
+   Chinese-Vicuna is an open-source, resource-efficient language model designed to bridge the gap in Chinese instruction-following capabilities by fine-tuning Meta's LLaMA architecture using Low-Rank Adaptation (LoRA). Targeting low-resource environments, it enables cost-effective deployment on consume
+[2509.23106v3] Effective Quantization of Muon Optimizer States (2025-09-27)
+   The Muon optimizer, based on matrix orthogonalization, has recently shown faster convergence and better computational efficiency over AdamW in LLM pre-training. However, the memory overhead of maintaining high-precision optimizer states remains a challenge for large-scale deployment. In this paper, 
+[2307.08072v2] Do Emergent Abilities Exist in Quantized Large Language Models: An Empirical Study (2023-07-16)
+   Despite the superior performance, Large Language Models~(LLMs) require significant computational resources for deployment and use. To overcome this issue, quantization methods have been widely applied to reduce the memory footprint of LLMs as well as increasing the inference rate. However, a major c
+
+==== downstream_sensitivity
+[2603.17354v1] Beyond Outliers: A Data-Free Layer-wise Mixed-Precision Quantization Approach Driven by Numerical and Structural Dual-Sensitivity (2026-03-18)
+   Layer-wise mixed-precision quantization (LMPQ) enables effective compression under extreme low-bit settings by allocating higher precision to sensitive layers. However, existing methods typically treat all intra-layer weight modules uniformly and rely on a single numerical property when estimating s
+[2610.41408v1] SACQ: Structure-Aware Codebook Quantization for Ultra-Low-Bit Vision-Language-Action Models (2026-10-30)
+   Vision-Language-Action (VLA) models enable capable robot behavior, but their large memory footprint limits deployment on resource-constrained robotic platforms. Weight quantization is a natural remedy, yet post-training quantization (PTQ) recipes inherited from large language models degrade when app
+[2605.00140v1] Technical Report: Activation Residual Hessian Quantization (ARHQ) for Low-Bit LLM Quantization (2026-04-30)
+   We present Activation Residual Hessian Quantization (ARHQ), a post-training weight splitting method designed to mitigate error propagation in low-bit activation-weight quantization. By constructing an input-side residual Hessian from activation quantization residuals (G_x), ARHQ analytically identif
+[2612.19715v1] EASE: Guiding Vision-Language-Action Model Quantization with Execution-Aware Sensitivity (2026-12-12)
+   Post-training quantization (PTQ) offers a practical way to reduce the deployment cost of vision-language-action (VLA) models. When uniform low precision cannot preserve control fidelity, mixed-precision PTQ relies on sensitivity estimation to identify which layers should retain higher precision. Exi
+[2605.11396v2] MuonQ: Enhancing Low-Bit Muon Quantization via Directional Fidelity Optimization (2026-05-12)
+   The Muon optimizer has emerged as a compelling alternative to Adam for training large language models, achieving remarkable computational savings through gradient orthogonalization. However, Muon's optimizer state is more sensitive to quantization errors: because the orthogonalization discards the m
+[2612.18252v1] DartMoQP: A Unified Framework for Mixed-Precision Quantization and Pruning of Mixture-of-Experts Models (2026-12-11)
+   The massive parameter count of Mixture-of-Experts (MoE) models makes compression essential, yet existing methods either treat quantization and pruning as disjoint objectives or unify them through weight-space surrogates that break down under rotation and vector quantization, causing catastrophic acc
+[2609.26173v1] Component Type, Not Reconstruction Error, Predicts Attention Quantization Sensitivity (2026-08-09)
+   Many post-training quantization (PTQ) methods use layer-wise reconstruction, second-order proxy objectives, or activation-aware transformations to reduce quantization-induced error. Whether that error signal predicts the downstream functional impact of quantizing an individual attention projection h
+
+==== layer_importance_gradient
+[2506.08018v3] KVmix: Gradient-Based Layer Importance-Aware Mixed-Precision Quantization for KV Cache (2025-05-18)
+   The high memory demands of the Key-Value (KV) Cache during the inference of Large Language Models (LLMs) severely restrict their deployment in resource-constrained platforms. Quantization can effectively alleviate the memory pressure caused by KV Cache. However, existing methods either rely on stati
+[2606.19565v1] Mix-QVLA: Task-Evidence-Aware Mixed-Precision Quantization of Vision-Language-Action Models (2026-06-17)
+   We propose Mix-QVLA, a task-evidence-aware mixed-precision PTQ framework for VLA models. Mix-QVLA anchors each quantized variant to the full-precision action-token reference decision and evaluates whether quantization preserves task-relevant evidence across key VLA functional boundaries. It computes
+[2611.35589v1] Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models (2026-11-26)
+   Most existing compression methods default to a uniform compression rate across all layers, ignoring the strong heterogeneity of layer importance in large models. Meanwhile, current allocation algorithms are divided into cheap-but-unjustified heuristics and principled-but-costly optimization methods.
+
+==== quantization_capability
+[2406.10251v3] The Impact of Quantization on Retrieval-Augmented Generation: An Analysis of Small LLMs (2024-06-10)
+   Post-training quantization reduces the computational demand of Large Language Models (LLMs) but can weaken some of their capabilities. Since LLM abilities emerge with scale, smaller LLMs are more sensitive to quantization. In this paper, we explore how quantization affects smaller LLMs' ability to p
+[2510.03275v1] SDQ-LLM: Sigma-Delta Quantization for 1-bit LLMs of any size (2025-09-27)
+   Large language models (LLMs) face significant computational and memory challenges, making extremely low-bit quantization crucial for their efficient deployment. In this work, we introduce SDQ-LLM: Sigma-Delta Quantization for 1-bit LLMs of any size, a novel framework that enables extremely low-bit q
+[2508.16712v1] Systematic Characterization of LLM Quantization: A Performance, Energy, and Quality Perspective (2025-08-22)
+   Large language models (LLMs) have demonstrated remarkable capabilities across diverse domains, but their heavy resource demands make quantization-reducing precision to lower-bit formats-critical for efficient serving. While many quantization methods exist, a systematic understanding of their perform
+[2511.06516v4] You Had One Job: Per-Task Quantization Using LLMs' Hidden Representations (2025-11-09)
+   Many LLM applications require only narrow capabilities, yet standard post-training quantization (PTQ) methods allocate precision without considering the target task. This can waste bits on layers that are less relevant to the task signal while over-compressing layers that are critical for downstream
+[2505.18610v2] PM-KVQ: Progressive Mixed-precision KV Cache Quantization for Long-CoT LLMs (2025-05-24)
+   Recently, significant progress has been made in developing reasoning-capable Large Language Models (LLMs) through long Chain-of-Thought (CoT) techniques. However, this long-CoT reasoning process imposes substantial memory overhead due to the large Key-Value (KV) Cache memory overhead. Post-training 
+[2405.20202v1] One QuantLLM for ALL: Fine-tuning Quantized LLMs Once for Efficient Deployments (2024-05-30)
+   Large Language Models (LLMs) have advanced rapidly but face significant memory demands. While quantization has shown promise for LLMs, current methods typically require lengthy training to alleviate the performance degradation from quantization loss. However, deploying LLMs across diverse scenarios 
+[2509.15455v2] CoopQ: Cooperative Game Inspired Layerwise Mixed Precision Quantization for LLMs (2025-09-18)
+   Large Language Models (LLMs) promise impressive capabilities, yet their multi-billion-parameter scale makes on-device or low-resource deployment prohibitive. Mixed-precision quantization offers a compelling solution, but existing methods struggle when the average precision drops below four bits, as 
+
+==== calibration_task_data
+[2311.09755v2] On the Impact of Calibration Data in Post-training Quantization and Pruning (2023-11-16)
+   Quantization and pruning form the foundation of compression for neural networks, enabling efficient inference for large language models (LLMs). Recently, various quantization and pruning techniques have demonstrated remarkable performance in a post-training setting. They rely upon calibration data, 
+[2601.11200v1] FAQ: Mitigating Quantization Error via Regenerating Calibration Data with Family-Aware Quantization (2026-01-16)
+   Although post-training quantization (PTQ) provides an efficient numerical compression scheme for deploying large language models (LLMs) on resource-constrained devices, the representativeness and universality of calibration data remain a core bottleneck in determining the accuracy of quantization pa
+[2608.21019v1] Target-Aware Calibration Data Selection for Preserving Uncertainty in Quantized Language Models (2026-08-21)
+   Quantization is widely used to deploy large language models, but its effect on uncertainty behavior, such as confidence, margins, and abstention, is rarely treated as a primary objective. We frame calibration-data selection for quantization as a target-dependent uncertainty-preservation problem. Dif
+[2612.21345v1] VLE-Quant: Accurate Quantization of Vision-Language Encoders via Diversity-Aware Calibration and Representation Preservation (2026-12-14)
+   How can we accurately quantize a reusable Vision-Language Encoder (VLE) model? VLEs are image encoders in CLIP-like dual-encoder frameworks trained on paired image-text data, which commonly adopt ViT architectures. Unlike task-specific models, a VLE is reusable across diverse downstream tasks and Vi
+[2609.26241v1] Damage Predicts Recovery: When Calibration Data Matters in Compressing Financial LLMs (2026-08-12)
+   Post-training quantization and pruning rely on a small calibration corpus. Whether specialized domains such as finance require domain-matched calibration data remains unsettled. We argue that the answer depends on the task-level damage caused by compression rather than on domain mismatch. If compres
+[2510.10618v1] Preserving LLM Capabilities through Calibration Data Curation: From Analysis to Optimization (2025-10-12)
+   Post-training compression has been a widely employed approach to scale down large language model (LLM) and facilitate efficient inference. In various proposed compression methods, including pruning and quantization, calibration data plays a vital role by informing the weight importance and activatio
+[2612.01177v2] Does Three-Bit Quantization Make Reasoning Models Think Longer? It Depends on the Calibration Data (2026-12-01)
+   Does three-bit weight-only quantization make reasoning models think longer? For Qwen3-4B with three-bit GPTQ, published reports range from no clear change to more than double the output length, and they differ in both the decoding rule and the calibration data. We test which of the two explains the 
+
+==== mixed_precision_knapsack
+[2509.20214v2] Q-Palette: Fractional-Bit Quantizers Toward Optimal Bit Allocation for Efficient LLM Deployment (2025-09-24)
+   We study weight-only post-training quantization (PTQ), which quantizes the weights of a large language model (LLM) without retraining, using little or no calibration data. Weight-only PTQ is crucial for reducing the memory footprint and latency of LLM inference, especially in memory-bound, small-bat
+[2606.00079v2] BitsMoE: Cost-Aware Bit Allocation in Spectral Space for MoE LLM Quantization (2026-05-22)
+   Mixture-of-Experts (MoE) large language models incur substantial memory costs due to their large expert parameter counts. Mixed-precision quantization reduces these costs by allocating different bit-widths to experts or linear blocks according to their importance. However, assigning a single precisi
+[2506.05664v1] BAQ: Efficient Bit Allocation Quantization for Large Language Models (2025-06-06)
+   Post-training model quantization is a widely adopted technique for reducing the memory and computational costs of large language models (LLMs). However, most existing methods rely on uniform or heuristic bitwidth assignments, failing to account for the nonuniform sensitivity of weights to quantizati
+[2606.04980v1] AlphaQ: Calibration-Free Bit Allocation for Mixture-of-Experts Quantization (2026-06-03)
+   Mixture-of-Experts (MoE) architectures scale model capacity through sparse expert activation, but their deployment remains memory-bound because all expert weights must reside in memory. Mixed-precision quantization can substantially reduce this footprint by assigning different bit-widths to differen
+[2605.08317v1] RDKV: Rate-Distortion Bit Allocation for Joint Eviction and Quantization of the KV Cache (2026-05-08)
+   Large language models (LLMs) have shown strong performance across diverse tasks, but their inference with long input contexts is bottlenecked by memory size and bandwidth. The Key-Value (KV) cache size grows linearly with sequence length and needs to be re-read from off-chip high-bandwidth memory (H
+[2503.01704v1] DILEMMA: Joint LLM Quantization and Distributed LLM Inference Over Edge Computing Systems (2025-03-03)
+   With a recent trend of using Large Language Models (LLMs) for different applications within smart cities, there is a need for pushing these models toward the edge of network while still preserving their performance. Edge Computing (EC) as a physically closer computing resource to the end users can h
+[2405.14917v2] SliM-LLM: Salience-Driven Mixed-Precision Quantization for Large Language Models (2024-05-23)
+   Post-training quantization (PTQ) is an effective technique for compressing large language models (LLMs). However, while uniform-precision quantization is computationally efficient, it often compromises model performance. To address this, we propose SliM-LLM, a salience-driven mixed-precision quantiz
+
+==== post_training_routing
+[2606.05688v1] Value-and-Structure Alignment for Routing-Consistent Quantization of Mixture-of-Experts Models (2026-06-04)
+   Mixture-of-Experts (MoE) models scale foundation models efficiently by activating only a subset of experts for each token, but their large number of expert parameters still makes quantization essential for practical deployment. Unlike dense models, however, MoE models are sensitive to routing instab
+[2611.37751v2] RTAQ: Reasoning Termination Aware Quantization for Mixture of Experts Architecture (2026-11-27)
+   Extreme low-bit post-training quantization is key to serving large-scale mixture-of-experts (MoE) language models, yet reasoning models quantized to around two bits often collapse on long-horizon reasoning tasks. We show that a major source of this collapse is not a loss of knowledge but a failure t
+[2604.06515v1] Efficient Quantization of Mixture-of-Experts with Theoretical Generalization Guarantees (2026-04-07)
+   Sparse Mixture-of-Experts (MoE) allows scaling of language and vision models efficiently by activating only a small subset of experts per input. While this reduces computation, the large number of parameters still incurs substantial memory overhead during inference. Post-training quantization has be
+[2610.20826v1] Task-Phase-Conditioned Expert Routing Is Not a Reliable Proxy for Quantization Sensitivity in MoE FFN Tensors (2026-10-14)
+   We investigate whether per-layer, per-task-phase (prompt/reasoning/response) expert-routing statistics in a Mixture-of-Experts (MoE) language model can guide layer-wise mixed-precision quantization of routed-expert FFN tensors (down/gate and up). To attain layerwise routing statistics, we build a ro
+[2511.11743v4] Uncertainty Makes It Stable: Curiosity-Driven Quantized Mixture-of-Experts (2025-11-13)
+   Deploying deep neural networks on resource-constrained devices faces two critical challenges: maintaining accuracy under aggressive quantization while ensuring predictable inference latency. We present a curiosity-driven quantized Mixture-of-Experts framework that addresses both through Bayesian epi
+[2602.24059v1] Quant Experts: Token-aware Adaptive Error Reconstruction with Mixture of Experts for Large Vision-Language Models Quantization (2026-02-27)
+   Post-Training Quantization (PTQ) has emerged as an effective technique for alleviating the substantial computational and memory overheads of Vision-Language Models (VLMs) by compressing both weights and activations without retraining the full model. Existing PTQ methods primarily rely on static iden
+[2602.09258v2] Generalizing GNNs with Tokenized Mixture of Experts (2026-02-09)
+   Deployed graph neural networks (GNNs) are frozen at deployment yet must fit clean data, generalize under distribution shifts, and remain stable to perturbations. We show that static inference induces a fundamental tradeoff: improving stability requires reducing reliance on shift-sensitive features, 
+
+==== quantization_eval_subset
+[2602.12295v1] Design Environment of Quantization-Aware Edge AI Hardware for Few-Shot Learning (2026-02-01)
+   This study aims to ensure consistency in accuracy throughout the entire design flow in the implementation of edge AI hardware for few-shot learning, by implementing fixed-point data processing in the pre-training and evaluation phases. Specifically, the quantization module, called Brevitas, is appli
+[2608.00992v1] Saturation-Aware Predictive Quantization for Low-Power ECG Acquisition: A Benchmark of Taylor, Adaptive-Order, Kalman, and LSTM Predictors (2026-08-02)
+   Wearable electrocardiogram (ECG) monitors require energy-efficient analog-to-digital converters (ADCs), yet conventional successive-approximation-register (SAR) ADCs repeatedly resolve slowly varying most significant bits. Predictive quantization (PQ) instead estimates the next sample and quantizes 
+[2402.17706v1] Adaptive quantization with mixed-precision based on low-cost proxy (2024-02-27)
+   It is critical to deploy complicated neural network models on hardware with limited resources. This paper proposes a novel model quantization method, named the Low-Cost Proxy-Based Adaptive Mixed-Precision Model Quantization (LCPAQ), which contains three key modules. The hardware-aware module is des
+[2406.08155v2] QuantMoE-Bench: Examining Post-Training Quantization for Mixture-of-Experts (2024-06-12)
+   Mixture-of-Experts (MoE) is a promising way to scale up the learning capacity of large language models. It increases the number of parameters while keeping FLOPs nearly constant during inference through sparse activation. Yet, it still suffers from significant memory overheads due to the vast parame
+[2402.16775v2] A Comprehensive Evaluation of Quantization Strategies for Large Language Models (2024-02-26)
+   Increasing the number of parameters in large language models (LLMs) usually improves performance in downstream tasks but raises compute and memory costs, making deployment difficult in resource-limited settings. Quantization techniques, which reduce the bits needed for model weights or activations w
+[2508.04063v1] Fine-tuning for Better Few Shot Prompting: An Empirical Comparison for Short Answer Grading (2025-08-06)
+   Research to improve Automated Short Answer Grading has recently focused on Large Language Models (LLMs) with prompt engineering and no- or few-shot prompting to achieve best results. This is in contrast to the fine-tuning approach, which has historically required large-scale compute clusters inacces
+[2602.13764v1] MOTIF: Learning Action Motifs for Few-shot Cross-Embodiment Transfer (2026-02-14)
+   While vision-language-action (VLA) models have advanced generalist robotic learning, cross-embodiment transfer remains challenging due to kinematic heterogeneity and the high cost of collecting sufficient real-world demonstrations to support fine-tuning. Existing cross-embodiment policies typically 
+
+==== group_quantization_sensitivity
+[2611.28607v1] BitShare: Sensitivity-Aware Binning and Bit Sharing for Compacting LLM Weight Storage (2026-11-21)
+   Decoding with large language models at small batch sizes is limited by memory bandwidth, so the bits stored per weight largely set its cost. Group-wise integer quantization stores every weight of a group at the same precision, although the input channels of a group differ in sensitivity. We present 
+[2609.04724v2] FlexPosit: Tunable Fractional Precision for LLM Inference Accelerators (2026-09-04)
+   Large language models (LLMs) offer remarkable capabilities but impose prohibitive compute and energy costs. Quantization governs the trade-offs between accuracy and hardware efficiency across granularity and bit-width. Finer granularity (e.g., group-wise) provides high accuracy but incurs scaling an
+[2406.05981v4] ShiftAddLLM: Accelerating Pretrained LLMs via Post-Training Multiplication-Less Reparameterization (2024-06-10)
+   Large language models (LLMs) have shown impressive performance on language tasks but face challenges when deployed on resource-constrained devices due to their extensive parameters and reliance on dense multiplications, resulting in high memory demands and latency bottlenecks. Shift-and-add reparame
+[2607.08643v1] BiSCo-LLM: Lookup-Free Binary Spherical Coding for Extreme Low-Bit Large Language Model Compression (2026-07-09)
+   Large language models (LLMs) are increasingly constrained by memory capacity, weight bandwidth, and checkpoint storage during deployment. Existing low-bit compression methods mainly follow two directions. Scalar or group-wise quantization is simple and compatible with efficient low-precision kernels
+[2505.18516v2] Distinctive Feature Codec: An Adaptive Efficient Speech Representation for Depression Detection (2025-05-24)
+   Large Language Models (LLMs) have demonstrated remarkable success across diverse fields, establishing a powerful paradigm for complex information processing. This has inspired the integration of speech into LLM frameworks, often by tokenizing continuous audio via neural speech codecs, enabling power

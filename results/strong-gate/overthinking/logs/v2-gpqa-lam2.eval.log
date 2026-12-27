@@ -1,0 +1,45 @@
+rerun: 37 items, 0 done, 37 to run
+[1/37] gpqa_diamond:21 ok 667 tok 12s
+[2/37] gpqa_diamond:10 ok 3238 tok 54s
+[3/37] gpqa_diamond:17 ok 7911 tok 134s
+[4/37] gpqa_diamond:8 ok 32501 tok 577s
+[5/37] gpqa_diamond:15 ok 32542 tok 579s
+  elapsed 591s
+[6/37] gpqa_diamond:47 ok 2122 tok 38s
+[7/37] gpqa_diamond:63 ok 1819 tok 33s
+[8/37] gpqa_diamond:30 ok 32624 tok 592s
+[9/37] gpqa_diamond:32 ok 32446 tok 586s
+[10/37] gpqa_diamond:69 ok 32592 tok 593s
+  elapsed 1254s
+[11/37] gpqa_diamond:71 ok 32563 tok 592s
+[12/37] gpqa_diamond:79 ok 20904 tok 375s
+[13/37] gpqa_diamond:76 ok 32198 tok 584s
+[14/37] gpqa_diamond:81 ok 31966 tok 578s
+[15/37] gpqa_diamond:92 ok 710 tok 13s
+  elapsed 1964s
+[16/37] gpqa_diamond:91 ok 2278 tok 41s
+[17/37] gpqa_diamond:90 ok 32528 tok 593s
+[18/37] gpqa_diamond:106 ok 830 tok 16s
+[19/37] gpqa_diamond:113 ok 446 tok 8s
+[20/37] gpqa_diamond:102 ok 4780 tok 88s
+  elapsed 2334s
+[21/37] gpqa_diamond:88 ok 32504 tok 593s
+[22/37] gpqa_diamond:89 ok 24093 tok 438s
+[23/37] gpqa_diamond:121 ok 10743 tok 186s
+[24/37] gpqa_diamond:115 ok 32494 tok 585s
+[25/37] gpqa_diamond:118 ok 32446 tok 584s
+  elapsed 2924s
+[26/37] gpqa_diamond:136 ok 4656 tok 84s
+[27/37] gpqa_diamond:127 ok 29972 tok 551s
+[28/37] gpqa_diamond:157 ok 667 tok 12s
+[29/37] gpqa_diamond:130 ok 32404 tok 588s
+[30/37] gpqa_diamond:160 ok 1146 tok 22s
+  elapsed 3534s
+[31/37] gpqa_diamond:163 ok 707 tok 14s
+[32/37] gpqa_diamond:167 ok 220 tok 5s
+[33/37] gpqa_diamond:174 ok 535 tok 10s
+[34/37] gpqa_diamond:145 ok 32465 tok 594s
+[35/37] gpqa_diamond:147 ok 32534 tok 595s
+  elapsed 3787s
+[36/37] gpqa_diamond:186 ok 25368 tok 424s
+[37/37] gpqa_diamond:185 ok 32560 tok 530s
