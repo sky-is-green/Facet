@@ -86,18 +86,20 @@ cd Strata
 ./strata-setup --loop          # optional T=2 loop adapter (thinking requests)
 ```
 
-`strata-setup` builds the `q4_facet` engine, downloads the released small
-body and Q4_0_G128 table, prepares the pack and in-file MTP runtime, and
-serves the OpenAI/Anthropic-compatible API on `http://127.0.0.1:8080`. Pass
-`--size quality` for the 15.00 GB body, `--models-dir DIR` to reuse downloaded
-files, or `--no-start` to prepare only. Setup notes and measurements are in
+`strata-setup` builds the `q4_facet` engine and CPU `strata-vision` reader,
+downloads the released small body, Q4_0_G128 table and F16 mmproj, prepares
+the pack and in-file MTP runtime, and serves the OpenAI/Anthropic-compatible
+API on `http://127.0.0.1:8080`. Pass `--size quality` for the 15.00 GB body,
+`--models-dir DIR` to reuse downloaded files, `--vision off` for text only, or
+`--no-start` to prepare only. Setup notes and measurements are in
 [`Strata docs/FACET.md`](https://github.com/sky-is-green/Strata/blob/strata-facet/docs/FACET.md).
 
 Strata is the recommended engine: on one RX 7900 XT, the frozen 32K AIME-30
 screen scored 21/30 with 0 caps for both stock and loop T=2, in 29.7 / 47.3
 min, against 20/30 with 4 caps in 109.9 min for Loom small. Long decode was
-176-192 tok/s stock and 110-111 tok/s with loop T=2. Vision stays on the
-backup runtime.
+176-192 tok/s stock and 110-111 tok/s with loop T=2. Vision uses the released
+F16 mmproj through the CPU `strata-vision` reader (red-square smoke test
+answered `red`); full Vision150 remains the Loom backup measurement.
 
 ### Loom backup (llama.cpp, release small 12 GB profile)
 

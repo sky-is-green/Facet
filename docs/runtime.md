@@ -5,9 +5,11 @@ Strata is the default runtime; its setup, exact-parity flags and measurements
 [`docs/FACET.md`](https://github.com/sky-is-green/Strata/blob/strata-facet/docs/FACET.md).
 Run `./strata-setup` from a `sky-is-green/Strata` `strata-facet` checkout
 (Linux x86-64, AMD ROCm, Python 3.10+ with venv, CMake, Ninja, curl, ~40 GB
-free disk; the first run creates `.venv`, builds `q4_facet` and downloads the
-weights). The profiles below are the Loom v1.0.1 backup runtime's 12 GB /
-32 GB-host results (and the source of the vision profiles).
+free disk; the first run creates `.venv`, builds `q4_facet` and the CPU
+`strata-vision` reader, and downloads the weights and F16 mmproj; `--vision
+off` skips vision). The profiles below are the Loom v1.0.1 backup runtime's
+12 GB / 32 GB-host results and the full Vision150 measurements; Strata's
+vision path is smoke-tested only so far.
 
 All numbers here were measured on one RX 7900 XT 20 GB (gfx1100), Loom v1.0.1
 (`loom-scion-absorb/build-hip-release`), with the small body, the Q4_G128 PLE

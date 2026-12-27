@@ -71,13 +71,15 @@ cd Strata
 ./strata-setup --loop          # optional T=2 loop adapter (thinking requests)
 ```
 
-`strata-setup` builds the `q4_facet` engine, downloads the released body and
-Q4_0_G128 table, prepares the 40-layer trunk view, native pack and in-file MTP
-runtime, and serves the OpenAI/Anthropic-compatible API on
-`http://127.0.0.1:8080`. Use `--size quality` for the 15.00 GB body,
-`--models-dir DIR` for files already on disk, `--context N`, `--port N`,
-`--draft-vocab en|cjk`, or `--no-start`. The Strata path is text-only; vision
-stays on the Loom backup. Setup notes and measurements:
+`strata-setup` builds the `q4_facet` engine and CPU `strata-vision` reader,
+downloads the released body, Q4_0_G128 table and F16 mmproj, prepares the
+40-layer trunk view, native pack and in-file MTP runtime, and serves the
+OpenAI/Anthropic-compatible API on `http://127.0.0.1:8080`. Use `--size quality`
+for the 15.00 GB body, `--models-dir DIR` for files already on disk,
+`--context N`, `--port N`, `--draft-vocab en|cjk`, `--vision cpu|off`,
+`--vision-tokens N`, or `--no-start`. Vision is enabled by default with the
+CPU reader; the full Vision150 benchmark remains on Loom. Setup notes and
+measurements:
 [`Strata docs/FACET.md`](https://github.com/sky-is-green/Strata/blob/strata-facet/docs/FACET.md).
 
 On one RX 7900 XT, the frozen 32K AIME-30 screen scored **21/30 with 0 caps**
@@ -163,7 +165,8 @@ for all candidate runtime rows.
 - RULER/LongBench/long summarization and full GSM8K (1319) / MBPP (500) remain
   open.
 - Strata runtime coverage: the `q4_facet` path is hardware-verified on Linux
-  ROCm gfx1100 only; `strata-setup` is text-only and the Strata strong-gate
+  ROCm gfx1100 only; vision is smoke-tested with the CPU `strata-vision`
+  reader and full Vision150 is measured on Loom only; the Strata strong-gate
   screen covers the small point. The 12 GB Strata profile is not yet measured.
 - Loom backup platform coverage: Linux ROCm gfx1100 hardware-verified;
   Linux/Windows CPU packages CI-built; CUDA path smoke-tested on RTX 4090;

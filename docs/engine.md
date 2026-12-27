@@ -19,11 +19,12 @@ cd Strata
 ```
 
 `strata-setup` builds the `q4_facet` engine (HIP, `STRATA_GEOMETRY=q4_facet`;
-the `q4_lite` shape with 12 active experts), downloads the released body and
-`Q4_0_G128` PLE table, writes the 40-layer trunk view, native pack and in-file
-MTP runtime, and starts the OpenAI/Anthropic-compatible server on port 8080.
-Use `--size quality` for the 15.00 GB body, `--models-dir DIR` to reuse local
-files, `--draft-vocab en|cjk`, `--engine PATH`, or `--no-start`.
+the `q4_lite` shape with 12 active experts) and the CPU `strata-vision` reader,
+downloads the released body, `Q4_0_G128` PLE table and F16 mmproj, writes the
+40-layer trunk view, native pack and in-file MTP runtime, and starts the
+OpenAI/Anthropic-compatible server on port 8080. Use `--size quality` for the
+15.00 GB body, `--models-dir DIR` to reuse local files, `--draft-vocab en|cjk`,
+`--vision cpu|off`, `--vision-tokens N`, `--engine PATH`, or `--no-start`.
 
 - The fork adds the `q4_facet` top-12 geometry, per-layer
   `expert_used_count` lists (Facet ships 41 x 12), the Facet Q4_0_G128 PLE
@@ -33,7 +34,9 @@ files, `--draft-vocab en|cjk`, `--engine PATH`, or `--no-start`.
 - Measured on one RX 7900 XT: frozen 32K AIME-30 screen 21/30 with 0 caps
   both stock (29.7 min) and loop T=2 (47.3 min), vs Loom small 20/30 with 4
   caps (109.9 min); long decode 176-192 tok/s stock, 110-111 tok/s loop T=2.
-- Coverage: Linux ROCm gfx1100, text only; vision remains on the Loom backup.
+- Vision: released F16 mmproj through the CPU `strata-vision` reader,
+  smoke-tested with a red-square image (`red`); full Vision150 remains on the
+  Loom backup. Coverage: Linux ROCm gfx1100.
 
 ## Loom backup fork and change set
 
