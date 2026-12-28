@@ -83,6 +83,7 @@ weights.
 git clone -b strata-facet https://github.com/sky-is-green/Strata
 cd Strata
 ./strata-setup                 # small point, 32K context, stock single-pass
+./strata-setup --expert-cache 5376   # 12 GB card profile (~10.4 GiB VRAM at 32K)
 ./strata-setup --loop          # optional T=2 loop adapter (thinking requests)
 ```
 
@@ -90,8 +91,9 @@ cd Strata
 downloads the released small body, Q4_0_G128 table and F16 mmproj, prepares
 the pack and in-file MTP runtime, and serves the OpenAI/Anthropic-compatible
 API on `http://127.0.0.1:8080`. Pass `--size quality` for the 15.00 GB body,
-`--models-dir DIR` to reuse downloaded files, `--vision off` for text only, or
-`--no-start` to prepare only. Setup notes and measurements are in
+`--models-dir DIR` to reuse downloaded files, `--expert-cache 5376` for the
+measured 12 GB-card profile, `--vision off` for text only, or `--no-start` to
+prepare only. Setup notes and measurements are in
 [`Strata docs/FACET.md`](https://github.com/sky-is-green/Strata/blob/strata-facet/docs/FACET.md).
 
 Strata is the recommended engine: on one RX 7900 XT, the frozen 32K AIME-30
@@ -99,21 +101,43 @@ screen scored 21/30 with 0 caps for both stock and loop T=2, in 29.7 / 47.3
 min, against 20/30 with 4 caps in 109.9 min for Loom small. Long decode was
 176-192 tok/s stock and 110-111 tok/s with loop T=2. Vision uses the released
 F16 mmproj through the CPU `strata-vision` reader (red-square smoke test
-answered `red`); full Vision150 remains the Loom backup measurement.
+answered `red`); full Vision150 remains the Loom backup measurement. With
+`--kv-grow` and no host K/V streaming, single-card context scaling reached an
+891,312-token prompt at 1M (`--kv q4_0`) with 1,635 tok/s prefill and 39.0
+tok/s decode in ~16.5 GiB VRAM; int8 KV held 2.4-2.9k tok/s prefill through
+512K (see [`docs/runtime.md`](docs/runtime.md)).
 
-### Loom backup (llama.cpp, release small 12 GB profile)
+### 12 GB VRAM profile (Strata, recommended)
+
+On a 12 GB card, cap the resident expert cache. The PLE table stays on
+host/SSD and experts outside the cache are computed by the CPU miss pool from
+the `--mmap-experts` mapping:
+
+```bash
+./strata-setup --expert-cache 5376
+```
+
+Measured on the 20 GB RX 7900 XT by capping the cache with the same engine and
+config: `--expert-cache 5376` uses **10650 MiB (10.40 GiB)** VRAM at 32K int8
+KV (9830 MiB free; ~1.6 GiB headroom on a 12 GiB card), gets **1835 tok/s**
+prefill on a 4K prompt and **92.6 tok/s** long-prompt decode (46 generated
+tokens). The 6144-slot variant uses 11.07 GiB and decodes at 91.6 tok/s. Host
+VmHWM during a 16K-context request is ~11.3 GiB with `--mmap-experts`. Details
+and the cache sweep are in
+[`Strata docs/FACET.md`](https://github.com/sky-is-green/Strata/blob/strata-facet/docs/FACET.md).
+
+### Loom backup (llama.cpp)
 
 Use [Loom v1.0.1](https://github.com/sky-is-green/loom-llama.cpp/releases/tag/loom-v1.0.1)
 when you need vision, another platform, or the llama.cpp server. It adds the
 Q4_G128 PLE type and in-file MTP; stock llama.cpp lacks them.
 
 ```bash
-export MOE_EXPERT_CACHE_MIB=6144 MOE_EXPERT_HEATMAP=0
 ./bin/llama-server \
   -m Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf \
   --ple Facet-Qwen4-35B-A4B-table-PLE.gguf \
   --mmproj Facet-Qwen4-35B-A4B-mmproj-F16.gguf --image-min-tokens 1024 \
-  -c 16384 -np 1 -ngl 99 -fa on -fit off -cmoe --jinja \
+  -c 16384 -np 1 -ngl 99 -fa on --jinja \
   -ctk f16 -ctv f16 --spec-type draft-mtp --spec-draft-n-max 2
 ```
 

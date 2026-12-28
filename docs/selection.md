@@ -333,8 +333,9 @@ Facet.
   PLE table, MTP head, vision, top-k) + [`recipes/`](../recipes).
 - Evaluate: [`evals.md`](evals.md), [`metrics.md`](metrics.md), and frozen
   sets in [`eval/`](../eval). Codebook comparison: [`codebooks.md`](codebooks.md).
-- Serve under 12 GB: [`runtime.md`](runtime.md) (`-cmoe`,
-  `MOE_EXPERT_CACHE_MIB`, 16K/32K profiles).
+- Serve under 12 GB: [`runtime.md`](runtime.md) (Strata
+  `./strata-setup --expert-cache 5376`; Loom backup `-cmoe`,
+  `MOE_EXPERT_CACHE_MIB`).
 - Raw result tables and logs: [`results/summary.md`](../results/summary.md),
   [`benchmark-2026-12.md`](benchmark-2026-12.md), and `results/`.
 

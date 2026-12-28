@@ -1,15 +1,92 @@
-# Running under 12 GB VRAM and 32 GB RAM (Loom backup profiles)
+# Running under 12 GB VRAM and 32 GB RAM (Strata profile; Loom backup profiles below)
 
 Strata is the default runtime; its setup, exact-parity flags and measurements
-(on a 20 GB card, where all 10,240 experts fit in VRAM) are in the fork's
+are in the fork's
 [`docs/FACET.md`](https://github.com/sky-is-green/Strata/blob/strata-facet/docs/FACET.md).
 Run `./strata-setup` from a `sky-is-green/Strata` `strata-facet` checkout
 (Linux x86-64, AMD ROCm, Python 3.10+ with venv, CMake, Ninja, curl, ~40 GB
 free disk; the first run creates `.venv`, builds `q4_facet` and the CPU
 `strata-vision` reader, and downloads the weights and F16 mmproj; `--vision
-off` skips vision). The profiles below are the Loom v1.0.1 backup runtime's
-12 GB / 32 GB-host results and the full Vision150 measurements; Strata's
-vision path is smoke-tested only so far.
+off` skips vision). Strata's vision path is smoke-tested only so far; full
+Vision150 is the Loom backup measurement below.
+
+## 0. Strata 12 GB VRAM profile (recommended)
+
+Cap the resident expert cache; the PLE table stays on host/SSD and experts
+outside the cache are computed by the CPU miss pool from the
+`--mmap-experts` mapping (already the setup default).
+
+```bash
+./strata-setup --expert-cache 5376          # 12 GB card, default 32K ctx, int8 KV
+# or append in the run config:  "--expert-cache", "5376"
+```
+
+Measured on one RX 7900 XT 20 GB by capping the cache with the same engine and
+config (`used = 20480 MiB - "VRAM free with everything loaded"`):
+
+| `--expert-cache` | cache GiB | VRAM used | 4K prompt prefill | long-prompt decode |
+|---:|---:|---:|---:|---:|
+| 10240 (`auto`, 20 GB card) | 8.98 | 15020 MiB (14.7 GiB) | 2258 tok/s | 176-192 tok/s |
+| 6144 | 5.39 | 11340 MiB (11.07 GiB) | 1792 tok/s | 91.6 tok/s |
+| **5376 (12 GB profile)** | **4.72** | **10650 MiB (10.40 GiB)** | **1835 tok/s** | **92.6 tok/s** |
+| 4608 | 4.04 | 9960 MiB (9.73 GiB) | 1808 tok/s | 89.6 tok/s |
+
+- 5376 slots leaves ~1.6 GiB headroom on a 12 GiB card at 32K int8 KV (6144
+  slots peaks at 11.07 GiB, ~0.9 GiB headroom). CPU miss pool: 8 workers,
+  52.5% resident experts; 4K-prompt prefill uses the CPU share for chunks up
+  to 3072 tokens. Long decode is one 46-token completion after a 4,194-token
+  prompt; host VmHWM at 16K context is ~11.3 GiB.
+
+### Strata context scaling (2026-12-28)
+
+One RX 7900 XT 20 GB, prompt at ~85% of the context (WikiText-2 train text),
+16 generated tokens, temp 0, fast RDNA3 mode + `--spec 8` (English draft vocab),
+`--mmap-experts --ple-io direct --conversation-cache-mib 0 --kv-grow`,
+`STRATA_KV_AUTO_RESIDENT=0` (K/V grows in VRAM; expert cache gives slots back),
+`--max-context 1048576`; 16K-512K with `--kv int8`, 1M with `--kv q4_0`.
+
+| ctx | KV | prompt tokens | prefill tok/s | decode tok/s | resident experts | VRAM used |
+| ---: | :--- | ---: | ---: | ---: | ---: | ---: |
+| 16K | int8 | 13,949 | 2,698 (5.2 s) | 90.3 | 10,240 | ~16.6 GiB |
+| 64K | int8 | 55,728 | 2,864 (19.5 s) | 91.2 | 9,570 | ~16.6 GiB |
+| 128K | int8 | 111,434 | 2,944 (37.9 s) | 66.0 | 8,635 | ~16.6 GiB |
+| 256K | int8 | 222,845 | 2,645 (84.3 s) | 48.0 | 6,698 | ~16.6 GiB |
+| 512K | int8 | 445,667 | 2,437 (182.9 s) | 49.9 | 2,958 | ~16.6 GiB |
+| 1M | q4_0 | 891,312 | 1,635 (545.3 s) | 39.0 | 2,223 | ~16.5 GiB |
+
+- Prefill stays 2.4-2.9k tok/s through 512K and 1,635 tok/s at 1M. Decode
+  (16 tokens) falls from ~90 tok/s at 16-64K to ~50 at 256-512K and 39.0 at
+  1M as QSA/indexer work grows and fewer experts remain cached.
+- VRAM stays ~16.5 GiB (3.5 GiB free on the 20 GB card): `--kv-grow` remaps
+  expert-cache slots into K/V (10,240 -> 2,958 at 512K -> 2,223 at 1M q4_0).
+  Host VmHWM peaks ~11.9 GiB. Without `--kv-grow` the engine defaults to host
+  K/V streaming plus all experts cached (not used here).
+
+### Strata serving concurrency (2026-12-28)
+
+`--batch 4 --prompt-cache 0` on the fast-en-spec8 config (no loop adapter:
+`--batch > 0` rejects it), int8 KV, 32K max context, all 10,240 experts cached
+(4 slot sessions use 1.69 GiB; 4216 MiB VRAM free), streaming client, unique
+WikiText-2 prompts at 80% of the per-slot context, 128 output tokens,
+temperature 0:
+
+| per-slot ctx | concurrency | median TTFT | span |
+| ---: | ---: | ---: | ---: |
+| 16K | 1 | 5.4 s | 6.3 s |
+| 16K | 2 | 10.2 s | 16.6 s |
+| 16K | 4 | 18.5 s | 29.5 s |
+| 32K | 1 | 10.4 s | 11.2 s |
+| 32K | 2 | 18.2 s | 29.0 s |
+| 32K | 4 | 33.4 s | 49.8 s |
+
+TTFT scales ~linearly with concurrency (serialized prompt reads). Steady
+batch decode with all slots active (short 72-token prompt, 128 tokens each):
+152 tok/s at 1, 78 (73-83) per request / 146 aggregate at 2, and 56 (49-65)
+per request / 196 aggregate at 4. On long prompts decode pauses while another
+slot's prompt is being read, so long-prompt per-request averages include that
+pause. Artifacts are in the Strata fork docs and this repo's benchmark notes.
+
+The Loom v1.0.1 backup profiles and the full Vision150 measurements follow.
 
 All numbers here were measured on one RX 7900 XT 20 GB (gfx1100), Loom v1.0.1
 (`loom-scion-absorb/build-hip-release`), with the small body, the Q4_G128 PLE

@@ -132,8 +132,10 @@ decode; keep n=2.
 
 ## 6. Runtime, memory and cache protocol
 
-The 12 GB profile uses `MOE_EXPERT_CACHE_MIB` (env) to cap the Loom expert
-arena; `-cmoe -fit off -fa on` and `--ple` keep the table on host/SSD. Protocol
+The Strata 12 GB profile uses `--expert-cache 5376` (with `--mmap-experts
+--ple-io direct`, keeping the PLE table on host/SSD). The Loom backup 12 GB
+profile uses `MOE_EXPERT_CACHE_MIB` (env) to cap the Loom expert arena with
+`-cmoe -fit off -fa on` and `--ple`. Protocol
 for the cache sweep: eight frozen prompts (`eval/runtime-prompts-v1.jsonl`),
 temp 0, 192 decode tokens each, sequential, cold start
 (`MOE_EXPERT_HEATMAP=0`). Full-package validation adds one 13.2K-token prompt
