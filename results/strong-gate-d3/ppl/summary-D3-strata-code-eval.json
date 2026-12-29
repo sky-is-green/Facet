@@ -1,0 +1,512 @@
+{
+  "tag": "D3-strata-code-eval",
+  "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+  "chunks_done": 50,
+  "ctx": 512,
+  "first": 256,
+  "ppl": 1.6072419337259292,
+  "nll": 6050.125223170001,
+  "n": 12750,
+  "per_chunk": [
+    {
+      "chunk": 0,
+      "nll": 107.72151925700001,
+      "n": 255,
+      "ppl": 1.5256756031575074,
+      "wall": 2.4273507595062256,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 1,
+      "nll": 58.716745329000005,
+      "n": 255,
+      "ppl": 1.2589294870541525,
+      "wall": 2.4265623092651367,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 2,
+      "nll": 104.27047459399998,
+      "n": 255,
+      "ppl": 1.5051669494824647,
+      "wall": 2.4148173332214355,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 3,
+      "nll": 158.83330590700015,
+      "n": 255,
+      "ppl": 1.8642814725294035,
+      "wall": 2.422032356262207,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 4,
+      "nll": 0.13361996399999998,
+      "n": 255,
+      "ppl": 1.0005241371707323,
+      "wall": 2.4281985759735107,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 5,
+      "nll": 105.307697436,
+      "n": 255,
+      "ppl": 1.5113017454016495,
+      "wall": 2.4175984859466553,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 6,
+      "nll": 133.04500198299993,
+      "n": 255,
+      "ppl": 1.6849655286417518,
+      "wall": 2.4232940673828125,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 7,
+      "nll": 72.70963798999999,
+      "n": 255,
+      "ppl": 1.3299426689539415,
+      "wall": 2.4272024631500244,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 8,
+      "nll": 194.38107290600004,
+      "n": 255,
+      "ppl": 2.1431543032414337,
+      "wall": 2.417825222015381,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 9,
+      "nll": 112.66161922900001,
+      "n": 255,
+      "ppl": 1.5555205858265522,
+      "wall": 2.430957555770874,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 10,
+      "nll": 121.62927140299996,
+      "n": 255,
+      "ppl": 1.6111972479624872,
+      "wall": 2.421144485473633,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 11,
+      "nll": 207.38822641600004,
+      "n": 255,
+      "ppl": 2.2553093834562454,
+      "wall": 2.422701835632324,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 12,
+      "nll": 92.60684716700007,
+      "n": 255,
+      "ppl": 1.4378718040434162,
+      "wall": 2.421109199523926,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 13,
+      "nll": 99.39608842200008,
+      "n": 255,
+      "ppl": 1.4766685666330528,
+      "wall": 2.420353412628174,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 14,
+      "nll": 76.81127625100004,
+      "n": 255,
+      "ppl": 1.351507574430031,
+      "wall": 2.426680088043213,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 15,
+      "nll": 90.45969484799998,
+      "n": 255,
+      "ppl": 1.4258154581273499,
+      "wall": 2.4151976108551025,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 16,
+      "nll": 154.57715615199996,
+      "n": 255,
+      "ppl": 1.8334233934912305,
+      "wall": 2.422722816467285,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 17,
+      "nll": 92.10261961100002,
+      "n": 255,
+      "ppl": 1.4350314187519297,
+      "wall": 2.4212393760681152,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 18,
+      "nll": 153.07247496399995,
+      "n": 255,
+      "ppl": 1.8226367484795576,
+      "wall": 2.423482894897461,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 19,
+      "nll": 110.43987647200001,
+      "n": 255,
+      "ppl": 1.542026645452083,
+      "wall": 2.4283673763275146,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 20,
+      "nll": 92.46601855799997,
+      "n": 255,
+      "ppl": 1.437077931177013,
+      "wall": 2.4200868606567383,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 21,
+      "nll": 141.89240382799994,
+      "n": 255,
+      "ppl": 1.7444525810886333,
+      "wall": 2.425387382507324,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 22,
+      "nll": 103.35057362400008,
+      "n": 255,
+      "ppl": 1.499746909921097,
+      "wall": 2.416372299194336,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 23,
+      "nll": 63.76749047900002,
+      "n": 255,
+      "ppl": 1.284113491157583,
+      "wall": 2.418574094772339,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 24,
+      "nll": 178.27799191499997,
+      "n": 255,
+      "ppl": 2.012000257176534,
+      "wall": 2.4192097187042236,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 25,
+      "nll": 146.85132677700003,
+      "n": 255,
+      "ppl": 1.7787085299345018,
+      "wall": 2.4240305423736572,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 26,
+      "nll": 146.894587566,
+      "n": 255,
+      "ppl": 1.7790103137067508,
+      "wall": 2.420452833175659,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 27,
+      "nll": 175.00344774500005,
+      "n": 255,
+      "ppl": 1.9863286401810756,
+      "wall": 2.423307180404663,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 28,
+      "nll": 165.076101924,
+      "n": 255,
+      "ppl": 1.9104852405699637,
+      "wall": 2.420924663543701,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 29,
+      "nll": 176.18260452299987,
+      "n": 255,
+      "ppl": 1.9955349796123554,
+      "wall": 2.425619602203369,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 30,
+      "nll": 132.246297959,
+      "n": 255,
+      "ppl": 1.6796961822675036,
+      "wall": 2.4187986850738525,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 31,
+      "nll": 164.33129315000005,
+      "n": 255,
+      "ppl": 1.904913200932212,
+      "wall": 2.4255688190460205,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 32,
+      "nll": 94.060134994,
+      "n": 255,
+      "ppl": 1.4460898727768696,
+      "wall": 2.422499895095825,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 33,
+      "nll": 101.50385560299998,
+      "n": 255,
+      "ppl": 1.4889249294847615,
+      "wall": 2.4225473403930664,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 34,
+      "nll": 98.51296013900003,
+      "n": 255,
+      "ppl": 1.471563342356013,
+      "wall": 2.4268741607666016,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 35,
+      "nll": 159.37413937200012,
+      "n": 255,
+      "ppl": 1.8682396520907778,
+      "wall": 2.4173178672790527,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 36,
+      "nll": 20.267622420000034,
+      "n": 255,
+      "ppl": 1.0827248492252115,
+      "wall": 2.4446792602539062,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 37,
+      "nll": 163.7345476460002,
+      "n": 255,
+      "ppl": 1.90046057611623,
+      "wall": 2.4242262840270996,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 38,
+      "nll": 186.4281182839999,
+      "n": 255,
+      "ppl": 2.0773450496030623,
+      "wall": 2.4261362552642822,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 39,
+      "nll": 98.57642200599994,
+      "n": 255,
+      "ppl": 1.4719296159985114,
+      "wall": 2.429542303085327,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 40,
+      "nll": 127.342635404,
+      "n": 255,
+      "ppl": 1.647704132199523,
+      "wall": 2.412229299545288,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 41,
+      "nll": 126.044498812,
+      "n": 255,
+      "ppl": 1.6393374268816956,
+      "wall": 2.4233577251434326,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 42,
+      "nll": 85.12853216300005,
+      "n": 255,
+      "ppl": 1.396316057633595,
+      "wall": 2.420809745788574,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 43,
+      "nll": 64.49374982699992,
+      "n": 255,
+      "ppl": 1.2877759568262521,
+      "wall": 2.4399569034576416,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 44,
+      "nll": 150.03112018599998,
+      "n": 255,
+      "ppl": 1.8010274976418503,
+      "wall": 2.4337384700775146,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 45,
+      "nll": 136.51899745300003,
+      "n": 255,
+      "ppl": 1.708077753510333,
+      "wall": 2.4252090454101562,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 46,
+      "nll": 112.33373828999997,
+      "n": 255,
+      "ppl": 1.55352177095031,
+      "wall": 2.427828073501587,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 47,
+      "nll": 127.12974257399998,
+      "n": 255,
+      "ppl": 1.6463290811952476,
+      "wall": 2.434680938720703,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 48,
+      "nll": 129.259607925,
+      "n": 255,
+      "ppl": 1.660137488332331,
+      "wall": 2.4153480529785156,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 49,
+      "nll": 136.78043572299998,
+      "n": 255,
+      "ppl": 1.7098298550278308,
+      "wall": 2.4167275428771973,
+      "tag": "D3-strata-code-eval",
+      "ids": "strata-D3/prep/corpus-ids/code-eval-ids.npy",
+      "rows": 511
+    }
+  ]
+}

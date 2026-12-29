@@ -1,5 +1,9 @@
 # Facet precision allocation — literature crawl and proposed method (2026-12-26)
 
+**Historical (2026-12-26):** the allocation experiments discussed here used
+the **previous quality** body (IQ2_S/IQ3_XXS), superseded by D3 on 2026-12-29;
+current quality results are in [`../strong-gate.md`](../strong-gate.md).
+
 Search sources: arXiv API (24 queries, ~270 hits), selected abstracts/PDFs.
 Crawl artifacts in this directory: `arxiv-crawl.json`, `arxiv-crawl2.json`,
 `selected-abstracts.json`, PDFs/texts for RCO, RTAQ, Fisher allocation,
@@ -20,10 +24,10 @@ calibration-length study.
   Quantization...*) improves the per-tensor codebook/grid and scales to MoE,
   but does not solve capability-aware allocation across groups.
 - Our own result adds a concrete counterexample to generic calibration: the
-  same quality body with gate/up `IQ2_S -> IQ3_XXS` flipped 44/95 previously
-  failed IFEval prompts to strict pass and several AIME/GPQA failures, while
-  the PPL imatrix was neutral. Calibration/objective, not just codebook, is the
-  missing axis.
+  same previous-quality body with gate/up `IQ2_S -> IQ3_XXS` flipped 44/95
+  previously failed IFEval prompts to strict pass and several AIME/GPQA
+  failures, while the PPL imatrix was neutral. Calibration/objective, not just
+  codebook, is the missing axis.
 
 ## What the crawl found
 

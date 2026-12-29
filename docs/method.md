@@ -60,10 +60,20 @@ step 5; the exporter's own `--mtp` block is for slice tests.
   -o <work>/imatrix.gguf
 ```
 
-The 256-chunk imatrix was neutral in our tests (-0.017 PPL). The flag is kept
-for reproducibility; the **tensor-type maps** are the real quantization lever.
-It currently uses WikiText-2 train, the same file as our PPL eval; see the
-calibration/eval separation gap in [`metrics.md`](metrics.md) §4.
+The legacy 256-chunk WikiText-2 imatrix was neutral (-0.017 PPL) and is kept
+for reproducing previous builds. **D3 quality uses a teacher-activation
+imatrix**: the FP8 base was exported to a 40-layer F16 body
+(`qwen4exp_export.py --experts f16 --body f16 --ple none`), then a layer-wise
+streaming pass over 256 calibration windows (131,072 tokens) from the
+160,073-token eval-disjoint mixed corpus produced
+`data/imatrix-teacher.gguf` (712 entries) plus held-out teacher logits for the
+KL pre-gate. The teacher pass uses float32 RoPE inverse frequencies and the
+released Q4_G128 PLE table; calibration and evaluation text are disjoint. The
+**tensor-type maps plus this imatrix** produce D3 (teacher KL 0.070220/top-1
+90.81%, versus 0.106834 for previous quality on the 32-window slice). The
+teacher/quantize/eval scripts are archived under `scripts/d3-quality/` and
+`scripts/strong-gate-d3/`; the local intermediate archives are under
+`work/facet-capability/` (`data/imatrix-teacher.gguf`, `calib/`).
 
 ## 3. Quantize the body
 
@@ -72,16 +82,28 @@ plus gate/up/down shared experts). The base type `q6_k` covers attention, dense
 layers, SSM, and norms. The router stays F16 (`--tensor-type ffn_gate_inp=f16`);
 token embedding and output head are Q5_K.
 
-### Released quality point (IQ2_S gate/up, IQ3_XXS down)
+### Released quality point = D3 (IQ2_S early / IQ3_S late gate+up, IQ3_XXS down, Q6_K shared)
+
+`recipes/iq-tensor-types.txt` is the D3 map: layers 0-19 use IQ2_S gate/up,
+layers 20-39 use IQ3_S gate/up, all 40 layers use IQ3_XXS down, and shared
+experts are Q6_K. Dense/attention/SSM are Q6_K; the current quantizer keeps a
+Q8_0 floor on hyper-connection projections (Q8_0 vs Q6_K in previous quality;
++82 MB), router F16, embedding/head Q5_K. Use the teacher imatrix:
 
 ```bash
 <engine>/build-hip/bin/llama-quantize \
-  --imatrix <work>/imatrix.gguf \
+  --imatrix <work>/imatrix-teacher.gguf \
   --tensor-type-file recipes/iq-tensor-types.txt \
   --tensor-type ffn_gate_inp=f16 \
   --token-embedding-type q5_k --output-tensor-type q5_k \
-  <work>/f16-body.gguf <work>/body-quality.gguf q6_k
+  <work>/f16-body.gguf <work>/body-quality-d3.gguf q6_k
 ```
+
+The resulting quality core is 14,510,429,472 B; with the pure Q4_K MTP head
+(19 Q4_K, 4 F16, 9 F32) the body is 14,996,171,104 B, 4,734,976 B smaller than
+previous quality plus F16 MTP. The previous-quality recipe remains in git
+history; its strong-gate results are in
+`docs/strong-gate-previous-quality.md`.
 
 ### Released small point (IQ2_XS gate/up, IQ2_S down)
 
@@ -130,8 +152,9 @@ python scripts/fuse_mtp_head.py \
   --out <work>/body-mtp-q8.gguf \
   --qtype q8_0
 
-# released quality: F16 head
-python scripts/fuse_mtp_head.py ... --out <work>/body-mtp-f16.gguf --qtype f16
+# released quality = D3: Q4_K head (see pure-Q4_K recipe below)
+python scripts/fuse_mtp_head.py ... --head <work>/mtp-head-q4k.gguf \
+  --out <work>/body-mtp-q4k.gguf --qtype f16
 ```
 
 The tool appends the 32 `blk.40.*` tensors, sets `block_count=41` and
@@ -139,12 +162,13 @@ The tool appends the 32 `blk.40.*` tensors, sets `block_count=41` and
 (`compress_ratios` gets the MTP entry, 4). For the older fused hc layout, use
 `splice_mtp_fused.py` instead.
 
-**Candidate MTP Q4_K (small-MTP-Q4K, quality-MTP-Q4K).** Extract
-the 32 `blk.40.*` tensors into a metadata-complete head-only GGUF (our build
-used the campaign `gguf_edit.py extract` helper with the body as template),
+**Q4_K MTP head (D3 quality and small-MTP-Q4K candidate).** Extract the 32
+`blk.40.*` tensors into a metadata-complete head-only GGUF (our build used the
+campaign `gguf_edit.py extract` helper with the previous-quality release body
+as template; the archived equivalent is `scripts/d3-quality/extract_mtp.py`),
 quantize it with `llama-quantize`, then fuse the already-quantized head (pass
 `--qtype f16` so `fuse_mtp_head.py` copies the Q4_K payloads instead of
-re-quantizing):
+requantizing):
 
 ```bash
 <engine>/build-hip/bin/llama-quantize <work>/mtp-head-f16.gguf <work>/mtp-head-q4k.gguf Q4_K
@@ -157,11 +181,12 @@ python scripts/fuse_mtp_head.py \
 ```
 
 The quantized head has 19 Q4_K tensors (the 2-D projections), 4 F16 tensors
-(already small/not block-quantized) and 9 F32 norms. On the fixed 512-token
-spec prompt n=2, Q4_K acceptance was 0.567 (small body) / 0.609 (quality body)
-vs 0.5625 / 0.6256 for Q8/F16 baselines, within noise; size drops are 0.427 GB
-(small) and 1.232 GB (quality). Q3_K and Q2_K were rejected (acceptance 0.548
-and 0.453).
+(already small/not block-quantized) and 9 F32 norms, 485,741,632 B in D3's
+body. On the fixed 512-token spec prompt n=2, Q4_K acceptance was 0.567 on
+the small body and 0.609 on the previous quality body vs 0.5625 / 0.6256 for
+Q8/F16 baselines, within noise; D3 uses this head in-body (its Strata
+strong-gate run used MTP `--spec 8` successfully). Q3_K and Q2_K were
+rejected (acceptance 0.548 and 0.453).
 
 ### Vision projector
 
@@ -206,42 +231,45 @@ python scripts/set_layer_k.py \
   --k 8:20,16:21
 ```
 
-The per-layer 8/16 point measured PPL 8.5844 (small) and 8.3840 (quality) at
-the same average expert count, but AIME 18/30 vs 20/30 on small, so it is an
-efficiency option, not the default. Top-12 is the capability choice; top-8 and
-top-16 were measured and rejected as default (see [`selection.md`](selection.md) §2).
+The per-layer 8/16 point measured PPL 8.5844 (small) and 8.3840 (previous
+quality) at the same average expert count, but AIME 18/30 vs 20/30 on small,
+so it is an efficiency option, not the default. Top-12 is the capability
+choice; top-8 and top-16 were measured and rejected as default (see
+[`selection.md`](selection.md) §2). D3 keeps top-12.
 
 ## 7. Release and candidate mixes
 
 Released points:
 
-| group | quality | small |
+| group | D3 quality | small |
 |---|---|---|
-| routed experts | IQ2_S gate/up, IQ3_XXS down | IQ2_XS gate/up, IQ2_S down |
-| shared expert | Q8_0 | Q8_0 |
+| routed experts | IQ2_S gate/up (layers 0-19), IQ3_S gate/up (layers 20-39), IQ3_XXS down | IQ2_XS gate/up, IQ2_S down |
+| shared expert | Q6_K | Q8_0 |
 | router | F16 | F16 |
 | attention/dense/SSM | Q6_K | Q6_K |
+| hyper-connections | Q8_0 | Q6_K |
 | token embd / head | Q5_K | Q5_K |
-| MTP | F16 | Q8_0 |
+| MTP | Q4_K | Q8_0 |
 | PLE table | Q4_G128 (full, 10.56 GB) | Q4_G128 (full, 10.56 GB) |
 | vision mmproj | F16 27 blocks (0.90 GB) | F16 27 blocks (0.90 GB) |
 
-Candidates (same table; Q8_0 projector; MTP Q4_K):
+Candidate (same table; Q8_0 projector; MTP Q4_K):
 
 | candidate | routed experts | body GB | body+mmproj | + table | status |
 |---|---|---:|---:|---:|---|
-| **small-MTP-Q4K** | small mix, Q4_K MTP | 12.427 | 13.041 | 23.601 GB | zero-core-change shrink |
-| **quality-MTP-Q4K** | quality mix, Q4_K MTP | 13.769 | 14.383 | 24.943 GB | quality fits 12 GB |
+| **small-MTP-Q4K** | small mix, Q4_K MTP | 12.427 | 13.041 | 23.601 GB | zero-core-change shrink; not promoted |
 
-Released file sizes: small 12.854 GB, quality 15.001 GB, table 10.560 GB,
-F16 mmproj 0.899 GB. Package totals: 24.31 GB small / 26.46 GB quality
-(including table + projector).
+The old `quality-MTP-Q4K` candidate is superseded by D3 quality (which already
+has Q4_K MTP and the new expert allocation). Released file sizes: small
+12.854 GB, D3 quality 14.996 GB (15.00 GB), table 10.560 GB, F16 mmproj
+0.899 GB. Package totals: 24.31 GB small / 26.46 GB quality (including table +
+projector).
 
 ## 8. Verify
 
-- Body sizes: 15.001 GB (quality), 12.854 GB (small), 12.427 GB
-  (small-MTP-Q4K), 13.769 GB (quality-MTP-Q4K); table 10.560 GB; mmproj
-  0.899 GB F16 / 0.614 GB Q8_0.
+- Body sizes: 14.996 GB (D3 quality; 14,996,171,104 B), 12.854 GB (small),
+  12.427 GB (small-MTP-Q4K); table 10.560 GB; mmproj 0.899 GB F16 / 0.614 GB
+  Q8_0. D3 package: 26,455,691,616 B (26.46 GB).
 - `llama-perplexity` 20x512 smoke, then 200x512 confirm. Use the same frozen
   corpora as [`evals.md`](evals.md).
 - `llama-server` with `--ple`, baked top-12, and
@@ -255,9 +283,13 @@ F16 mmproj 0.899 GB. Package totals: 24.31 GB small / 26.46 GB quality
 ## 9. Release provenance
 
 - Released files: `Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf`,
-  `Facet-Qwen4-35B-A4B-quality-IQ2_S-IQ3_XXS.gguf`,
+  `Facet-Qwen4-35B-A4B-quality-IQ2_S-IQ3_S-IQ3_XXS.gguf` (D3 quality,
+  sha256 `79086648cd68a961d9bb86942edaa26195415c467481ad14a7abfecc3624430f`),
   `Facet-Qwen4-35B-A4B-table-PLE.gguf`,
   `Facet-Qwen4-35B-A4B-mmproj-F16.gguf` (HF `SkyIsNotGreen/Facet-Qwen4-35B-A4B`).
-- Candidate files were built during the 2026-12-21..23 shrink sweep and have
-  not replaced the release files. See [`selection.md`](selection.md) §8 for
-  the promotion status.
+- The previous quality file (`...quality-IQ2_S-IQ3_XXS.gguf`) is superseded
+  by D3; its recipe is in git history, its strong-gate audit is in
+  [`strong-gate-previous-quality.md`](strong-gate-previous-quality.md), and
+  raw evidence is under `results/strong-gate/`.
+- The small-MTP-Q4K candidate remains unpromoted; `quality-MTP-Q4K` is
+  superseded by D3. See [`selection.md`](selection.md) §8 for status.

@@ -1,0 +1,6 @@
+{
+  "task": "winogrande1000",
+  "n": 1000,
+  "correct": 738,
+  "accuracy": 0.738
+}

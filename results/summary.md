@@ -1,25 +1,61 @@
 # Results
 
-## 2026-12-24..26 stronger gate, audits and follow-ups
+## 2026-12-29 current quality = D3 (Strata strong gate)
 
-Corrected cap-extended scores for the two released points (small / quality):
-AIME-30 20/30 vs **23/30**; MATH-500-100 96/100 vs **100/100**; GPQA-Diamond
-160/198 vs **161/198**; reasoning100 88/100 both; IFEval strict/loose
-82.26%/85.03% vs **82.44%/85.95%**; Vision150 F16 **143/150** vs 142/150;
-coding25 diagnostic 9/25 vs **10/25**; tools100 state-correct diagnostic 75 vs
-**76** (stored strict 62 vs 59). PPL (WikiText-2 test / C4 / GSM8K-train /
-code-eval): small 7.6044 / 13.0761 / 1.7187 / 1.6309; quality **7.4728 /
-12.7687 / 1.6153 / 1.6229**. Exact paired differences are mostly
-non-significant.
+D3 replaces the previous quality point:
+`Facet-Qwen4-35B-A4B-quality-IQ2_S-IQ3_S-IQ3_XXS.gguf` (14,996,171,104 B;
+package 26,455,691,616 B; sha256
+`79086648cd68a961d9bb86942edaa26195415c467481ad14a7abfecc3624430f`). It was
+evaluated through Strata `q4_facet` on GPU1 (stock single-pass, top-12, MTP
+spec 8, fast RDNA23); the small column is the frozen Loom cap-extended
+reference.
 
-Full protocol, harness fixes and cap accounting:
-[`docs/strong-gate.md`](../docs/strong-gate.md); failure audit:
+| gate | small (Loom ref) | quality = D3 (Strata) |
+|---|---:|---:|
+| WikiText-2 test / C4 / GSM8K-train / code-eval PPL | 7.6044 / 13.0761 / 1.7187 / 1.6309 | **7.3003 / 12.4539 / 1.5865 / 1.6072** |
+| HellaSwag / WinoGrande 1000 | 80.3% / 74.3% | **82.2%** / 73.8% |
+| AIME-30 32K xhigh | 20/30 (cap-ext) | **23/30** (0 caps) |
+| MATH-500-100 32K xhigh | 96/100 | **98/100** (86 raw + 12 salvage) |
+| GPQA-Diamond 198 32K xhigh | 160/198 | **176/198** (0 caps) |
+| reasoning100 64K xhigh | 88/100 | 86/100 (81 raw + 5 salvage) |
+| IFEval-541 strict / loose | 82.26% / 85.03% | **82.81% / 86.32%** (448/467) |
+| Vision150 F16 | **143/150** (cap-ext, Loom) | 137/150 (Strata, 0 caps; 50/47/40) |
+| tools100 strict / state-correct diag | 62 / 75 | 53 / 73 |
+| coding25 frozen / language-aware diag | 4 / 9 | 7 / 8 |
+
+Teacher KL on the eval-disjoint 32-window slice: D3 0.070220 / top-1 90.81%
+(previous quality 0.106834; small 0.146756). Full protocol, audit, paired
+statistics and caveats: [`docs/strong-gate.md`](../docs/strong-gate.md); raw
+evidence: [`results/strong-gate-d3/`](strong-gate-d3/) and
+[`results/calibration-allocation/`](calibration-allocation/). D3 was built
+from the F16/FP8 teacher pass with a 712-entry teacher imatrix over 131,072
+eval-disjoint mixed calibration tokens; recipe and sizes are in
+[`docs/method.md`](../docs/method.md) and
+[`docs/selection.md`](../docs/selection.md) §11.
+
+## 2026-12-24..26 previous-quality stronger gate, audits and follow-ups (archived)
+
+Corrected cap-extended scores for the two previous release points (small /
+previous quality): AIME-30 20/30 vs **23/30**; MATH-500-100 96/100 vs
+**100/100**; GPQA-Diamond 160/198 vs **161/198**; reasoning100 88/100 both;
+IFEval strict/loose 82.26%/85.03% vs **82.44%/85.95%**; Vision150 F16
+**143/150** vs 142/150; coding25 diagnostic 9/25 vs **10/25**; tools100
+state-correct diagnostic 75 vs **76** (stored strict 62 vs 59). PPL
+(WikiText-2 test / C4 / GSM8K-train / code-eval): small 7.6044 / 13.0761 /
+1.7187 / 1.6309; previous quality **7.4728 / 12.7687 / 1.6153 / 1.6229**.
+Exact paired differences are mostly non-significant. Full protocol:
+[`docs/strong-gate-previous-quality.md`](../docs/strong-gate-previous-quality.md);
+failure audit:
 [`results/strong-gate/quality-audit/QUALITY-FAILURE-AUDIT.md`](strong-gate/quality-audit/QUALITY-FAILURE-AUDIT.md).
-Follow-ups: [`docs/quality-plus.md`](../docs/quality-plus.md) (partial
-precision ablation, models scrubbed), [`docs/overthinking.md`](../docs/overthinking.md)
-(not default), [`docs/calibration-allocation.md`](../docs/calibration-allocation.md)
-(calibration/proxy/allocator experiments). Raw evidence:
-`results/strong-gate/` and `results/calibration-allocation/`.
+Historical follow-ups: [`docs/quality-plus.md`](../docs/quality-plus.md),
+[`docs/overthinking.md`](../docs/overthinking.md),
+[`docs/calibration-allocation.md`](../docs/calibration-allocation.md).
+
+> **Scope of the raw tables below.** Unless a row is marked D3, sections from
+> here down are the 2026-12 release-era raw records for `small` and the
+> **previous** quality body (`quality-IQ2_S-IQ3_XXS.gguf`). Current D3 evidence
+> is in [`results/strong-gate-d3/`](strong-gate-d3/) and
+> [`docs/strong-gate.md`](../docs/strong-gate.md).
 
 ## 2026-12 campaign
 
@@ -33,20 +69,20 @@ ARC-E 96.97%, GSM8K 93.25% (400), IFEval 79.3% strict, HumanEval 75.61%,
 MBPP 50.5% (200), AIME-30 15/30 at 16k / 19/30 with a 32k extension. One card
 reaches 256k f16 / 512k q8_0; two cards reach 1M q8_0.
 
-## AIME-30 screen
+## AIME-30 16K-high screen (2026-12, historical)
 
 | file | model | experts | correct |
 |---|---|---|---:|
-| `aime30-quality-top12.jsonl` | quality IQ2_S/IQ3_XXS | top-12 | 19/30 |
-| `aime30-quality-top8.jsonl` | quality IQ2_S/IQ3_XXS | top-8 | 19/30 |
+| `aime30-quality-top12.jsonl` | previous quality IQ2_S/IQ3_XXS | top-12 | 19/30 |
+| `aime30-quality-top8.jsonl` | previous quality IQ2_S/IQ3_XXS | top-8 | 19/30 |
 | `aime30-small-top12.jsonl` | small IQ2_XS/IQ2_S | top-12 | **20/30** |
 | `aime30-small-top8.jsonl` | small IQ2_XS/IQ2_S | top-8 | 14/30 |
 | `aime30-small-k8-16.jsonl` | small IQ2_XS/IQ2_S | per-layer 8/16 | 18/30 |
 
-Count the `grade.correct` fields in each JSONL. The screen is 25 AIME 2025
-plus 5 HMMT 2024, 16k cap, thinking high, temperature 1.0. It is directional;
-the full 300-item/32k confirm set is a post-release follow-up and has not been
-run.
+These are the 2026-12 directional screen files: 25 AIME 2025 plus 5 HMMT
+2024, 16K cap, thinking high, temperature 1.0. Current D3 strong-gate AIME-30
+uses 32K `xhigh` and is in the top table / `strong-gate-d3/raw/` (D3 23/30,
+small reference 20/30 cap-extended).
 
 ## 32k local smoke
 
@@ -83,16 +119,22 @@ high, 1024 completion tokens (MMMU raised from the frozen 64 cap). Grading:
 ANLS >= 0.5 (DocVQA), 5% numeric or normalized exact (ChartQA), option letter
 (MMMU). 15/50 MMMU items hit the 1024 cap and are counted as misses; raise the
 cap for longer reasoning. Images are not redistributed; see `eval/README.md`.
+Current D3 quality ran Vision150 on Strata: 137/150 (DocVQA 50/50, ChartQA
+47/50, MMMU 40/50), zero caps; see `strong-gate-d3/raw/vision150-f16.jsonl`.
+The table above is the historical small raw run (131/150 before cap-extended
+reruns); the current small reference is 143/150 cap-extended.
 
-## HellaSwag
+## HellaSwag (2026-12 Loom, historical)
 
 | log | model | experts | accuracy |
 |---|---|---|---:|
-| `hellaswag1000.log` | quality IQ2_S/IQ3_XXS | top-8 | 79.7% |
-| `hs-quality-top12.log` | quality IQ2_S/IQ3_XXS | top-12 | 81.3% |
+| `hellaswag1000.log` | previous quality IQ2_S/IQ3_XXS | top-8 | 79.7% |
+| `hs-quality-top12.log` | previous quality IQ2_S/IQ3_XXS | top-12 | 81.3% |
 | `hs-small-top12.log` | small IQ2_XS/IQ2_S | top-12 | 80.7% |
 
-1000 tasks, `--hellaswag`, `-c 512`.
+1000 tasks, `--hellaswag`, `-c 512`. Current D3 quality measured **82.2%**
+HS and **73.8%** WG on the same 1000 tasks through Strata
+(`strong-gate-d3/choice/`); the small strong-gate reference is 80.3% / 74.3%.
 
 ## MTP
 
@@ -102,28 +144,32 @@ cap for longer reasoning. Images are not redistributed; see `eval/README.md`.
 | `mtp-small-q8-top12.log` | small | Q8 | 2 | 0.628 | 5.99 s / 512 |
 | `mtp-small-q8-k8-16.log` | small | Q8 | 2 | 0.674 | 5.88 s / 512 |
 | `mtp-small-f16-top8.log` | small | F16 | 2 | 0.543 | 6.28 s / 512 |
-| `mtp-compiler-n2.log` | quality | F16 | 2 | 0.686 | 5.40 s / 512 (top-8) |
-| `mtp-compiler-n2-top12.log` | quality | F16 | 2 | 0.652 | 6.07 s / 512 (top-12) |
-| `mtp-compiler-n3.log` | quality | F16 | 3 | 0.580 | 5.47 s / 512 (top-8) |
+| `mtp-compiler-n2.log` | previous quality | F16 | 2 | 0.686 | 5.40 s / 512 (top-8) |
+| `mtp-compiler-n2-top12.log` | previous quality | F16 | 2 | 0.652 | 6.07 s / 512 (top-12) |
+| `mtp-compiler-n3.log` | previous quality | F16 | 3 | 0.580 | 5.47 s / 512 (top-8) |
 
 Fixed 36-token compiler prompt, 512 completion tokens, greedy. The no-spec
 small baseline is 63.6 t/s (`mtp-small-nospec.log`); Q8 top-8 is 87.2 t/s
-(1.37x).
+(1.37x). D3 quality uses the pure Q4_K head in-body and ran MTP `--spec 8`
+throughout the Strata strong gate; acceptance on this fixed prompt was not
+separately logged.
 
-## PPL
+## PPL 200x512 train (2026-12 Loom, historical)
 
 | model | experts | PPL 200x512 | log |
 |---|---|---:|---|
-| quality | top-8 | 8.9543 | `wikitext-200x512.log` |
-| quality | top-12 | **8.4371** | `ppl-quality-top12.log` |
-| quality | top-16 | 8.4393 | - |
-| quality | per-layer 8/16 | 8.3840 | - |
+| previous quality | top-8 | 8.9543 | `wikitext-200x512.log` |
+| previous quality | top-12 | **8.4371** | `ppl-quality-top12.log` |
+| previous quality | top-16 | 8.4393 | - |
+| previous quality | per-layer 8/16 | 8.3840 | - |
 | small | top-8 | 9.3012 | - |
 | small | top-12 | 8.6939 | `ppl-small-top12.log` |
 | small | per-layer 8/16 | 8.5844 | - |
 
 `llama-perplexity` on `corpora/wikitext2-train.txt`, `-c 512 -b 512 -ub 512`,
-200 chunks.
+200 chunks (train split). Current D3 quality WikiText-2 **test** PPL is
+**7.3003** at 200x512 on Strata (small reference 7.6044; full four-domain
+strong gate in the top table and `strong-gate-d3/ppl/`).
 
 ## Commands
 
@@ -174,7 +220,7 @@ Paired HS/WG deltas are all ns. Q4_G128 stays.
 | Facet small + Q4 | 23.41 GB | top-12 | 9.1542 | 80.3% | 74.3% | 15.67 mean |
 | Unsloth UD-IQ2_XXS | 23.40 GB | top-8 | 8.2308 | 80.7% | 72.5% | 15/30 |
 | ISTA IQ2_S + Q4 | 23.95 GB | top-8 | 8.9244 | 81.1% | 71.0% | 16/30 |
-| Facet quality + Q4 | 25.56 GB | top-12 | 8.7707 | 81.7% | 73.9% | 17/30 |
+| Facet previous quality + Q4 | 25.56 GB | top-12 | 8.7707 | 81.7% | 73.9% | 17/30 |
 | Unsloth UD-IQ2_S | 25.54 GB | top-8 | 8.1218 | 81.1% | 73.2% | 17/30 |
 | ISTA IQ3_XXS + Q4 | 26.10 GB | top-8 | 8.6494 | 83.3% | 72.7% | 18/30 |
 
@@ -185,7 +231,7 @@ PPL order does not predict HS/WG/AIME; see `docs/selection.md` §4.
 | candidate | body | + Q8 mmproj | + table | evidence |
 |---|---:|---:|---:|---|
 | small-MTP-Q4K | 12.427 GB | 13.041 GB | 23.601 GB | core unchanged; -0.712 GB; MTP acc 0.567; runtime peak 11.2/11.7 GB |
-| quality-MTP-Q4K | 13.769 GB | 14.383 GB | 24.943 GB | core unchanged; -1.517 GB; fits 12 GB at cache 6656 (11.0/11.5 GB) |
+| previous quality-MTP-Q4K (superseded by D3) | 13.769 GB | 14.383 GB | 24.943 GB | old candidate; core unchanged; fits 12 GB at cache 6656 (11.0/11.5 GB) |
 
 MACaQ-R external comparator, allocation arms and VQ refinement pilot:
 `docs/selection.md` §7. None promoted.

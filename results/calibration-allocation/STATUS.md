@@ -1,5 +1,12 @@
 # Calibration/allocation line: mixed-domain imatrix experiment
 
+> **Historical (2026-12-29):** these experiments and numbers use the
+> **previous quality** body (`quality-IQ2_S-IQ3_XXS.gguf`), superseded by D3
+> on 2026-12-29. Current quality evidence is in
+> [`../strong-gate-d3/`](../strong-gate-d3/) and
+> [`../../docs/strong-gate.md`](../../docs/strong-gate.md); this line is
+> summarized in [`../../docs/calibration-allocation.md`](../../docs/calibration-allocation.md).
+
 ## Goal
 Test whether a capability-profiled, self-trace + multi-domain calibration bank improves
 the released quality recipe without changing bits/types, before building a principled
@@ -30,8 +37,8 @@ allocator. Evaluation assets and release models stay untouched.
   vs the original F16-computed imatrix.
 
 ## Requantized body
-- `calibration/quality-calibmix.gguf`: exact quality recipe (`baseline-quality.txt`,
-  identical to `facet-repo/recipes/iq-tensor-types.txt`) requantized from `f16-body`
+- `calibration/quality-calibmix.gguf`: exact previous-quality recipe (`baseline-quality.txt`,
+  identical to the pre-D3 `facet-repo/recipes/iq-tensor-types.txt`) requantized from `f16-body`
   using `imatrix-mixed.gguf`; merged with release tensors for compatibility.
 - Verification (`calibration/model-manifest.json`): same 1053 tensor names/order/types/
   shapes as release quality, same byte size 15,000,906,080 bytes, sha256

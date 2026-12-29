@@ -15,35 +15,46 @@ Two released points share the table and projector. The selection record is in
 
 ## Released points
 
-| point | body | total package | PPL 200x512 | HS1000 | AIME-30 | MTP n=2 |
+| point | body | total package | PPL test 200x512 | HS1000 | AIME-30 | GPQA-198 |
 |---|---:|---:|---:|---:|---:|---:|
-| **small** - IQ2_XS/IQ2_S, Q6_K, Q8 MTP | 12.85 GB | 23.41 GB | 8.6939 release / 8.6627 campaign | 80.7% / 80.3% | **20/30** release; 15/30 strict campaign, 19/30 with 32K ext. | 0.628 |
-| **quality** - IQ2_S/IQ3_XXS, Q6_K, F16 MTP | 15.00 GB | 25.56 GB | **8.4371** | **81.3%** | 19/30 | **0.652** |
+| **small** - IQ2_XS/IQ2_S, Q6_K, Q8 MTP | 12.85 GB | 24.31 GB | 7.6044 | 80.3% | 20/30 | 160/198 |
+| **quality = D3** - IQ2_S/IQ3_S/IQ3_XXS, Q6_K, Q4_K MTP | 15.00 GB | 26.46 GB | **7.3003** | **82.2%** | **23/30** | **176/198** |
+
+**D3 replaces the previous quality checkpoint** (2026-12-29): IQ2_S gate/up on
+layers 0-19, IQ3_S gate/up on layers 20-39, IQ3_XXS down on all layers, Q6_K
+shared/dense, Q8_0 hyper-connections and a Q4_K MTP head. It is the same
+15.00 GB body / 26.46 GB package size, 4.73 MB smaller than the previous
+quality file, with the same PLE table and F16 projector.
 
 Package totals include the 10.56 GB Q4_G128 table and the 0.90 GB F16 vision
-projector. Small also measured WinoGrande **74.3%** in the 2026-12 campaign;
-quality measured 73.9% in the Dec PLE/competitor gate. Vision150 on small
-with F16 mmproj is **131/150** (DocVQA 50/50, ChartQA 48/50, MMMU 33/50; 15
-MMMU items hit the 1024-token cap). The AIME 20/30 release screen and 15/30
-campaign screen are different temperature-1.0 draws; the campaign extended 12
-capped items to 32K and solved 4 of them (19/30).
+projector. D3 quality was evaluated on Strata `q4_facet` (stock single-pass,
+top-12, MTP spec 8, fast RDNA23); the small column is the frozen Loom
+strong-gate reference. D3 also measured WinoGrande 73.8%, MATH-500-100
+98/100, reasoning100 86/100, IFEval 82.81%/86.32% strict/loose (cap-extended),
+Vision150 137/150 (Strata, zero caps), coding25 8/25 language-aware
+diagnostic and tools100 73/100 state-correct; small's cap-extended Vision150
+is 143/150 and its language-aware coding/tools diagnostics are 9/25 and
+75/100. Full protocols and paired statistics are in
+[`../docs/strong-gate.md`](../docs/strong-gate.md). The previous-quality
+2026-12 campaign and ablations are historical records
+([`../docs/strong-gate-previous-quality.md`](../docs/strong-gate-previous-quality.md)).
 
 ## Why these two points
 
 - **Top-12 default.** Same weights, more active experts per token; small drops
-  from 20/30 to 14/30 AIME at top-8 and quality from 8.4371 to 8.9543 PPL at
-  top-8. Top-16 is flat and loses speed.
+  from 20/30 to 14/30 AIME at top-8 and previous quality from 8.4371 to 8.9543
+  PPL at top-8. Top-16 is flat and loses speed; D3 keeps top-12.
 - **Body and table decisions.** Q6_K body and Q5_K embedding/head survive
   shrink A/B (Q5/Q4 body cost +1.6-2.1% PPL, Q4 head +1.1%). The full Q4_G128
   table stays on host/SSD; Q8/BF16 tables bought no capability (see
   [`selection.md`](../docs/selection.md) §3).
-- **Quality is the capability point; small is the size point.** At matched
+- **D3 quality is the capability point; small is the size point.** At matched
   size versus Unsloth/ISTA the PPL order did not predict HellaSwag/WinoGrande/
   AIME; see [`selection.md`](../docs/selection.md) §4 for paired deltas.
 
 ## Files
 
-- `Facet-Qwen4-35B-A4B-quality-IQ2_S-IQ3_XXS.gguf` - 15.00 GB body
+- `Facet-Qwen4-35B-A4B-quality-IQ2_S-IQ3_S-IQ3_XXS.gguf` - 15.00 GB D3 quality body
 - `Facet-Qwen4-35B-A4B-small-IQ2_XS-IQ2_S.gguf` - 12.85 GB body
 - `Facet-Qwen4-35B-A4B-table-PLE.gguf` - 10.56 GB full PLE table
 - `Facet-Qwen4-35B-A4B-mmproj-F16.gguf` - 0.90 GB full 27-block vision tower
@@ -78,14 +89,17 @@ OpenAI/Anthropic-compatible API on `http://127.0.0.1:8080`. Use `--size quality`
 for the 15.00 GB body, `--models-dir DIR` for files already on disk,
 `--context N`, `--port N`, `--draft-vocab en|cjk`, `--vision cpu|off`,
 `--vision-tokens N`, or `--no-start`. Vision is enabled by default with the
-CPU reader; the full Vision150 benchmark remains on Loom. Setup notes and
+CPU reader; D3 quality ran the full Vision150 on Strata (137/150), while the
+small Vision150 reference remains Loom (143/150 cap-extended). Setup notes and
 measurements:
 [`Strata docs/FACET.md`](https://github.com/sky-is-green/Strata/blob/strata-facet/docs/FACET.md).
 
 On one RX 7900 XT, the frozen 32K AIME-30 screen scored **21/30 with 0 caps**
-for both Strata stock (29.7 min) and loop T=2 (47.3 min), against 20/30 with 4
-caps (109.9 min) for Loom small; long decode was 176-192 tok/s stock and
-110-111 tok/s loop T=2.
+for Strata small stock (29.7 min) and **23/30 with 0 caps for D3 quality**
+(27.3 min), against 20/30 with 4 caps (109.9 min) for Loom small; loop T=2 on
+small was 21/30 (47.3 min). D3 quality completed the full strong gate on
+Strata, including Vision150 137/150 through the CPU `strata-vision` reader;
+the small Vision150 reference remains Loom.
 
 ### Loom backup (llama.cpp, 12 GB / 16K profile)
 
@@ -118,9 +132,11 @@ export MOE_EXPERT_CACHE_MIB=6144 MOE_EXPERT_HEATMAP=0
 
 ## Benchmarks and selection evidence
 
-The 2026-12-24..26 cap-extended, harness-audited comparison of small and
-quality is in [`../docs/strong-gate.md`](../docs/strong-gate.md); it supersedes
-stored cap-treated numbers but does not change the released files.
+The current cap-extended, harness-audited comparison of small and
+**quality = D3** is in [`../docs/strong-gate.md`](../docs/strong-gate.md)
+(raw outputs under [`../results/strong-gate-d3/`](../results/strong-gate-d3/));
+the previous-quality 2026-12-24..26 gate is archived at
+[`../docs/strong-gate-previous-quality.md`](../docs/strong-gate-previous-quality.md).
 
 The 2026-12-10 release and campaign numbers are in
 [`../docs/benchmark-2026-12.md`](../docs/benchmark-2026-12.md) (Tier A,
@@ -144,30 +160,32 @@ The 2026-12-21..23 follow-up added:
 | candidate | body | + Q8 mmproj | + table | core | evidence |
 |---|---:|---:|---:|---|---|
 | **small-MTP-Q4K** | 12.427 GB | 13.041 GB | 23.601 GB | Q6_K/Q5_K + Q4_K MTP; core unchanged | -0.712 GB vs release small; MTP acc 0.567 vs 0.5625; runtime peak 11.2/11.7 GB at cache 6912 |
-| **quality-MTP-Q4K** | 13.769 GB | 14.383 GB | 24.943 GB | quality + Q4_K MTP | -1.517 GB; core unchanged; cache 6656 peak 11.0/11.5 GB |
 
-Candidate files live in the working candidate set; the released HF files are
-unchanged pending promotion. See [`../docs/runtime.md`](../docs/runtime.md)
-for all candidate runtime rows.
+The old `quality-MTP-Q4K` candidate is superseded by D3 quality, which already
+includes a Q4_K MTP head and the new expert allocation. The small-MTP-Q4K
+candidate remains in the working candidate set; see
+[`../docs/runtime.md`](../docs/runtime.md) for its runtime rows.
 
 ## Limitations and open evidence
 
 - Full 300-item/32k confirm (100 reasoning + 100 coding + 100 tools): only the
   reasoning third has been run (for release small and the PLE Q4/BF16 A/B);
   coding and tools remain open.
-- The 30-item AIME screen is directional; small/quality AIME draws differ by
+- The 30-item AIME screen is directional; AIME draws differ by
   temperature-1.0 variance.
-- MMMU vision150: 15/50 items capped at 1024 tokens; Vision150 F16 mmproj run
-  covers the release small point (131/150).
+- Vision150: small (Loom, cap-extended) is 143/150; D3 quality (Strata CPU
+  reader, zero caps) is 137/150. The previous quality's cap-extended 142/150
+  is historical.
 - Single-card context: 256k f16 / 512k q8_0; 1M q4_0 works only with
   `-b 128 -ub 32` and is slow (~45 min prefill). Two-card 1M q8_0 is the
   practical 1M profile.
 - RULER/LongBench/long summarization and full GSM8K (1319) / MBPP (500) remain
   open.
 - Strata runtime coverage: the `q4_facet` path is hardware-verified on Linux
-  ROCm gfx1100 only; vision is smoke-tested with the CPU `strata-vision`
-  reader and full Vision150 is measured on Loom only; the Strata strong-gate
-  screen covers the small point. The 12 GB Strata profile is not yet measured.
+  ROCm gfx1100 only; D3 quality completed the full strong gate on Strata
+  including Vision150, while the small Vision150 reference remains Loom. The
+  measured 12 GB Strata cache profile is for the small point; D3's 12 GB
+  profile is not yet measured.
 - Loom backup platform coverage: Linux ROCm gfx1100 hardware-verified;
   Linux/Windows CPU packages CI-built; CUDA path smoke-tested on RTX 4090;
   CUDA/macOS build from the tag.

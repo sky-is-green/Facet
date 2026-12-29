@@ -9,6 +9,14 @@ see [`method.md`](method.md), for frozen evaluation protocols see
 [`runtime.md`](runtime.md), and for raw summaries see
 [`../results/summary.md`](../results/summary.md).
 
+**Update 2026-12-29:** the released **quality** point is now **D3** (see §11
+and [`strong-gate.md`](strong-gate.md)); it replaces the previous quality
+body. Sections 2-7 below are the historical selection record measured on the
+previous quality point; rows are labelled "previous quality" where the
+distinction matters. D3 keeps the top-12, Q6_K body/Q5_K embedding, Q4_0_G128
+table, F16 projector and 12 GB target, and changes the expert allocation,
+teacher imatrix, shared-expert precision and MTP head.
+
 ## 0. Objective, envelope and gate
 
 **Objective.** Make the smallest checkpoint possible while measuring
@@ -25,21 +33,26 @@ The 10.56 GB PLE table stays on host/SSD, not VRAM. Speed is measured on one
 RX 7900 XT 20 GB card (see [`hardware.md`](hardware.md)); VRAM/RAM and speed
 are part of the build, not afterthoughts.
 
-**Quality gate.** Hard-task capability is the gate; perplexity is a cheap
-signal and a debugging aid. We use:
+**Quality gate (current, 2026-12-29).** Hard-task capability is the gate;
+perplexity is a cheap signal and a debugging aid. The current strong gate
+(`strong-gate.md`) covers:
 
-- frozen **HellaSwag 1000** and **WinoGrande 1000** for knowledge/reasoning
-  multiple choice,
-- frozen **AIME-30** (25 AIME 2025 + 5 HMMT 2024, 16k cap, thinking high,
-  temperature 1.0) as a directional reasoning screen,
-- frozen **100-item reasoning confirm** (25 each AIME 2025, HMMT 2024, HMMT
-  2025, MATH-500-L5; 32k cap) when a screen needs tightening,
-- **Vision150** (50 each DocVQA / ChartQA / MMMU) for the multimodal package.
+- frozen **HellaSwag 1000** and **WinoGrande 1000**;
+- frozen **AIME-30** (25 AIME 2025 + 5 HMMT 2024; 32K, `xhigh`, temp 1.0),
+  **MATH-500-100**, **GPQA-Diamond 198**, **reasoning100-64K** and
+  **IFEval-541**;
+- **Vision150** (50 each DocVQA / ChartQA / MMMU) and **tools100** /
+  **coding25** diagnostics;
+- four-domain PPL: WikiText-2 test 200x512, C4-val 50x512, GSM8K-train
+  50x512 and code-eval 50x512 (Strata teacher-forced target log-probs for
+  D3; frozen Loom reference for small).
 
-PPL is always `llama-perplexity` wikitext-2 train, `-c 512 -b 512 -ub 512`,
-`--chunks 20` for the fast gate and `--chunks 200` for a confirm. The 20-chunk
-number is a gate, not a release claim. Batches are paired at the task/item
-level using exact McNemar; PPL comparisons are paired per 512-token chunk.
+D3 (quality) was evaluated on this gate through Strata; the small column is
+the frozen Loom cap-extended reference. The 2026-12 selection record in
+sections 2-7 used the earlier 16K/high AIME-30 screen, the 32K 100-item
+reasoning confirm and WikiText-2 **train** PPL. Batches are paired at the
+task/item level using exact McNemar; PPL comparisons are paired per
+512-token chunk.
 
 **Naming.** The base checkpoint is `Qwen/Qwen4-35B-A3B-FP8` with native top-8
 (256 routed experts). Facet bakes **12 active experts/token** into the GGUF
@@ -58,39 +71,44 @@ quality loss and lets the body stay small.
 
 The release recipe then settled as:
 
-| group | quality | small | why |
+| group | D3 quality | small | why |
 |---|---|---|---|
-| routed experts | IQ2_S gate/up, IQ3_XXS down | IQ2_XS gate/up, IQ2_S down | importance-aware IQ mix; down projections get more bits |
-| shared expert | Q8_0 | Q8_0 | small tensors; keep clean |
+| routed experts | IQ2_S gate/up (layers 0-19), IQ3_S gate/up (layers 20-39), IQ3_XXS down | IQ2_XS gate/up, IQ2_S down | importance-aware IQ mix; late gate/up dominates sensitivity (D3 allocation) |
+| shared expert | Q6_K | Q8_0 | Q6_K is neutral per byte and frees bytes for late gate/up |
 | router | F16 | F16 | tiny and routing-sensitive |
 | attention / dense / SSM | Q6_K | Q6_K | body precision is a real lever; Q5/Q4 cost more than they save (§5) |
+| hyper-connections | Q8_0 (quantizer floor) | Q6_K | current quantizer Q8_0 floor keeps the fused mixer path |
 | token embedding / output head | Q5_K | Q5_K | Q4 costs +1.1% PPL (§5) |
 | PLE table | full Q4_0_G128 | full Q4_0_G128 | 10.56 GB host shard; larger precision buys no capability (§3) |
-| MTP head | F16 (release) | Q8_0 (release) | official head is quantization-sensitive; later Q4_K becomes the shrink-candidate choice (§6) |
+| MTP head | Q4_K | Q8_0 | D3 uses pure Q4_K in-body; small keeps Q8_0 (§6) |
 | vision projector | full 27-block F16 (0.90 GB) | full 27-block F16 (0.90 GB) | shared by both points; Q8_0 is a smaller candidate (§6) |
 
 Base weights are the official FP8 model, exported to F16 GGUF; the PLE table
-is the full official table. The local 256-chunk image-matrix was neutral
-(-0.017 PPL), so the **tensor-type map** is the quantization lever, not the
-imatrix scale. The imatrix currently uses WikiText-2 train, the same file as
-our PPL eval; the imatrix was neutral, but calibration/eval separation is a
-protocol gap recorded in [`metrics.md`](metrics.md). Early ternary-expert
-experiments were closed separately; they are not part of Facet.
+is the full official table. D3 uses a teacher-activation imatrix from an
+eval-disjoint 160k-token mixed corpus (`imatrix-teacher.gguf`, 712 entries),
+not the legacy neutral WikiText-2 train imatrix; the **tensor-type map plus
+teacher imatrix** are the quantization recipe (D3 teacher KL 0.070220 vs
+0.106834 for previous quality). Previous sections 2-7 used the legacy imatrix
+and previous quality recipe. Early ternary-expert experiments were closed
+separately; they are not part of Facet.
 
 ## 2. Active experts: top-8 vs top-12 vs per-layer
 
-All arms here are the final release bodies with the PLE table swapped; PPL is
-200x512 unless noted.
+All arms here are the 2026-12 final release bodies with the PLE table swapped;
+PPL is 200x512 train unless noted.
 
 | point | experts | PPL | HS1000 | AIME-30 | MTP n=2 |
 |---|---:|---:|---:|---:|---:|
-| quality | top-8 | 8.9543 | 79.7% | 19/30 | 0.686 |
-| **quality** | **top-12** | **8.4371** | **81.3%** | 19/30 | 0.652 |
-| quality | top-16 | 8.4393 | - | - | - |
-| quality | per-layer 8/16 | 8.3840 | - | - | - |
+| previous quality | top-8 | 8.9543 | 79.7% | 19/30 | 0.686 |
+| **previous quality** | **top-12** | **8.4371** | **81.3%** | 19/30 | 0.652 |
+| previous quality | top-16 | 8.4393 | - | - | - |
+| previous quality | per-layer 8/16 | 8.3840 | - | - | - |
 | small | top-8 | 9.3012 | - | 14/30 | 0.575 |
 | **small** | **top-12** | **8.6939** | **80.7%** | **20/30** | 0.628 |
 | small | per-layer 8/16 | 8.5844 | - | 18/30 | 0.674 |
+
+D3 keeps top-12; its current release-gate results are in §11 and
+[`strong-gate.md`](strong-gate.md).
 
 - **Top-12 is the default.** The small point is particularly sensitive: AIME
   drops from 20/30 to 14/30 at top-8. Top-16 adds nothing over top-12.
@@ -142,7 +160,7 @@ one screen run per arm.
 | Facet small + Q4 | 23.41 GB | top-12 | 9.1542 | 80.3% | **74.3%** | 15.67 mean (3 runs) |
 | Unsloth UD-IQ2_XXS | 23.40 GB | top-8 | **8.2308** | 80.7% | 72.5% | 15/30 |
 | ISTA GSQ-RCO IQ2_S + Q4 | 23.95 GB | top-8 | 8.9244 | 81.1% | 71.0% | 16/30 |
-| Facet quality + Q4 | 25.56 GB | top-12 | 8.7707 | 81.7% | 73.9% | 17/30 |
+| Facet previous quality + Q4 | 25.56 GB | top-12 | 8.7707 | 81.7% | 73.9% | 17/30 |
 | Unsloth UD-IQ2_S | 25.54 GB | top-8 | **8.1218** | 81.1% | 73.2% | 17/30 |
 | ISTA GSQ-RCO IQ3_XXS + Q4 | 26.10 GB | top-8 | 8.6494 | **83.3%** | 72.7% | **18/30** |
 
@@ -150,16 +168,16 @@ Paired task-level deltas vs the matched Facet point:
 
 - **Unsloth IQ2_XXS vs small:** HS +0.4 pt (p=.62), WG **-1.8 pt** (p=.19),
   AIME 15 vs 15.67 mean.
-- **Unsloth IQ2_S vs quality:** HS -0.6 pt (p=.47), WG -0.7 pt (p=.64),
+- **Unsloth IQ2_S vs previous quality:** HS -0.6 pt (p=.47), WG -0.7 pt (p=.64),
   AIME 17 vs 17.
 - **ISTA IQ2_S vs small:** HS +0.8 pt (p=.35), WG **-3.3 pt** (p=.013),
   AIME 16 vs 15.67.
 - **ISTA IQ3_XXS vs small:** HS **+3.0 pt** (40/10 flips, p=2.4e-5), WG -1.6
-  pt (p=.26), AIME 18 vs 15.67. vs quality: HS +1.6 pt (p=.029), WG -1.2 pt
+  pt (p=.26), AIME 18 vs 15.67. vs previous quality: HS +1.6 pt (p=.029), WG -1.2 pt
   (p=.36), AIME 18 vs 17.
 
 AIME-30 is underpowered: every arm is 15-18/30 within the same 14-18 band as
-Facet small repeats; against Facet quality all exact McNemar p=1.0. HS/WG are
+Facet small repeats; against Facet previous quality all exact McNemar p=1.0. HS/WG are
 well-powered for the >2 pt effects that would matter.
 
 **Comparability caveat.** Our local gate is not ISTA's published protocol:
@@ -185,31 +203,31 @@ test; capability is the gate.**
 
 Recovered 66 GB F16 body, 256-chunk local imatrix, Q4_G128 table, top-12,
 40-block research bodies without MTP. The five comparison arms are exactly
-**12.695 GB** (+0.671 GB over base-small at 12.024 GB; base-quality is 13.366
+**12.695 GB** (+0.671 GB over base-small at 12.024 GB; base-previous-quality is 13.366
 GB). PPL is 200x512; HS/WG are 1000 tasks.
 
 | body | PPL 200x512 | HS1000 | WG1000 |
 |---|---:|---:|---:|
 | base-small | 8.7278 | 80.5% | 74.2% |
-| base-quality | **8.4072** | **82.0%** | **75.4%** |
+| base-previous-quality | **8.4072** | **82.0%** | **75.4%** |
 | gate/up-heavy | 8.5401 | 81.1% | 74.4% |
 | down-heavy | 8.5726 | **81.6%** | **74.9%** |
-| early-20-quality | 8.6521 | 80.5% | 73.3% |
-| tail-20-quality | **8.4998** | 81.3% | 73.9% |
+| early-20-previous-quality | 8.6521 | 80.5% | 73.3% |
+| tail-20-previous-quality | **8.4998** | 81.3% | 73.9% |
 | late-down-all | 8.5171 | 81.1% | 74.0% |
 
-Paired PPL changes vs base-small (per-chunk NLL): quality -3.67% (t=-9.3),
+Paired PPL changes vs base-small (per-chunk NLL): previous quality -3.67% (t=-9.3),
 tail-20 -2.61% (t=-7.9), late-down-all -2.44% (t=-7.4), gate/up-heavy -2.15%
 (t=-6.5), down-heavy -1.78% (t=-6.4), early-20 -0.87% (t=-3.4). Capability
 deltas vs base-small are all within noise (<=1.2 pt unless noted):
-quality HS +1.5 pt (p=.040), WG +1.2 (p=.37); down-heavy HS +1.1 (p=.099), WG
+previous quality HS +1.5 pt (p=.040), WG +1.2 (p=.37); down-heavy HS +1.1 (p=.099), WG
 +0.7; tail-20 HS +0.8 (p=.18), WG -0.3.
 
 Read:
 
-- **Early layers are the weakest spend** (early-20-quality -0.87% PPL with
+- **Early layers are the weakest spend** (early-20-previous-quality -0.87% PPL with
   WG -0.9). Extra bits in the last 20 layers or on down projections do more.
-- **Tail-20-quality is the PPL-efficient midpoint**: within 1.1% of quality's
+- **Tail-20-previous-quality is the PPL-efficient midpoint**: within 1.1% of previous quality's
   PPL at half the extra size. **Down-heavy is the capability-leaning
   midpoint.** No mid-size arm is significantly better than either endpoint.
 - Bodies are research probes (no MTP; local quantizer left HC tensors Q8_0 vs
@@ -222,7 +240,7 @@ the last 20 layers, not the first 20.
 
 ## 6. Shrink sweep: what is safe to give up
 
-Starting from the released small/quality bodies, each lever was measured at
+Starting from the released small/previous-quality bodies, each lever was measured at
 200x512 PPL (HS/WG 1000 where needed):
 
 | lever | result | decision |
@@ -241,8 +259,12 @@ Starting from the released small/quality bodies, each lever was measured at
 | small | Q6_K | 0.5581 | 112.7 | 12.648 | - |
 | small | Q5_K | 0.5625 | 111.4 | 12.534 | - |
 | **small** | **Q4_K** | **0.5669** (271/478) | 112.7 | **12.427** | **-0.427 GB, chosen** |
-| quality (release) | F16 | 0.6256 (284/454) | 115.3 | 15.001 | release baseline |
-| **quality** | **Q4_K** | **0.6087** (280/460) | 117.3 | **13.769** | **-1.232 GB, chosen** |
+| previous quality | F16 | 0.6256 (284/454) | 115.3 | 15.001 | historical baseline |
+| **previous quality** | **Q4_K** | **0.6087** (280/460) | 117.3 | **13.769** | old candidate; superseded by D3 |
+
+D3 quality uses the pure Q4_K head in-body and its Strata strong-gate runs
+used MTP `--spec 8`; acceptance on this fixed prompt was not separately
+recorded.
 
 **Vision projector Q8_0:** exported full 27-block projector is 0.614 GB vs
 0.899 GB for F16 (-0.285 GB). Paired frozen 30-item slice (10 each DocVQA /
@@ -251,18 +273,25 @@ ChartQA / MMMU): F16 28/30 vs Q8_0 28/30, with two opposing flips; end VRAM
 
 **Assembled candidates** (Q4_G128 table 10.560 GB unchanged):
 
-| package | body | mmproj | body+mmproj | + table | vs release small/quality |
+| package | body | mmproj | body+mmproj | + table | vs release small/previous quality |
 |---|---:|---:|---:|---:|---:|
 | release small + F16 | 12.854 | 0.899 | 13.753 | 24.313 | - |
 | **small-MTP-Q4K + Q8** | 12.427 | 0.614 | 13.041 | **23.601** | **-0.712 GB**; core unchanged |
-| release quality + F16 | 15.001 | 0.899 | 15.900 | 26.460 | - |
-| **quality-MTP-Q4K + Q8** | 13.769 | 0.614 | 14.383 | **24.943** | **-1.517 GB (-5.7%)**; core unchanged |
+| previous quality + F16 | 15.001 | 0.899 | 15.900 | 26.460 | historical baseline |
+| previous quality-MTP-Q4K + Q8 | 13.769 | 0.614 | 14.383 | 24.943 | superseded |
+
+The promoted **D3 quality + F16** package is **26.456 GB** (body 14.996 +
+F16 mmproj 0.899 + table 10.560; 4.7 MB smaller than previous quality); D3's
+12 GB cache profile is not yet measured.
 
 Runtime peaks with 16K f16 KV, MTP n=2, Q8 mmproj, `-cmoe`: small-MTP-Q4K
-at 6912 = **11.2 / 11.7 GB** (87->93 tok/s); quality-MTP-Q4K at 6656 =
-**11.0 / 11.5 GB** (61->63 tok/s). See [`runtime.md`](runtime.md).
+at 6912 = **11.2 / 11.7 GB** (87->93 tok/s); previous quality-MTP-Q4K at 6656
+= **11.0 / 11.5 GB** (61->63 tok/s, historical; superseded by D3). See
+[`runtime.md`](runtime.md).
 
-**Status (2026-12-23 bench complete):** release files on HF remain untouched. `small-MTP-Q4K` is the zero-core-change shrink; `quality-MTP-Q4K` now fits a 12 GB card.
+**Status (2026-12-29):** D3 replaces the previous quality point; the small
+point is unchanged. `small-MTP-Q4K` remains an unpromoted shrink candidate;
+the previous `quality-MTP-Q4K` candidate is superseded by D3.
 
 ## 7. MACaQ follow-up and external comparison
 
@@ -315,17 +344,15 @@ and the existing shrink candidate.
 
 | package | role | status |
 |---|---|---|
-| Facet-Qwen4-35B-A4B small (12.854 GB body) | published small point | **released**; 23.41 GB with Q4 table + F16 mmproj |
-| Facet-Qwen4-35B-A4B quality (15.001 GB body) | published quality point | **released**; 25.56 GB with Q4 table + F16 mmproj |
-| small-MTP-Q4K + Q8 | zero-core-change shrink | candidate; 23.601 GB |
-| quality-MTP-Q4K + Q8 | quality fitting 12 GB | candidate; 24.943 GB |
+| Facet-Qwen4-35B-A4B small (12.854 GB body) | published small point | **released**; 24.31 GB package with Q4 table + F16 mmproj |
+| Facet-Qwen4-35B-A4B-quality-IQ2_S-IQ3_S-IQ3_XXS (14.996 GB body) | **current quality point = D3** | **replaces previous quality**; 26.46 GB package (26,455,691,616 B); sha256 `79086648cd68a961d9bb86942edaa26195415c467481ad14a7abfecc3624430f` |
+| small-MTP-Q4K + Q8 | zero-core-change shrink | candidate; 23.601 GB; not promoted |
+| previous-quality file / quality-MTP-Q4K | archived previous quality | superseded by D3 |
 
-Model files on HF are unchanged until a candidate is explicitly promoted. Raw
-logs and scripts for this campaign are in the working archive
-(`work/facet-finish/`; PPL, HS/WG, shrink and MACaQ logs under `smaller/`,
-matched-byte sweep under `sweep/`). Looping-layer adapters were evaluated in
-separate Scion research (large PPL gains, no AIME gain) and are not part of
-Facet.
+D3 is the new quality checkpoint (2026-12-29); raw evidence is under
+`results/strong-gate-d3/` (work archive: `work/facet-capability/` and
+`work/facet-finish/`). Looping-layer adapters were evaluated in separate
+Scion research (large PPL gains, no AIME gain) and are not part of Facet.
 
 ## 9. Reproducibility map
 
@@ -339,18 +366,20 @@ Facet.
 - Raw result tables and logs: [`results/summary.md`](../results/summary.md),
   [`benchmark-2026-12.md`](benchmark-2026-12.md), and `results/`.
 
-## 10. 2026-12-24..26 strong gate, failure audit and follow-ups
+## 10. 2026-12-24..26 previous-quality strong gate, failure audit and follow-ups (archived)
 
 - **Stronger gate result:** after sequential regrading, extractor salvage and
-  cap extensions/reruns for all capped items, `small` and `quality` are
-  statistically tied on most capability gates (see [`strong-gate.md`](strong-gate.md)):
-  quality keeps a numerical edge on AIME (23 vs 20), MATH (100 vs 96), GPQA
+  cap extensions/reruns for all capped items, `small` and `previous quality` are
+  statistically tied on most capability gates (see
+  [`strong-gate-previous-quality.md`](strong-gate-previous-quality.md)):
+  previous quality kept a numerical edge on AIME (23 vs 20), MATH (100 vs 96), GPQA
   (161 vs 160), PPL and tools state-correct, while small leads Vision by 1
   (143 vs 142) and stored-strict tools; reasoning100 and IFEval strict/loose
   are tied. Exact paired differences are not significant.
-- **Decision:** no promotion or release-file change. `small` remains the
-  12.85 GB release point; `quality` remains the 15.00 GB capability point.
-  The corrected tables supersede the earlier stored/capped strong-gate tables.
+- **Decision (archived):** no promotion or release-file change at that time.
+  `small` remains the 12.85 GB release point; the previous quality point was
+  later superseded by D3 in §11. The corrected tables superseded the earlier
+  stored/capped strong-gate tables.
 - **Quality-plus precision ablation:** partial failure-only run (weights
   scrubbed) showed precision headroom in the 80 gate/up tensors (44/95 IFEval
   strict failures rescued, 6/16 evaluated AIME+GPQA failures); archived in
@@ -365,5 +394,29 @@ Facet.
   collapsed to routing frequency/layer-depth, could not separate gate/up and
   was anti-aligned with the released bit recipe. No allocator was built; see
   [`calibration-allocation.md`](calibration-allocation.md).
-- **Still blocked:** teacher-relative KL/top-1 vs BF16/FP8 needs a larger
-  GPU/pod or streaming approval.
+- **Still blocked (at the time):** teacher-relative KL/top-1 vs BF16/FP8
+  needed a larger GPU/pod or streaming approval; D3 later measured the local
+  32-window teacher slice (0.070220).
+
+## 11. 2026-12-29 D3 promotion to quality
+
+- **D3 recipe:** teacher-activation imatrix from the F16/FP8 teacher pass
+  over 131,072 disjoint calibration tokens; gate/up IQ2_S on layers 0-19,
+  IQ3_S on layers 20-39, IQ3_XXS down, Q6_K shared/dense, Q8_0
+  hyper-connections, Q4_K MTP. Core 14,510,429,472 B; body 14,996,171,104 B;
+  package 26,455,691,616 B with the released table and F16 projector
+  (4,734,976 B smaller than previous quality).
+- **Selection:** exact-budget DP over measured per-tensor/quartile
+  sensitivities chose D3; D3 beat equal-byte D4 (KL 0.070699) and E
+  (0.071125) and had the best teacher KL 0.070220/top-1 90.81% vs previous
+  quality 0.106834 and small 0.146756.
+- **Strong gate (Strata, GPU1):** D3 scored AIME-30 23/30 (0 caps), MATH-500
+  98/100 audited, GPQA-Diamond 176/198 (0 caps), reasoning100 86/100, IFEval
+  82.81%/86.32% cap-extended (448/467), Vision150 137/150 (0 caps), HS 82.2%,
+  WG 73.8%, PPL 7.3003/12.4539/1.5865/1.6072; coding25 8/25 language-aware
+  diagnostic, tools100 73/100 state-correct. Full table and caveats in
+  [`strong-gate.md`](strong-gate.md).
+- **Decision:** D3 replaces the previous quality checkpoint as `quality`;
+  small is unchanged. Previous quality measurements and the
+  quality-plus/overthinking/calibration ablations remain archived as
+  historical records. No changes to scoring protocols or frozen assets.

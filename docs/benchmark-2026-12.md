@@ -7,6 +7,13 @@
 **Convention:** single-GPU runs use `HIP_VISIBLE_DEVICES=1`; dual-GPU runs use
 `--device ROCm0,ROCm1 --split-mode layer`.
 
+> **Historical report (2026-12-10..23):** this covers the small point and the
+> then-current (previous) quality point. On 2026-12-29 **D3 replaced the
+> quality checkpoint** and its strong gate is in
+> [`strong-gate.md`](strong-gate.md); `quality` references below are the
+> previous quality body archived in git history and
+> [`strong-gate-previous-quality.md`](strong-gate-previous-quality.md).
+
 ---
 
 ## 1. Executive summary
@@ -200,11 +207,13 @@ it for 256k+.
 
 ## 10. Follow-up: 2026-12-21..23 selection and shrink campaign
 
-The campaign above is the released small/quality 2026-12 measurement. Later
+The campaign above is the released small / previous-quality 2026-12 measurement. Later
 work added PLE precision A/B, matched-size competitor gates (Unsloth/ISTA),
 a matched-byte allocation sweep, the shrink sweep and 12 GB runtime profile,
 and a Huawei MACaQ-R external comparator. Tables and paired statistics:
 [`selection.md`](selection.md); server profiles: [`runtime.md`](runtime.md);
 protocols: [`evals.md`](evals.md); summary:
 [`../results/summary.md`](../results/summary.md). The released files remain
-the small and quality points above; shrink candidates are not yet promoted.
+the small and previous-quality points above; D3 quality supersedes previous
+quality (see [`strong-gate.md`](strong-gate.md)); shrink candidates are not
+promoted.

@@ -1,5 +1,10 @@
 # Overthinking-marker logit bias (exploratory; not default)
 
+> **Historical (2026-12-29 update):** this experiment used the **previous
+> quality** body (superseded by D3 on 2026-12-29; see
+> [`strong-gate.md`](strong-gate.md)). The numbers below are archived against
+> that previous-quality baseline.
+
 Date: 2026-12-26. This was an exploratory decoding-time experiment on the
 released `quality` body, separate from the quantization recipe. It is archived
 here because the negative/partial results matter for future proposals; **global

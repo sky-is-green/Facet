@@ -1,5 +1,12 @@
 # Quality quant — failure/cap audit (2026-12-25, final)
 
+> **Archived (2026-12-29):** this evidence covers the **previous quality**
+> body (`quality-IQ2_S-IQ3_XXS.gguf`), superseded by D3. Current D3 strong-gate
+> evidence is in [`../../strong-gate-d3/`](../../strong-gate-d3/), with protocol
+> and results in [`../../../docs/strong-gate.md`](../../../docs/strong-gate.md)
+> and the archived comparison in
+> [`../../../docs/strong-gate-previous-quality.md`](../../../docs/strong-gate-previous-quality.md).
+
 Scope: released `quality` body (`IQ2_S` gate/up, `IQ3_XXS` routed down) in
 the strong gate (`strong-gate/results/quality/*.jsonl`): all **312 stored
 failures/caps** across the eight scored tasks. Raw frozen files are untouched.

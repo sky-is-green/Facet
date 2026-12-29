@@ -7,8 +7,9 @@ Run `./strata-setup` from a `sky-is-green/Strata` `strata-facet` checkout
 (Linux x86-64, AMD ROCm, Python 3.10+ with venv, CMake, Ninja, curl, ~40 GB
 free disk; the first run creates `.venv`, builds `q4_facet` and the CPU
 `strata-vision` reader, and downloads the weights and F16 mmproj; `--vision
-off` skips vision). Strata's vision path is smoke-tested only so far; full
-Vision150 is the Loom backup measurement below.
+off` skips vision). D3 quality ran the full Vision150 through the CPU
+`strata-vision` reader (137/150); the small Vision150 reference remains the
+Loom backup measurement below.
 
 ## 0. Strata 12 GB VRAM profile (recommended)
 
@@ -36,6 +37,20 @@ config (`used = 20480 MiB - "VRAM free with everything loaded"`):
   52.5% resident experts; 4K-prompt prefill uses the CPU share for chunks up
   to 3072 tokens. Long decode is one 46-token completion after a 4,194-token
   prompt; host VmHWM at 16K context is ~11.3 GiB.
+
+### D3 quality on a 20 GB card (Strata, 2026-12-29)
+
+D3 quality body is 14,996,171,104 B (15.00 GB) with the same 10.56 GB PLE
+table and 0.90 GB F16 mmproj. In the strong-gate runs (`--mmap-experts
+--ple-io direct --conversation-cache-mib 0`, MTP `--spec 8`, int8 KV, fast
+RDNA23, expert cache auto):
+
+- 64K max-context config: 10,240 experts in 11.33 GiB VRAM, **3506 MiB VRAM
+  free** with everything loaded; 96K config: **3092 MiB free**.
+- Server startup ~14 s (warm page cache); AIME-30 27.3 min at ~200 tok/s
+  decode; 64K/96K configs were used for reasoning100; no KFD eviction stalls.
+- D3 uses the pure Q4_K MTP head in-body; the 12 GB `--expert-cache 5376`
+  profile below is measured for the small point only, not D3.
 
 ### Strata context scaling (2026-12-28)
 
@@ -211,21 +226,23 @@ Full workload (16K f16 KV, MTP n=2, Q8 mmproj, `-cmoe`), same protocol as §1:
 | package | cache | peak VRAM / MEM_USAGE | warm decode | 13.2K prompt | vision |
 |---|---:|---:|---|---|---|
 | small-MTP-Q4K + Q8 mmproj | 6912 | **11.2 / 11.7 GB** | 86.8 -> 92.9 tok/s | 11.9 -> 11.7 s, 1114 -> 1131 tok/s | 6/6 |
-| quality-MTP-Q4K + Q8 mmproj | 6656 | **11.0 / 11.5 GB** | 67.0 -> 69.2 tok/s | 13.4 -> 13.1 s, 987 -> 1009 tok/s | 6/6 |
-| quality-MTP-Q4K + Q8 mmproj | 6144 | 10.6 / 11.0 GB | 60.9 -> 63.4 tok/s | 14.0 -> 13.5 s, 969 -> 978 tok/s | 6/6 |
+| previous quality-MTP-Q4K + Q8 (historical) | 6656 | **11.0 / 11.5 GB** | 67.0 -> 69.2 tok/s | 13.4 -> 13.1 s, 987 -> 1009 tok/s | 6/6 |
+| previous quality-MTP-Q4K + Q8 (historical) | 6144 | 10.6 / 11.0 GB | 60.9 -> 63.4 tok/s | 14.0 -> 13.5 s, 969 -> 978 tok/s | 6/6 |
 
-Host VmHWM: 14.5 GiB (small-MTP-Q4K), 15.8 GiB (quality 6656), 16.7 GiB
-(quality 6144). Hit rates: ~94.7-95.0% for small-MTP-Q4K, ~92.1-92.2% for
-quality-6656. All candidates use the same Q4 table (10.56 GB) and a Q8_0
-mmproj (0.614 GB).
+Host VmHWM: 14.5 GiB (small-MTP-Q4K), 15.8 GiB (previous quality 6656), 16.7
+GiB (previous quality 6144). Hit rates: ~94.7-95.0% for small-MTP-Q4K,
+~92.1-92.2% for previous quality-6656. These Loom candidate rows are
+historical; D3 quality replaces the previous quality body and has not been
+profiled under this cache cap. All candidates use the same Q4 table (10.56 GB)
+and a Q8_0 mmproj (0.614 GB).
 
 ## 4. Runtime recipe summary
 
 - One GPU; `-ngl 99 -fa on -fit off -cmoe`.
 - Keep the PLE table on host/SSD (`--ple`); do not put it in VRAM.
 - Cap the expert cache explicitly with `MOE_EXPERT_CACHE_MIB`; use 6144 MiB
-  for the full 12 GB package (or 6912 for the smaller candidates, 6656 for the
-  slim quality candidate).
+  for the full 12 GB small package (or 6912 for the small-MTP-Q4K candidate;
+  the previous 6656 quality candidate is superseded by D3).
 - `-ctk/-ctv f16` for 16K; use `-ctk q8_0 -ctv q8_0` for 32K under 12 GB.
 - `--spec-type draft-mtp --spec-draft-n-max 2` for the MTP speedup.
 - `MOE_EXPERT_HEATMAP=0` for reproducible cold benchmarks; optionally ship

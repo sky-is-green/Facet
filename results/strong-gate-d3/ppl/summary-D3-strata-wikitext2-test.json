@@ -1,0 +1,2012 @@
+{
+  "tag": "D3-strata-wikitext2-test",
+  "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+  "chunks_done": 200,
+  "ctx": 512,
+  "first": 256,
+  "ppl": 7.3003356168200835,
+  "nll": 101383.93642222403,
+  "n": 51000,
+  "per_chunk": [
+    {
+      "chunk": 0,
+      "nll": 332.5478684579997,
+      "n": 255,
+      "ppl": 3.6844058874498424,
+      "wall": 2.4008073806762695,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 1,
+      "nll": 485.3700671809999,
+      "n": 255,
+      "ppl": 6.708745865075841,
+      "wall": 2.424351453781128,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 2,
+      "nll": 502.85252949100015,
+      "n": 255,
+      "ppl": 7.1848217018050375,
+      "wall": 2.4169533252716064,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 3,
+      "nll": 490.691748208,
+      "n": 255,
+      "ppl": 6.850224089410253,
+      "wall": 2.413015127182007,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 4,
+      "nll": 522.4161722090003,
+      "n": 255,
+      "ppl": 7.757738578346821,
+      "wall": 2.4173147678375244,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 5,
+      "nll": 562.3687794760002,
+      "n": 255,
+      "ppl": 9.073587881066166,
+      "wall": 2.4127495288848877,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 6,
+      "nll": 581.5768627529998,
+      "n": 255,
+      "ppl": 9.783463665982994,
+      "wall": 2.4139931201934814,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 7,
+      "nll": 517.1362409929997,
+      "n": 255,
+      "ppl": 7.598761388371283,
+      "wall": 2.4122867584228516,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 8,
+      "nll": 623.9565311569995,
+      "n": 255,
+      "ppl": 11.552343969709463,
+      "wall": 2.4251465797424316,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 9,
+      "nll": 596.1096610960001,
+      "n": 255,
+      "ppl": 10.35723123159369,
+      "wall": 2.4172279834747314,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 10,
+      "nll": 535.69585557,
+      "n": 255,
+      "ppl": 8.172444438978475,
+      "wall": 2.4181559085845947,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 11,
+      "nll": 464.36455905,
+      "n": 255,
+      "ppl": 6.178264992299578,
+      "wall": 2.4198904037475586,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 12,
+      "nll": 553.2709120540002,
+      "n": 255,
+      "ppl": 8.755568090582976,
+      "wall": 2.406928300857544,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 13,
+      "nll": 479.824887766,
+      "n": 255,
+      "ppl": 6.56443358821704,
+      "wall": 2.424180746078491,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 14,
+      "nll": 452.126279141,
+      "n": 255,
+      "ppl": 5.888752831861551,
+      "wall": 2.4153730869293213,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 15,
+      "nll": 568.4960589539999,
+      "n": 255,
+      "ppl": 9.294253534119198,
+      "wall": 2.418382406234741,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 16,
+      "nll": 305.9425747150002,
+      "n": 255,
+      "ppl": 3.319369325896413,
+      "wall": 2.4207565784454346,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 17,
+      "nll": 549.0803136450003,
+      "n": 255,
+      "ppl": 8.61285738828203,
+      "wall": 2.4181203842163086,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 18,
+      "nll": 660.6620172669999,
+      "n": 255,
+      "ppl": 13.340859120665353,
+      "wall": 2.417292833328247,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 19,
+      "nll": 365.9589726660002,
+      "n": 255,
+      "ppl": 4.2002045485585935,
+      "wall": 2.417280435562134,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 20,
+      "nll": 467.01834286700023,
+      "n": 255,
+      "ppl": 6.242897901263154,
+      "wall": 2.413207769393921,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 21,
+      "nll": 403.4644002119999,
+      "n": 255,
+      "ppl": 4.865713351426565,
+      "wall": 2.4198358058929443,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 22,
+      "nll": 368.94266219399964,
+      "n": 255,
+      "ppl": 4.249638707778195,
+      "wall": 2.422551155090332,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 23,
+      "nll": 255.93542351600007,
+      "n": 255,
+      "ppl": 2.7282716883168474,
+      "wall": 2.417462110519409,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 24,
+      "nll": 248.51406508299974,
+      "n": 255,
+      "ppl": 2.650014100983447,
+      "wall": 2.414078950881958,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 25,
+      "nll": 385.02191552699975,
+      "n": 255,
+      "ppl": 4.5262322694191965,
+      "wall": 2.417962074279785,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 26,
+      "nll": 251.83385877599994,
+      "n": 255,
+      "ppl": 2.6847396533953263,
+      "wall": 2.4131438732147217,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 27,
+      "nll": 446.44420641700003,
+      "n": 255,
+      "ppl": 5.758987015010872,
+      "wall": 2.4197239875793457,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 28,
+      "nll": 380.7312287209999,
+      "n": 255,
+      "ppl": 4.4507100357393234,
+      "wall": 2.4162349700927734,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 29,
+      "nll": 382.45855556400016,
+      "n": 255,
+      "ppl": 4.480960733151099,
+      "wall": 2.4249725341796875,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 30,
+      "nll": 527.95187817,
+      "n": 255,
+      "ppl": 7.927989893452353,
+      "wall": 2.423959493637085,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 31,
+      "nll": 493.0707111809999,
+      "n": 255,
+      "ppl": 6.91443069050415,
+      "wall": 2.4154984951019287,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 32,
+      "nll": 587.9102638160002,
+      "n": 255,
+      "ppl": 10.02949695158048,
+      "wall": 2.4204132556915283,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 33,
+      "nll": 505.1658476540001,
+      "n": 255,
+      "ppl": 7.250297770524249,
+      "wall": 2.4168777465820312,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 34,
+      "nll": 571.9872085260002,
+      "n": 255,
+      "ppl": 9.422374173714289,
+      "wall": 2.412794351577759,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 35,
+      "nll": 587.1214031350004,
+      "n": 255,
+      "ppl": 9.998517930289099,
+      "wall": 2.4147017002105713,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 36,
+      "nll": 606.6539419349997,
+      "n": 255,
+      "ppl": 10.794481878828073,
+      "wall": 2.41650128364563,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 37,
+      "nll": 582.5807843369998,
+      "n": 255,
+      "ppl": 9.822056566973343,
+      "wall": 2.417834997177124,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 38,
+      "nll": 469.148098815,
+      "n": 255,
+      "ppl": 6.295256831449558,
+      "wall": 2.4156148433685303,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 39,
+      "nll": 456.9735676850001,
+      "n": 255,
+      "ppl": 6.001762683149021,
+      "wall": 2.4092471599578857,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 40,
+      "nll": 559.378133166,
+      "n": 255,
+      "ppl": 8.967794205917135,
+      "wall": 2.4135944843292236,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 41,
+      "nll": 501.12170077699994,
+      "n": 255,
+      "ppl": 7.136219399865775,
+      "wall": 2.415128231048584,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 42,
+      "nll": 511.98919203499986,
+      "n": 255,
+      "ppl": 7.446921705259453,
+      "wall": 2.411181688308716,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 43,
+      "nll": 474.57177324099945,
+      "n": 255,
+      "ppl": 6.43058669460274,
+      "wall": 2.4130570888519287,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 44,
+      "nll": 418.37073604799997,
+      "n": 255,
+      "ppl": 5.158622327907023,
+      "wall": 2.417463779449463,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 45,
+      "nll": 487.13755686700017,
+      "n": 255,
+      "ppl": 6.755407939003052,
+      "wall": 2.418680429458618,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 46,
+      "nll": 454.53539738500035,
+      "n": 255,
+      "ppl": 5.94465058878101,
+      "wall": 2.4276320934295654,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 47,
+      "nll": 738.363809783,
+      "n": 255,
+      "ppl": 18.093347912795895,
+      "wall": 2.4215147495269775,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 48,
+      "nll": 597.1702627239995,
+      "n": 255,
+      "ppl": 10.4003989661892,
+      "wall": 2.423959493637085,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 49,
+      "nll": 488.90203325700014,
+      "n": 255,
+      "ppl": 6.802314184375708,
+      "wall": 2.4166371822357178,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 50,
+      "nll": 565.2537975839999,
+      "n": 255,
+      "ppl": 9.176827522806358,
+      "wall": 2.4111995697021484,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 51,
+      "nll": 657.4732238509998,
+      "n": 255,
+      "ppl": 13.175069480070192,
+      "wall": 2.4160807132720947,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 52,
+      "nll": 547.1098631860002,
+      "n": 255,
+      "ppl": 8.546560106250482,
+      "wall": 2.4136078357696533,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 53,
+      "nll": 546.83755807,
+      "n": 255,
+      "ppl": 8.53743842044953,
+      "wall": 2.416224241256714,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 54,
+      "nll": 609.7246164630003,
+      "n": 255,
+      "ppl": 10.925253313528904,
+      "wall": 2.4157094955444336,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 55,
+      "nll": 416.17220467600026,
+      "n": 255,
+      "ppl": 5.11433745640595,
+      "wall": 2.419851541519165,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 56,
+      "nll": 643.8427017119999,
+      "n": 255,
+      "ppl": 12.489313267590408,
+      "wall": 2.4174952507019043,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 57,
+      "nll": 507.3661071009999,
+      "n": 255,
+      "ppl": 7.313127407833127,
+      "wall": 2.418095111846924,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 58,
+      "nll": 513.4167505339998,
+      "n": 255,
+      "ppl": 7.488728486993651,
+      "wall": 2.4156253337860107,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 59,
+      "nll": 590.008333574,
+      "n": 255,
+      "ppl": 10.112357298400637,
+      "wall": 2.4160101413726807,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 60,
+      "nll": 475.7542302509998,
+      "n": 255,
+      "ppl": 6.460475124210971,
+      "wall": 2.4193832874298096,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 61,
+      "nll": 470.69559650099995,
+      "n": 255,
+      "ppl": 6.333576498856999,
+      "wall": 2.422739267349243,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 62,
+      "nll": 442.1543456769998,
+      "n": 255,
+      "ppl": 5.662914055375934,
+      "wall": 2.413703203201294,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 63,
+      "nll": 599.1100177739997,
+      "n": 255,
+      "ppl": 10.47981525181724,
+      "wall": 2.415929079055786,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 64,
+      "nll": 549.0012082229998,
+      "n": 255,
+      "ppl": 8.610185944948539,
+      "wall": 2.4169936180114746,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 65,
+      "nll": 699.3558996050002,
+      "n": 255,
+      "ppl": 15.526871302116616,
+      "wall": 2.4174985885620117,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 66,
+      "nll": 629.0908828040002,
+      "n": 255,
+      "ppl": 11.787304586794933,
+      "wall": 2.41654372215271,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 67,
+      "nll": 538.5324469299999,
+      "n": 255,
+      "ppl": 8.26386130585487,
+      "wall": 2.415835380554199,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 68,
+      "nll": 559.3918393189998,
+      "n": 255,
+      "ppl": 8.968276234398726,
+      "wall": 2.416665554046631,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 69,
+      "nll": 624.3183404849999,
+      "n": 255,
+      "ppl": 11.568746763626029,
+      "wall": 2.418670654296875,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 70,
+      "nll": 622.8583255870001,
+      "n": 255,
+      "ppl": 11.502698602972453,
+      "wall": 2.4149560928344727,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 71,
+      "nll": 436.59683077199975,
+      "n": 255,
+      "ppl": 5.540830694643049,
+      "wall": 2.415839195251465,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 72,
+      "nll": 620.5615452169997,
+      "n": 255,
+      "ppl": 11.39955919018818,
+      "wall": 2.4147753715515137,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 73,
+      "nll": 541.8908021770002,
+      "n": 255,
+      "ppl": 8.373416366981292,
+      "wall": 2.4200620651245117,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 74,
+      "nll": 511.3857154329996,
+      "n": 255,
+      "ppl": 7.4293188446562874,
+      "wall": 2.415576696395874,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 75,
+      "nll": 451.46505538399987,
+      "n": 255,
+      "ppl": 5.8735028739189925,
+      "wall": 2.4165685176849365,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 76,
+      "nll": 447.38226775600015,
+      "n": 255,
+      "ppl": 5.780211453755283,
+      "wall": 2.42110276222229,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 77,
+      "nll": 427.93437417599984,
+      "n": 255,
+      "ppl": 5.355767493307408,
+      "wall": 2.420018196105957,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 78,
+      "nll": 533.9220760540002,
+      "n": 255,
+      "ppl": 8.115794188911178,
+      "wall": 2.4188027381896973,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 79,
+      "nll": 481.4650862459998,
+      "n": 255,
+      "ppl": 6.606793100988111,
+      "wall": 2.41605281829834,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 80,
+      "nll": 338.78996524000013,
+      "n": 255,
+      "ppl": 3.77570869546951,
+      "wall": 2.4228687286376953,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 81,
+      "nll": 543.4517524859998,
+      "n": 255,
+      "ppl": 8.424830379867585,
+      "wall": 2.4210257530212402,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 82,
+      "nll": 424.9001155120003,
+      "n": 255,
+      "ppl": 5.292416584322586,
+      "wall": 2.4236900806427,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 83,
+      "nll": 565.7184240899999,
+      "n": 255,
+      "ppl": 9.193563538985769,
+      "wall": 2.4173431396484375,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 84,
+      "nll": 475.22731832600005,
+      "n": 255,
+      "ppl": 6.447139489616026,
+      "wall": 2.419513463973999,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 85,
+      "nll": 525.5587532740001,
+      "n": 255,
+      "ppl": 7.8539353034578765,
+      "wall": 2.420177936553955,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 86,
+      "nll": 531.6881097760001,
+      "n": 255,
+      "ppl": 8.045005071906916,
+      "wall": 2.4184377193450928,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 87,
+      "nll": 610.8280889439999,
+      "n": 255,
+      "ppl": 10.972633072964884,
+      "wall": 2.42002534866333,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 88,
+      "nll": 599.545024748,
+      "n": 255,
+      "ppl": 10.49770812780624,
+      "wall": 2.4194653034210205,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 89,
+      "nll": 548.8484819000001,
+      "n": 255,
+      "ppl": 8.60503061819023,
+      "wall": 2.4240782260894775,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 90,
+      "nll": 521.0225211820002,
+      "n": 255,
+      "ppl": 7.715455873126458,
+      "wall": 2.421309232711792,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 91,
+      "nll": 423.4538309379999,
+      "n": 255,
+      "ppl": 5.262484526019832,
+      "wall": 2.426774024963379,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 92,
+      "nll": 686.9614131289992,
+      "n": 255,
+      "ppl": 14.790222580427926,
+      "wall": 2.421494960784912,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 93,
+      "nll": 511.60431743999993,
+      "n": 255,
+      "ppl": 7.435690453808673,
+      "wall": 2.421482801437378,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 94,
+      "nll": 414.57569171199987,
+      "n": 255,
+      "ppl": 5.082417459859853,
+      "wall": 2.4228007793426514,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 95,
+      "nll": 539.2981672509998,
+      "n": 255,
+      "ppl": 8.288713528190982,
+      "wall": 2.423572301864624,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 96,
+      "nll": 579.6886457930001,
+      "n": 255,
+      "ppl": 9.71128690038141,
+      "wall": 2.4264018535614014,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 97,
+      "nll": 559.8972614560001,
+      "n": 255,
+      "ppl": 8.986069412387867,
+      "wall": 2.42315411567688,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 98,
+      "nll": 524.7448347889999,
+      "n": 255,
+      "ppl": 7.828906785347077,
+      "wall": 2.424916982650757,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 99,
+      "nll": 497.27911364299973,
+      "n": 255,
+      "ppl": 7.029490099737857,
+      "wall": 2.4243462085723877,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 100,
+      "nll": 485.9068659099998,
+      "n": 255,
+      "ppl": 6.72288327446394,
+      "wall": 2.424593448638916,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 101,
+      "nll": 520.7778027989999,
+      "n": 255,
+      "ppl": 7.708055056723991,
+      "wall": 2.426265239715576,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 102,
+      "nll": 571.30483742,
+      "n": 255,
+      "ppl": 9.397193934809446,
+      "wall": 2.4195077419281006,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 103,
+      "nll": 656.4881499190003,
+      "n": 255,
+      "ppl": 13.12427190475715,
+      "wall": 2.4204063415527344,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 104,
+      "nll": 504.238731034,
+      "n": 255,
+      "ppl": 7.223985351577337,
+      "wall": 2.4178731441497803,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 105,
+      "nll": 499.5090346160001,
+      "n": 255,
+      "ppl": 7.091231063691633,
+      "wall": 2.4103951454162598,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 106,
+      "nll": 479.4283629370003,
+      "n": 255,
+      "ppl": 6.554233830752681,
+      "wall": 2.4209368228912354,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 107,
+      "nll": 590.192695411,
+      "n": 255,
+      "ppl": 10.119671050852068,
+      "wall": 2.4126131534576416,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 108,
+      "nll": 637.65975789,
+      "n": 255,
+      "ppl": 12.190128703141088,
+      "wall": 2.417618751525879,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 109,
+      "nll": 678.9446288839996,
+      "n": 255,
+      "ppl": 14.33247521350258,
+      "wall": 2.420658826828003,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 110,
+      "nll": 677.8153640530002,
+      "n": 255,
+      "ppl": 14.269144330610073,
+      "wall": 2.416142463684082,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 111,
+      "nll": 578.469170745,
+      "n": 255,
+      "ppl": 9.664955920750245,
+      "wall": 2.41561222076416,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 112,
+      "nll": 669.7298666990001,
+      "n": 255,
+      "ppl": 13.823798475916115,
+      "wall": 2.4112706184387207,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 113,
+      "nll": 620.3703908689993,
+      "n": 255,
+      "ppl": 11.391016998956841,
+      "wall": 2.414381980895996,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 114,
+      "nll": 593.4147634640001,
+      "n": 255,
+      "ppl": 10.248350025108149,
+      "wall": 2.4126880168914795,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 115,
+      "nll": 456.9686962199999,
+      "n": 255,
+      "ppl": 6.0016480278643956,
+      "wall": 2.4152488708496094,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 116,
+      "nll": 671.4925051019999,
+      "n": 255,
+      "ppl": 13.919683834039743,
+      "wall": 2.413606643676758,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 117,
+      "nll": 640.4796294290005,
+      "n": 255,
+      "ppl": 12.325679142990477,
+      "wall": 2.417597770690918,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 118,
+      "nll": 483.6359869250003,
+      "n": 255,
+      "ppl": 6.663279051290309,
+      "wall": 2.412895679473877,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 119,
+      "nll": 534.9951991480002,
+      "n": 255,
+      "ppl": 8.150020061762456,
+      "wall": 2.4148290157318115,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 120,
+      "nll": 502.25130398599987,
+      "n": 255,
+      "ppl": 7.16790166385174,
+      "wall": 2.408539056777954,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 121,
+      "nll": 391.79046252899974,
+      "n": 255,
+      "ppl": 4.647982183500072,
+      "wall": 2.4130616188049316,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 122,
+      "nll": 524.8736237520002,
+      "n": 255,
+      "ppl": 7.832861810628155,
+      "wall": 2.4159886837005615,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 123,
+      "nll": 369.62007491900005,
+      "n": 255,
+      "ppl": 4.260942968433432,
+      "wall": 2.419525623321533,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 124,
+      "nll": 431.90107777799994,
+      "n": 255,
+      "ppl": 5.439731574765543,
+      "wall": 2.4143776893615723,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 125,
+      "nll": 377.0510217610001,
+      "n": 255,
+      "ppl": 4.386937861665616,
+      "wall": 2.4203920364379883,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 126,
+      "nll": 406.28997433999973,
+      "n": 255,
+      "ppl": 4.919928594173894,
+      "wall": 2.42083477973938,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 127,
+      "nll": 405.1142632790004,
+      "n": 255,
+      "ppl": 4.897296829327213,
+      "wall": 2.4124515056610107,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 128,
+      "nll": 471.12016633200005,
+      "n": 255,
+      "ppl": 6.344130559052295,
+      "wall": 2.4159843921661377,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 129,
+      "nll": 343.63208715299976,
+      "n": 255,
+      "ppl": 3.848089580794367,
+      "wall": 2.4166486263275146,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 130,
+      "nll": 295.73465361199993,
+      "n": 255,
+      "ppl": 3.189115927445506,
+      "wall": 2.4241786003112793,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 131,
+      "nll": 347.186136428,
+      "n": 255,
+      "ppl": 3.9020976226318345,
+      "wall": 2.4129316806793213,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 132,
+      "nll": 383.8494605229998,
+      "n": 255,
+      "ppl": 4.505469044428922,
+      "wall": 2.4176559448242188,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 133,
+      "nll": 436.56191496299977,
+      "n": 255,
+      "ppl": 5.540072069772724,
+      "wall": 2.4015347957611084,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 134,
+      "nll": 506.4605383899999,
+      "n": 255,
+      "ppl": 7.287202725002992,
+      "wall": 2.4156346321105957,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 135,
+      "nll": 479.9085647770001,
+      "n": 255,
+      "ppl": 6.566588028668841,
+      "wall": 2.4164178371429443,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 136,
+      "nll": 555.2114585290002,
+      "n": 255,
+      "ppl": 8.82245201280033,
+      "wall": 2.4146194458007812,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 137,
+      "nll": 481.1368825770001,
+      "n": 255,
+      "ppl": 6.598295144491358,
+      "wall": 2.4139935970306396,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 138,
+      "nll": 472.70141798299994,
+      "n": 255,
+      "ppl": 6.383592654847862,
+      "wall": 2.415832281112671,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 139,
+      "nll": 371.7832500519997,
+      "n": 255,
+      "ppl": 4.297242464304126,
+      "wall": 2.417475938796997,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 140,
+      "nll": 536.3851149950005,
+      "n": 255,
+      "ppl": 8.19456425885229,
+      "wall": 2.4112894535064697,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 141,
+      "nll": 420.8930060129999,
+      "n": 255,
+      "ppl": 5.209900761536408,
+      "wall": 2.422882318496704,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 142,
+      "nll": 479.69011832499996,
+      "n": 255,
+      "ppl": 6.560965151727018,
+      "wall": 2.4253790378570557,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 143,
+      "nll": 382.525034036,
+      "n": 255,
+      "ppl": 4.482129071408413,
+      "wall": 2.4282450675964355,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 144,
+      "nll": 515.20930384,
+      "n": 255,
+      "ppl": 7.541556872804972,
+      "wall": 2.424323797225952,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 145,
+      "nll": 568.5348144089996,
+      "n": 255,
+      "ppl": 9.295666202347451,
+      "wall": 2.4225997924804688,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 146,
+      "nll": 520.2158251770003,
+      "n": 255,
+      "ppl": 7.6910864891863495,
+      "wall": 2.4280121326446533,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 147,
+      "nll": 309.8416346179999,
+      "n": 255,
+      "ppl": 3.370513928568533,
+      "wall": 2.4170658588409424,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 148,
+      "nll": 356.54282942599997,
+      "n": 255,
+      "ppl": 4.047936213067598,
+      "wall": 2.40679669380188,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 149,
+      "nll": 361.5145234200001,
+      "n": 255,
+      "ppl": 4.127632563393659,
+      "wall": 2.414019823074341,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 150,
+      "nll": 383.9153636189998,
+      "n": 255,
+      "ppl": 4.506633604159719,
+      "wall": 2.4128994941711426,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 151,
+      "nll": 299.7334956230003,
+      "n": 255,
+      "ppl": 3.2395209794700075,
+      "wall": 2.4192686080932617,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 152,
+      "nll": 427.9044343179999,
+      "n": 255,
+      "ppl": 5.355138703091326,
+      "wall": 2.418893814086914,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 153,
+      "nll": 453.7185731219998,
+      "n": 255,
+      "ppl": 5.925638956978591,
+      "wall": 2.4160141944885254,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 154,
+      "nll": 458.08743736900004,
+      "n": 255,
+      "ppl": 6.028036422801702,
+      "wall": 2.4132134914398193,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 155,
+      "nll": 364.11228442200024,
+      "n": 255,
+      "ppl": 4.169896900727174,
+      "wall": 2.4178502559661865,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 156,
+      "nll": 494.9709469310001,
+      "n": 255,
+      "ppl": 6.966148830462035,
+      "wall": 2.4177751541137695,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 157,
+      "nll": 375.2382317049995,
+      "n": 255,
+      "ppl": 4.355861795912193,
+      "wall": 2.420536756515503,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 158,
+      "nll": 330.45593341499995,
+      "n": 255,
+      "ppl": 3.654303891259338,
+      "wall": 2.4161481857299805,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 159,
+      "nll": 356.53895406200013,
+      "n": 255,
+      "ppl": 4.047874695000653,
+      "wall": 2.4135513305664062,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 160,
+      "nll": 350.27182022400007,
+      "n": 255,
+      "ppl": 3.949602659298458,
+      "wall": 2.4178695678710938,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 161,
+      "nll": 354.27343838799993,
+      "n": 255,
+      "ppl": 4.012071139095276,
+      "wall": 2.418381690979004,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 162,
+      "nll": 402.52993210599976,
+      "n": 255,
+      "ppl": 4.847915182993542,
+      "wall": 2.4172303676605225,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 163,
+      "nll": 431.92597103200023,
+      "n": 255,
+      "ppl": 5.440262630567621,
+      "wall": 2.417266607284546,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 164,
+      "nll": 398.3298928690002,
+      "n": 255,
+      "ppl": 4.768720410953472,
+      "wall": 2.418497085571289,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 165,
+      "nll": 396.37338137999984,
+      "n": 255,
+      "ppl": 4.732271960872345,
+      "wall": 2.419320583343506,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 166,
+      "nll": 478.0801319919998,
+      "n": 255,
+      "ppl": 6.519671863756993,
+      "wall": 2.4172441959381104,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 167,
+      "nll": 526.865489878,
+      "n": 255,
+      "ppl": 7.894285758116363,
+      "wall": 2.424105167388916,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 168,
+      "nll": 451.27473881700024,
+      "n": 255,
+      "ppl": 5.8691208822776,
+      "wall": 2.417686700820923,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 169,
+      "nll": 571.9451306430001,
+      "n": 255,
+      "ppl": 9.420819503719954,
+      "wall": 2.4180967807769775,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 170,
+      "nll": 480.9257803839999,
+      "n": 255,
+      "ppl": 6.592834994802105,
+      "wall": 2.422252655029297,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 171,
+      "nll": 543.4045495489999,
+      "n": 255,
+      "ppl": 8.423271007581132,
+      "wall": 2.423368453979492,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 172,
+      "nll": 557.6216787550002,
+      "n": 255,
+      "ppl": 8.906235784952642,
+      "wall": 2.4198129177093506,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 173,
+      "nll": 598.0923912659996,
+      "n": 255,
+      "ppl": 10.438076872861544,
+      "wall": 2.4188120365142822,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 174,
+      "nll": 651.7300960180005,
+      "n": 255,
+      "ppl": 12.881656183816398,
+      "wall": 2.421839714050293,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 175,
+      "nll": 617.6944172700001,
+      "n": 255,
+      "ppl": 11.272104531616424,
+      "wall": 2.4216468334198,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 176,
+      "nll": 575.2985443569999,
+      "n": 255,
+      "ppl": 9.545527526551243,
+      "wall": 2.4145686626434326,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 177,
+      "nll": 701.8879413129989,
+      "n": 255,
+      "ppl": 15.681814527424416,
+      "wall": 2.4234683513641357,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 178,
+      "nll": 602.49296011,
+      "n": 255,
+      "ppl": 10.619771404981336,
+      "wall": 2.423161506652832,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 179,
+      "nll": 715.9082128600006,
+      "n": 255,
+      "ppl": 16.568166734447697,
+      "wall": 2.4222395420074463,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 180,
+      "nll": 641.0118145339998,
+      "n": 255,
+      "ppl": 12.35142970180404,
+      "wall": 2.4190673828125,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 181,
+      "nll": 523.6649930840001,
+      "n": 255,
+      "ppl": 7.7958240191925805,
+      "wall": 2.418989658355713,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 182,
+      "nll": 539.7751285540002,
+      "n": 255,
+      "ppl": 8.304231548577437,
+      "wall": 2.414494037628174,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 183,
+      "nll": 520.9643543829998,
+      "n": 255,
+      "ppl": 7.713696139048131,
+      "wall": 2.414593458175659,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 184,
+      "nll": 612.11865424,
+      "n": 255,
+      "ppl": 11.028306776578233,
+      "wall": 2.414356231689453,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 185,
+      "nll": 492.93383536800013,
+      "n": 255,
+      "ppl": 6.91072024201729,
+      "wall": 2.418031930923462,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 186,
+      "nll": 570.8653576139999,
+      "n": 255,
+      "ppl": 9.38101228699637,
+      "wall": 2.418578624725342,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 187,
+      "nll": 526.326143545,
+      "n": 255,
+      "ppl": 7.877606328723624,
+      "wall": 2.414714813232422,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 188,
+      "nll": 510.10400269400003,
+      "n": 255,
+      "ppl": 7.3920703674631,
+      "wall": 2.4193482398986816,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 189,
+      "nll": 661.1834803250003,
+      "n": 255,
+      "ppl": 13.368168466446063,
+      "wall": 2.4203414916992188,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 190,
+      "nll": 488.7644340240002,
+      "n": 255,
+      "ppl": 6.798644612898927,
+      "wall": 2.416736602783203,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 191,
+      "nll": 489.334356361,
+      "n": 255,
+      "ppl": 6.8138565054879345,
+      "wall": 2.4153425693511963,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 192,
+      "nll": 627.8060484239999,
+      "n": 255,
+      "ppl": 11.728062844412822,
+      "wall": 2.4189293384552,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 193,
+      "nll": 661.1612962310005,
+      "n": 255,
+      "ppl": 13.367005533872042,
+      "wall": 2.4206414222717285,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 194,
+      "nll": 590.8500449650006,
+      "n": 255,
+      "ppl": 10.14579161058745,
+      "wall": 2.419875144958496,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 195,
+      "nll": 499.4851607700001,
+      "n": 255,
+      "ppl": 7.090567192971368,
+      "wall": 2.4209437370300293,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 196,
+      "nll": 622.5153480750002,
+      "n": 255,
+      "ppl": 11.487237759862536,
+      "wall": 2.4172701835632324,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 197,
+      "nll": 675.4831607030004,
+      "n": 255,
+      "ppl": 14.139235201034491,
+      "wall": 2.419032335281372,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 198,
+      "nll": 649.6935807079999,
+      "n": 255,
+      "ppl": 12.779188682487305,
+      "wall": 2.417290687561035,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 199,
+      "nll": 526.8683704140003,
+      "n": 255,
+      "ppl": 7.894374934205622,
+      "wall": 2.4186627864837646,
+      "tag": "D3-strata-wikitext2-test",
+      "ids": "strata-D3/prep/corpus-ids/wikitext2-test-ids.npy",
+      "rows": 511
+    }
+  ]
+}

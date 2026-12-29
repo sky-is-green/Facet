@@ -1,0 +1,43 @@
+=== D3 Strata raw/audited summary ===
+aime30-32k-xhigh.jsonl {'n': 30, 'raw_correct': 23, 'salvage': 0, 'base_corrected': 23, 'noncap_correct': 23, 'noncap_salvage': 0, 'caps_initial': 0, 'caps_attempted': 0, 'cap_solved': 0, 'cap_wrong': 0, 'cap_still': 0, 'effective_correct': 23, 'genuine_noncap_wrong': 7, 'raw_caps': 0}
+math500-100-32k-xhigh.jsonl {'n': 100, 'raw_correct': 86, 'salvage': 12, 'base_corrected': 86, 'noncap_correct': 86, 'noncap_salvage': 12, 'caps_initial': 0, 'caps_attempted': 0, 'cap_solved': 0, 'cap_wrong': 0, 'cap_still': 0, 'effective_correct': 98, 'genuine_noncap_wrong': 2, 'raw_caps': 0}
+gpqa-diamond-32k-xhigh.jsonl {'n': 198, 'raw_correct': 176, 'salvage': 0, 'base_corrected': 176, 'noncap_correct': 176, 'noncap_salvage': 0, 'caps_initial': 0, 'caps_attempted': 0, 'cap_solved': 0, 'cap_wrong': 0, 'cap_still': 0, 'effective_correct': 176, 'genuine_noncap_wrong': 22, 'raw_caps': 0}
+reasoning100-64k-xhigh.jsonl {'n': 100, 'raw_correct': 81, 'salvage': 5, 'base_corrected': 81, 'noncap_correct': 81, 'noncap_salvage': 5, 'caps_initial': 0, 'caps_attempted': 0, 'cap_solved': 0, 'cap_wrong': 0, 'cap_still': 0, 'effective_correct': 86, 'genuine_noncap_wrong': 14, 'raw_caps': 0}
+tools100 {'n': 100, 'strict_correct': 53, 'state_correct_diagnostic': 73}
+ifeval {'n': 541, 'raw_strict': 436, 'raw_loose': 455, 'caps_rerun': 18, 'cap_solved_strict': 12, 'cap_solved_loose': 12, 'cap_lost_strict': 0, 'cap_lost_loose': 0, 'cap_still': 0, 'effective_strict': 448, 'effective_loose': 467, 'strict_pct': 82.81, 'loose_pct': 86.32}
+vision150 {'n': 150, 'raw_correct': 137, 'caps_initial': 0, 'caps_rerun': 0, 'cap_solved': 0, 'cap_wrong': 0, 'cap_still': 0, 'effective_correct': 137, 'effective_wrong': 13, 'still_capped': 0}
+coding25 {'n': 25, 'raw_frozen_correct': 7, 'language_aware_diagnostic': 8, 'caps_initial': 0, 'caps_attempted': 0}
+
+=== paired ===
+aime30-32k-xhigh.jsonl: D3 vs quality [raw] {'d3_only': 4, 'ref_only': 2, 'n': 30, 'diff_pt': 6.67, 'p': 0.6875}
+aime30-32k-xhigh.jsonl: D3 vs quality [effective] {'d3_only': 3, 'ref_only': 3, 'n': 30, 'diff_pt': 0.0, 'p': 1.0}
+aime30-32k-xhigh.jsonl: D3 vs small [raw] {'d3_only': 5, 'ref_only': 2, 'n': 30, 'diff_pt': 10.0, 'p': 0.4531}
+aime30-32k-xhigh.jsonl: D3 vs small [effective] {'d3_only': 5, 'ref_only': 2, 'n': 30, 'diff_pt': 10.0, 'p': 0.4531}
+math500-100-32k-xhigh.jsonl: D3 vs quality [raw] {'d3_only': 0, 'ref_only': 1, 'n': 100, 'diff_pt': -1.0, 'p': 1.0}
+math500-100-32k-xhigh.jsonl: D3 vs quality [effective] {'d3_only': 0, 'ref_only': 2, 'n': 100, 'diff_pt': -2.0, 'p': 0.5}
+math500-100-32k-xhigh.jsonl: D3 vs small [raw] {'d3_only': 3, 'ref_only': 1, 'n': 100, 'diff_pt': 2.0, 'p': 0.625}
+math500-100-32k-xhigh.jsonl: D3 vs small [effective] {'d3_only': 3, 'ref_only': 1, 'n': 100, 'diff_pt': 2.0, 'p': 0.625}
+gpqa-diamond-32k-xhigh.jsonl: D3 vs quality [raw] {'d3_only': 28, 'ref_only': 4, 'n': 198, 'diff_pt': 12.12, 'p': 0.0}
+gpqa-diamond-32k-xhigh.jsonl: D3 vs quality [effective] {'d3_only': 19, 'ref_only': 4, 'n': 198, 'diff_pt': 7.58, 'p': 0.0026}
+gpqa-diamond-32k-xhigh.jsonl: D3 vs small [raw] {'d3_only': 29, 'ref_only': 5, 'n': 198, 'diff_pt': 12.12, 'p': 0.0}
+gpqa-diamond-32k-xhigh.jsonl: D3 vs small [effective] {'d3_only': 21, 'ref_only': 5, 'n': 198, 'diff_pt': 8.08, 'p': 0.0025}
+reasoning100-64k-xhigh.jsonl: D3 vs quality [raw] {'d3_only': 8, 'ref_only': 7, 'n': 100, 'diff_pt': 1.0, 'p': 1.0}
+reasoning100-64k-xhigh.jsonl: D3 vs quality [effective] {'d3_only': 6, 'ref_only': 8, 'n': 100, 'diff_pt': -2.0, 'p': 0.7905}
+reasoning100-64k-xhigh.jsonl: D3 vs small [raw] {'d3_only': 10, 'ref_only': 5, 'n': 100, 'diff_pt': 5.0, 'p': 0.3018}
+reasoning100-64k-xhigh.jsonl: D3 vs small [effective] {'d3_only': 6, 'ref_only': 8, 'n': 100, 'diff_pt': -2.0, 'p': 0.7905}
+tools100: D3 vs quality [raw] {'d3_only': 1, 'ref_only': 7, 'n': 100, 'diff_pt': -6.0, 'p': 0.0703}
+tools100: D3 vs quality [effective] {'d3_only': 1, 'ref_only': 7, 'n': 100, 'diff_pt': -6.0, 'p': 0.0703}
+tools100: D3 vs small [raw] {'d3_only': 0, 'ref_only': 9, 'n': 100, 'diff_pt': -9.0, 'p': 0.0039}
+tools100: D3 vs small [effective] {'d3_only': 0, 'ref_only': 9, 'n': 100, 'diff_pt': -9.0, 'p': 0.0039}
+vision150: D3 vs quality [raw] {'d3_only': 6, 'ref_only': 1, 'n': 150, 'diff_pt': 3.33, 'p': 0.125}
+vision150: D3 vs quality [effective] {'d3_only': 1, 'ref_only': 6, 'n': 150, 'diff_pt': -3.33, 'p': 0.125}
+vision150: D3 vs small [raw] {'d3_only': 7, 'ref_only': 1, 'n': 150, 'diff_pt': 4.0, 'p': 0.0703}
+vision150: D3 vs small [effective] {'d3_only': 1, 'ref_only': 7, 'n': 150, 'diff_pt': -4.0, 'p': 0.0703}
+ifeval: D3 vs quality [strict] {'d3_only': 40, 'ref_only': 38, 'n': 541, 'diff_pt': 0.37, 'p': 0.9099}
+ifeval: D3 vs quality [loose] {'d3_only': 33, 'ref_only': 31, 'n': 541, 'diff_pt': 0.37, 'p': 0.9007}
+ifeval: D3 vs small [strict] {'d3_only': 37, 'ref_only': 34, 'n': 541, 'diff_pt': 0.55, 'p': 0.8126}
+ifeval: D3 vs small [loose] {'d3_only': 35, 'ref_only': 28, 'n': 541, 'diff_pt': 1.29, 'p': 0.45}
+
+PPL: {'wikitext2-test': {'ppl': 7.3003356168200835, 'n': 51000, 'chunks': 200}, 'c4-val': {'ppl': 12.453902462493412, 'n': 12750, 'chunks': 50}, 'gsm8k-train': {'ppl': 1.58653961326241, 'n': 12750, 'chunks': 50}, 'code-eval': {'ppl': 1.6072419337259292, 'n': 12750, 'chunks': 50}}
+CHOICE: {'hs': {'task': 'hellaswag1000', 'n': 1000, 'correct': 822, 'accuracy': 0.822}, 'wg': {'task': 'winogrande1000', 'n': 1000, 'correct': 738, 'accuracy': 0.738}}
+wrote /home/penis/Desktop/work/facet-capability/strata-D3/results/summary-D3-strata.json

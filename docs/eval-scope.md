@@ -89,7 +89,7 @@ artifact.
 |---|---|---|---|
 | **RULER** | multi-needle, multi-hop, aggregation/counting; measures long-context quality where NIAH is saturated | at 16K and 32K on the 12 GB profile first; expand to 64K/128K/256K only when memory allows; report per-task | not installed; NIAH only currently |
 | **LongBench v2 / long summarization subset** | realistic long-document QA/summarization; checks retention/aggregation | fixed subset with answer/ROUGE grading; run finalists or a small slice | not installed |
-| **Vision150** | multimodal capability; current release small 131/150 F16, MMMU cap 1024 | full 150 per candidate + matched F16 control on same engine/config; raise MMMU cap or report capped separately | local; candidate Q8 full run in progress |
+| **Vision150** | multimodal capability; current D3 137/150 (Strata, 0 caps), small reference 143/150 cap-extended (Loom raw 131) | full 150 per candidate + matched F16 control on same engine/config; raise MMMU cap or report capped separately | local; D3 and small 150 done; Q8 full-set not run |
 | **harder vision (e.g. MMMU-Pro) optional** | DocVQA/ChartQA are near ceiling | only if Vision150 is flat for candidate comparisons | not scoped yet |
 
 ## 3. Funnel and budgets
@@ -171,7 +171,7 @@ a large KL/domain-NLL move without a compensating explanation.
 | stage | arms | benchmarks |
 |---|---|---|
 | **0. Distribution / smoke** | every experiment arm (cheap sweep questions) | KL/top-1 + domain NLL (cached logits), WikiText-2 test + C4 PPL, HS/WG smoke, termination/format smoke |
-| **1. Candidate gate** | every arm that could plausibly ship (small-MTP-Q4K, quality-MTP-Q4K, etc.) | Stage 0 + AIME/HMMT 30 at 32K `xhigh` (3 repeats) + IFEval 541 (1 seed) + tools100 + fixed 25-item coding subset + existing 25 MATH500-L5 items |
+| **1. Candidate gate** | every arm that could plausibly ship (small-MTP-Q4K etc.; D3 is now quality) | Stage 0 + AIME/HMMT 30 at 32K `xhigh` (3 repeats) + IFEval 541 (1 seed) + tools100 + fixed 25-item coding subset + existing 25 MATH500-L5 items |
 | **2. Finalist confirm** | release small/quality, promoted candidate, top competitor arms | Stage 0 + 100-item reasoning at 64K `xhigh` + MATH-500 (500, 32K or 64K) + GPQA-Diamond 198 x3 + IFEval 3 seeds + coding100 + HumanEval/MBPP + tools100 + Vision150 candidate + F16 control + RULER 16K/32K + uncapped demo on fixed subset |
 | **3. Release/claim extras** | finalist + BF16/FP8 references if claiming external parity | LiveCodeBench v6 n=3, LongBench v2 subset, RULER 64K+ if hardware allows, Terminal-Bench 2.1 / DeepSWE 1.1 optional agentic |
 
@@ -185,9 +185,10 @@ a large KL/domain-NLL move without a compensating explanation.
 ### 5.4 Arm order (all arms eventually)
 
 1. **References / teacher logits:** BF16 full source, FP8 source; release small
-   and release quality on the same protocols (if BF16 generation is too large
-   locally, generate the reference table/logits on the larger-GPU run).
-2. **Candidates:** small-MTP-Q4K, quality-MTP-Q4K.
+   and release quality = D3 on the same protocols (BF16 generation can be too
+   large locally; stream teacher logits/activations on the larger-GPU run).
+2. **Candidates:** small-MTP-Q4K; D3 is promoted to quality (previous quality
+   and quality-MTP-Q4K are superseded).
 3. **External codebooks:** Unsloth UD-IQ2_XXS and UD-IQ2_S, ISTA
    GSQ-RCO IQ2_S and IQ3_XXS, Huawei MACaQ-R 2.75-bit.
 4. **Matched controls:** scalar top-12 on Unsloth/ISTA files, BF16 table on

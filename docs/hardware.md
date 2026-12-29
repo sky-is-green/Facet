@@ -18,9 +18,14 @@ unless noted.
   The previous Loom backup 12 GB profile (`MOE_EXPERT_CACHE_MIB=6144`, 16K f16
   KV, MTP n=2) peaked at 11.1 GB VRAM / 11.6 GB MEM_USAGE, host VmHWM
   ~14.5-14.9 GiB. Details in [`runtime.md`](runtime.md).
-- **Smaller candidates:** small-MTP-Q4K peak 11.2/11.7 GB at cache 6912;
-  quality-MTP-Q4K peak 11.0/11.5 GB at cache 6656. Host VmHWM 14.5-16.7 GiB
-  depending on package/cache.
+- **Smaller candidates:** small-MTP-Q4K peak 11.2/11.7 GB at cache 6912
+  (unpromoted candidate). The old quality-MTP-Q4K candidate is superseded by
+  D3 quality. Host VmHWM 14.5-16.7 GiB depending on package/cache.
+- **D3 quality on the 20 GB card (Strata, 2026-12-29):** all 10,240 experts
+  resident (11.33 GiB expert cache); 3506 MiB VRAM free at 64K int8 KV and
+  3092 MiB at 96K int8 KV with MTP `--spec 8`. Full strong-gate runs used
+  32K/64K/96K server contexts and ~200 tok/s decode on AIME. D3's 12 GB cache
+  profile is not yet measured.
 - **Large-context single-card envelope (Strata, 2026-12-28):** `--kv-grow`
   keeps K/V in VRAM and remaps expert-cache slots as context grows; measured
   ~16.5 GiB VRAM at 16K-1M: int8 KV 2,698 -> 2,437 tok/s prefill at 16K ->

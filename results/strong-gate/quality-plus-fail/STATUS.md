@@ -1,5 +1,12 @@
 # Quality-plus failure-only pilot — stopped 2026-12-26
 
+> **Archived (2026-12-29):** this evidence covers the **previous quality**
+> body (`quality-IQ2_S-IQ3_XXS.gguf`), superseded by D3. Current D3 strong-gate
+> evidence is in [`../../strong-gate-d3/`](../../strong-gate-d3/), with protocol
+> and results in [`../../../docs/strong-gate.md`](../../../docs/strong-gate.md)
+> and the archived comparison in
+> [`../../../docs/strong-gate-previous-quality.md`](../../../docs/strong-gate-previous-quality.md).
+
 Stopped at user request to switch to the overthinking logit-bias line; partial
 results are preserved and are **not** a complete failure-set score.
 

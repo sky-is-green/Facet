@@ -1,5 +1,10 @@
 # Quality-plus precision-headroom ablation (partial; weights scrapped)
 
+> **Historical (2026-12-29 update):** this experiment used the **previous
+> quality** body (superseded by D3 on 2026-12-29; see
+> [`strong-gate.md`](strong-gate.md)). The numbers below are archived against
+> that previous-quality baseline.
+
 Date: 2026-12-25/26. This was a diagnostic ablation on the released quality
 body, not a candidate release. Its GGUF weights have been **scrapped**; the
 scripts, recipe, verification, raw completed outputs and findings are retained

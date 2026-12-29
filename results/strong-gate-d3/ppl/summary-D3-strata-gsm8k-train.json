@@ -1,0 +1,512 @@
+{
+  "tag": "D3-strata-gsm8k-train",
+  "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+  "chunks_done": 50,
+  "ctx": 512,
+  "first": 256,
+  "ppl": 1.58653961326241,
+  "nll": 5884.830083849,
+  "n": 12750,
+  "per_chunk": [
+    {
+      "chunk": 0,
+      "nll": 31.146081264,
+      "n": 255,
+      "ppl": 1.1299139678196042,
+      "wall": 2.4160525798797607,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 1,
+      "nll": 59.171274011,
+      "n": 255,
+      "ppl": 1.261175486444011,
+      "wall": 2.414696455001831,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 2,
+      "nll": 68.811342458,
+      "n": 255,
+      "ppl": 1.3097658775273662,
+      "wall": 2.4234421253204346,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 3,
+      "nll": 66.59698234200002,
+      "n": 255,
+      "ppl": 1.2984414188637128,
+      "wall": 2.4247779846191406,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 4,
+      "nll": 75.98480838899998,
+      "n": 255,
+      "ppl": 1.3471343609432342,
+      "wall": 2.4267477989196777,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 5,
+      "nll": 114.25956494600003,
+      "n": 255,
+      "ppl": 1.5652987890317807,
+      "wall": 2.4177427291870117,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 6,
+      "nll": 79.37719824300004,
+      "n": 255,
+      "ppl": 1.3651756891639306,
+      "wall": 2.4124746322631836,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 7,
+      "nll": 84.54531364799998,
+      "n": 255,
+      "ppl": 1.3931261485512398,
+      "wall": 2.419462203979492,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 8,
+      "nll": 90.895737935,
+      "n": 255,
+      "ppl": 1.428255649643245,
+      "wall": 2.415614366531372,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 9,
+      "nll": 125.48930910700005,
+      "n": 255,
+      "ppl": 1.6357721202443611,
+      "wall": 2.4147377014160156,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 10,
+      "nll": 155.47703870200007,
+      "n": 255,
+      "ppl": 1.8399048848394859,
+      "wall": 2.415609121322632,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 11,
+      "nll": 108.20084420699995,
+      "n": 255,
+      "ppl": 1.5285461212835958,
+      "wall": 2.4148600101470947,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 12,
+      "nll": 83.29077102600003,
+      "n": 255,
+      "ppl": 1.3862891134975666,
+      "wall": 2.4178435802459717,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 13,
+      "nll": 106.25257167100006,
+      "n": 255,
+      "ppl": 1.5169120943457506,
+      "wall": 2.409611701965332,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 14,
+      "nll": 80.21295397600001,
+      "n": 255,
+      "ppl": 1.3696573565182855,
+      "wall": 2.4142005443573,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 15,
+      "nll": 142.621036325,
+      "n": 255,
+      "ppl": 1.7494442772848575,
+      "wall": 2.4182279109954834,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 16,
+      "nll": 65.01552839599995,
+      "n": 255,
+      "ppl": 1.2904136894436546,
+      "wall": 2.4111034870147705,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 17,
+      "nll": 86.32947936500001,
+      "n": 255,
+      "ppl": 1.4029076530639562,
+      "wall": 2.4159629344940186,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 18,
+      "nll": 85.87233521099996,
+      "n": 255,
+      "ppl": 1.4003948824310566,
+      "wall": 2.420283794403076,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 19,
+      "nll": 183.48137035999991,
+      "n": 255,
+      "ppl": 2.0534776812684545,
+      "wall": 2.4216713905334473,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 20,
+      "nll": 68.51409119899998,
+      "n": 255,
+      "ppl": 1.308239984487303,
+      "wall": 2.418121099472046,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 21,
+      "nll": 84.66102189400007,
+      "n": 255,
+      "ppl": 1.3937584338871336,
+      "wall": 2.4285202026367188,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 22,
+      "nll": 124.28958875400008,
+      "n": 255,
+      "ppl": 1.6280942385243309,
+      "wall": 2.420063018798828,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 23,
+      "nll": 53.277577198000024,
+      "n": 255,
+      "ppl": 1.2323607949551734,
+      "wall": 2.4246556758880615,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 24,
+      "nll": 102.95098546499996,
+      "n": 255,
+      "ppl": 1.4973986283077445,
+      "wall": 2.415269374847412,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 25,
+      "nll": 109.76274781399998,
+      "n": 255,
+      "ppl": 1.5379373696192227,
+      "wall": 2.415795087814331,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 26,
+      "nll": 193.0101721649999,
+      "n": 255,
+      "ppl": 2.131663446953891,
+      "wall": 2.413262128829956,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 27,
+      "nll": 127.282089208,
+      "n": 255,
+      "ppl": 1.6473129542595173,
+      "wall": 2.4162163734436035,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 28,
+      "nll": 116.74646637199999,
+      "n": 255,
+      "ppl": 1.5806391331395937,
+      "wall": 2.423502206802368,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 29,
+      "nll": 87.44077539400001,
+      "n": 255,
+      "ppl": 1.4090348994298376,
+      "wall": 2.4188995361328125,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 30,
+      "nll": 88.304845645,
+      "n": 255,
+      "ppl": 1.4138175278052993,
+      "wall": 2.4177372455596924,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 31,
+      "nll": 83.519507318,
+      "n": 255,
+      "ppl": 1.3875331797396833,
+      "wall": 2.417027711868286,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 32,
+      "nll": 135.58877196200004,
+      "n": 255,
+      "ppl": 1.7018581343574863,
+      "wall": 2.4167871475219727,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 33,
+      "nll": 139.25589992599993,
+      "n": 255,
+      "ppl": 1.726509203114382,
+      "wall": 2.4142096042633057,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 34,
+      "nll": 164.9910181699999,
+      "n": 255,
+      "ppl": 1.909847890998691,
+      "wall": 2.4158051013946533,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 35,
+      "nll": 177.55828513499986,
+      "n": 255,
+      "ppl": 2.0063296349258515,
+      "wall": 2.4163436889648438,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 36,
+      "nll": 208.85644847400008,
+      "n": 255,
+      "ppl": 2.268332309274409,
+      "wall": 2.4200942516326904,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 37,
+      "nll": 87.69366642499999,
+      "n": 255,
+      "ppl": 1.4104329740944797,
+      "wall": 2.420311689376831,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 38,
+      "nll": 220.25722116399976,
+      "n": 255,
+      "ppl": 2.3720482169661445,
+      "wall": 2.415943145751953,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 39,
+      "nll": 147.08184438800004,
+      "n": 255,
+      "ppl": 1.780317192780026,
+      "wall": 2.4314239025115967,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 40,
+      "nll": 97.576200778,
+      "n": 255,
+      "ppl": 1.4661673744065713,
+      "wall": 2.4156391620635986,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 41,
+      "nll": 152.32732899700002,
+      "n": 255,
+      "ppl": 1.8173185209128044,
+      "wall": 2.420867919921875,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 42,
+      "nll": 130.795242317,
+      "n": 255,
+      "ppl": 1.6701651585770936,
+      "wall": 2.4188239574432373,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 43,
+      "nll": 126.54577540000001,
+      "n": 255,
+      "ppl": 1.6425631904382147,
+      "wall": 2.4216034412384033,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 44,
+      "nll": 128.05619604500004,
+      "n": 255,
+      "ppl": 1.6523213218892905,
+      "wall": 2.420886278152466,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 45,
+      "nll": 169.42011544800008,
+      "n": 255,
+      "ppl": 1.9433098150724049,
+      "wall": 2.416759729385376,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 46,
+      "nll": 224.26258296100002,
+      "n": 255,
+      "ppl": 2.4096008458361164,
+      "wall": 2.4182751178741455,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 47,
+      "nll": 195.931039785,
+      "n": 255,
+      "ppl": 2.156220711784379,
+      "wall": 2.4164299964904785,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 48,
+      "nll": 128.117931664,
+      "n": 255,
+      "ppl": 1.6527213980797648,
+      "wall": 2.413381814956665,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 49,
+      "nll": 117.72310480199997,
+      "n": 255,
+      "ppl": 1.5867045169601088,
+      "wall": 2.4161946773529053,
+      "tag": "D3-strata-gsm8k-train",
+      "ids": "strata-D3/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    }
+  ]
+}

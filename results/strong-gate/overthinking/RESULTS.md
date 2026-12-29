@@ -1,5 +1,12 @@
 # Overthinking logit-bias experiments on released quality (2026-12-26)
 
+> **Archived (2026-12-29):** this evidence covers the **previous quality**
+> body (`quality-IQ2_S-IQ3_XXS.gguf`), superseded by D3. Current D3 strong-gate
+> evidence is in [`../../strong-gate-d3/`](../../strong-gate-d3/), with protocol
+> and results in [`../../../docs/strong-gate.md`](../../../docs/strong-gate.md)
+> and the archived comparison in
+> [`../../../docs/strong-gate-previous-quality.md`](../../../docs/strong-gate-previous-quality.md).
+
 Protocol: quality body 15.00GB + Q4_G128 table, Loom, xhigh thinking, temp 1.0,
 top-p .95, top-k 20 unless noted. Bias: -lambda on 49/50 paper overthinking
 markers that tokenize as single Qwen4 tokens with leading space (`_recheck`

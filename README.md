@@ -22,26 +22,41 @@ the body alone.**
 
 ### Released files (HF `SkyIsNotGreen/Facet-Qwen4-35B-A4B`)
 
-| point | body | + table (10.56 GB) | PPL 200x512 | HS1000 | AIME-30 | MTP n=2 | mmproj |
+| point | body | + table (10.56 GB) | PPL test 200x512 | HS1000 | AIME-30 | GPQA-198 | mmproj |
 |---|---:|---:|---:|---:|---:|---:|---|
-| **small** (IQ2_XS / IQ2_S, Q6_K) | 12.85 GB | 23.41 GB | 8.6939 release / 8.6627 campaign | 80.7% / 80.3% | 20/30 release; 15/30 strict campaign, 19/30 with 32K ext. | 0.628 | F16 0.90 GB |
-| **quality** (IQ2_S / IQ3_XXS, Q6_K) | 15.00 GB | 25.56 GB | **8.4371** | **81.3%** | 19/30 | **0.652** | F16 0.90 GB |
+| **small** (IQ2_XS / IQ2_S, Q6_K) | 12.85 GB | 23.41 GB | 7.6044 | 80.3% | 20/30 | 160/198 | F16 0.90 GB |
+| **quality = D3** (IQ2_S / IQ3_S / IQ3_XXS, Q6_K, Q4_K MTP) | 15.00 GB | 25.56 GB | **7.3003** | **82.2%** | **23/30** | **176/198** | F16 0.90 GB |
 
-Campaign small also measured WinoGrande 74.3%. Vision150 small top-12 with
-F16 mmproj is **131/150** (DocVQA 50/50, ChartQA 48/50, MMMU 33/50; 15 MMMU
-items capped at 1024 tokens). The release files on HF remain unchanged.
+**Quality is now D3** (`Facet-Qwen4-35B-A4B-quality-IQ2_S-IQ3_S-IQ3_XXS.gguf`,
+2026-12-29): IQ2_S gate/up on layers 0-19, IQ3_S gate/up on layers 20-39,
+IQ3_XXS down, Q6_K shared/dense, Q8_0 hyper-connections and a Q4_K MTP head.
+It replaces the previous quality checkpoint at the same 15.00 GB body / 26.46
+GB package (4.73 MB smaller), with the same PLE table and F16 projector.
+D3 was evaluated on Strata (`q4_facet`, stock single-pass, top-12); the small
+values are the frozen Loom strong-gate reference. D3 also measured WinoGrande
+73.8%, IFEval 82.81%/86.32% strict/loose (cap-extended), MATH-500-100 98/100,
+reasoning100 86/100, Vision150 137/150 (Strata, zero caps), coding25 8/25
+language-aware diagnostic and tools100 73/100 state-correct; small's
+cap-extended Vision150 is 143/150 and coding/tools diagnostics are 9/25 and
+75/100. Full protocol, caveats, and raw evidence are in
+[`docs/strong-gate.md`](docs/strong-gate.md) and `results/strong-gate-d3/`.
+The previous-quality 2026-12 measurements and ablations are retained as
+historical records (see `docs/strong-gate-previous-quality.md`,
+`docs/quality-plus.md`).
 
 ### 12 GB shrink candidates (evaluated; not yet promoted)
 
 | candidate | body | body + Q8 mmproj | + table total | core change | status |
 |---|---:|---:|---:|---|---|
-| **small-MTP-Q4K** | 12.427 GB | 13.041 GB | **23.601 GB** | Q4_K MTP, Q8 mmproj; core unchanged | -0.712 GB vs release small |
-| **quality-MTP-Q4K** | 13.769 GB | 14.383 GB | **24.943 GB** | Q4_K MTP, Q8 mmproj; core unchanged | -1.517 GB; quality now fits 12 GB at cache 6656 |
+| **small-MTP-Q4K** | 12.427 GB | 13.041 GB | **23.601 GB** | Q4_K MTP, Q8 mmproj; core unchanged | -0.712 GB vs small; not promoted |
 
-All candidates keep the released Q4_G128 table. Sizes and runtime peaks are
-in [`docs/selection.md`](docs/selection.md) §6 and
+The old `quality-MTP-Q4K` candidate is superseded by D3 quality, which already
+uses a Q4_K MTP head and the new expert allocation. All candidates keep the
+released Q4_G128 table; D3 uses the F16 projector, so its package total is
+26.46 GB. Sizes and runtime peaks are in
+[`docs/selection.md`](docs/selection.md) §6 and
 [`docs/runtime.md`](docs/runtime.md). Released package totals: 24.31 GB
-(small) / 26.46 GB (quality) including the F16 projector.
+(small) / 26.46 GB (quality = D3) including the F16 projector.
 
 Full findings, paired comparisons against similar quants, and rejected
 alternatives are in [`docs/selection.md`](docs/selection.md) and the community
@@ -58,15 +73,15 @@ post (`FACET-COMMUNITY-NOTES.md` in the program archive).
 | [`docs/metrics.md`](docs/metrics.md) | what HS/WG/PPL/AIME actually resolve, empirical power/noise, missing measurements and the evaluation ladder |
 | [`docs/eval-scope.md`](docs/eval-scope.md) | scoped benchmark portfolio, funnel/budgets, local-vs-fetch assets, and decisions to lock before running |
 | [`docs/codebooks.md`](docs/codebooks.md) | Facet vs ISTA GSQ-RCO vs Huawei MACaQ-R codebooks: methods, calibration, evaluations, what to borrow |
-| [`docs/strong-gate.md`](docs/strong-gate.md) | cap-extended, harness-audited stronger gate for small and quality; failure audit and paired statistics |
+| [`docs/strong-gate.md`](docs/strong-gate.md) | current cap-extended, harness-audited strong gate for small and quality (D3); protocol, audit and paired statistics |
 | [`docs/overthinking.md`](docs/overthinking.md) | exploratory marker logit-bias results (not default) |
 | [`docs/calibration-allocation.md`](docs/calibration-allocation.md) | mixed imatrix, proxy bake-off and group-energy short-test findings |
-| [`docs/quality-plus.md`](docs/quality-plus.md) | partial precision-headroom ablation (weights scrubbed; results kept) |
+| [`docs/quality-plus.md`](docs/quality-plus.md) | previous-quality partial precision-headroom ablation (archived; weights scrubbed) |
 | [`docs/runtime.md`](docs/runtime.md) | 12 GB / 32 GB serving profiles, cache sweep, context, MTP, vision, warm start |
 | [`docs/benchmark-2026-12.md`](docs/benchmark-2026-12.md) | full 2026-12 Tier A / context / NIAH / serving campaign report |
 | [`docs/engine.md`](docs/engine.md) | Strata default runtime (setup/build in the fork) and Loom backup fork, change set, build |
 | [`docs/hardware.md`](docs/hardware.md) | measured hardware envelope |
-| [`recipes/`](recipes) | tensor-type maps for small and quality |
+| [`recipes/`](recipes) | tensor-type maps for small and D3 quality |
 | [`eval/`](eval) | frozen reasoning/coding/tools/vision sets and graders |
 | [`results/`](results) | raw AIME/vision JSONL, PPL/HS logs, MTP benches, 2026-12 cells, summary tables |
 | [`scripts/`](scripts) | GGUF helpers, `qwen4-hard-eval.py`, `vision150_eval.py`, `spec_bench.sh` |
@@ -97,11 +112,12 @@ prepare only. Setup notes and measurements are in
 [`Strata docs/FACET.md`](https://github.com/sky-is-green/Strata/blob/strata-facet/docs/FACET.md).
 
 Strata is the recommended engine: on one RX 7900 XT, the frozen 32K AIME-30
-screen scored 21/30 with 0 caps for both stock and loop T=2, in 29.7 / 47.3
-min, against 20/30 with 4 caps in 109.9 min for Loom small. Long decode was
-176-192 tok/s stock and 110-111 tok/s with loop T=2. Vision uses the released
-F16 mmproj through the CPU `strata-vision` reader (red-square smoke test
-answered `red`); full Vision150 remains the Loom backup measurement. With
+screen scored 21/30 with 0 caps for small stock (29.7 min) and **23/30 with 0
+caps for D3 quality** (27.3 min), against 20/30 with 4 caps in 109.9 min for
+Loom small. Small also ran loop T=2 at 21/30 in 47.3 min. D3 quality completed
+the full strong gate on Strata (including Vision150 137/150 through the CPU
+`strata-vision` reader); the small Vision150 reference remains Loom. Long
+decode was 176-192 tok/s stock and 110-111 tok/s with loop T=2. With
 `--kv-grow` and no host K/V streaming, single-card context scaling reached an
 891,312-token prompt at 1M (`--kv q4_0`) with 1,635 tok/s prefill and 39.0
 tok/s decode in ~16.5 GiB VRAM; int8 KV held 2.4-2.9k tok/s prefill through
@@ -158,10 +174,10 @@ for top-k A/B). Build and runtime notes are in
 - `docs/codebooks.md` - comparison with ISTA GSQ-RCO and Huawei MACaQ-R.
 - `docs/runtime.md` - Loom backup 12 GB serving profiles and runtime evidence;
   Strata setup lives in the fork's `docs/FACET.md`.
-- `docs/strong-gate.md` - 2026-12-24..26 cap-extended capability gate and audit.
+- `docs/strong-gate.md` - current D3 quality + small cap-extended capability gate and audit (previous quality archived at `docs/strong-gate-previous-quality.md`).
 - `docs/overthinking.md` - marker logit-bias exploratory results.
 - `docs/calibration-allocation.md` - calibration/proxy/allocation findings.
-- `docs/quality-plus.md` - partial precision-headroom ablation (weights scrubbed).
+- `docs/quality-plus.md` - previous-quality partial precision-headroom ablation (archived; weights scrubbed).
 - `docs/benchmark-2026-12.md` - 2026-12 campaign report.
 - `docs/research/` - quantization allocation literature memo.
 - `docs/engine.md` - Strata default runtime setup and Loom backup fork, change set, build.
@@ -170,8 +186,10 @@ for top-k A/B). Build and runtime notes are in
 - `eval/` - frozen reasoning/coding/tools/vision sets and graders.
 - `scripts/` - export/splice/quantize/eval helpers; `scripts/strong-gate/` and
   `scripts/calibration-allocation/` hold the campaign runners.
-- `results/` - raw evidence and summary tables; `results/strong-gate/` and
-  `results/calibration-allocation/` hold the 2026-12-24..26 evidence.
+- `results/` - raw evidence and summary tables; `results/strong-gate-d3/`
+  holds the current D3 quality Strata strong-gate evidence,
+  `results/strong-gate/` the archived previous-quality strong gate, and
+  `results/calibration-allocation/` the calibration evidence.
 
 ## Status and links
 

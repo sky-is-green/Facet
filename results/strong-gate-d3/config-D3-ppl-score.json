@@ -1,0 +1,40 @@
+{
+  "exe": "/home/penis/Desktop/strata-builds/q4facet-opt-hip/strata",
+  "args": [
+    "--pack",
+    "/home/penis/Desktop/work/facet-capability/strata-D3/prep/pack",
+    "--native",
+    "/home/penis/Desktop/work/facet-capability/strata-D3/prep/D3-trunk40.gguf",
+    "--native-dense-gguf",
+    "/home/penis/Desktop/work/facet-capability/strata-D3/prep/D3-trunk40.gguf",
+    "--ple-gguf",
+    "/home/penis/Desktop/work/facet-finish/models/Facet/Facet-Qwen4-35B-A4B-table-PLE.gguf",
+    "--expert-profile",
+    "/home/penis/Desktop/work/facet-capability/strata-D3/prep/expert-profile.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "512",
+    "--max-context",
+    "1024",
+    "--short-read",
+    "576",
+    "--prompt-cache",
+    "0",
+    "--kv",
+    "fp16",
+    "--spec",
+    "2",
+    "--vram-reserve-mib",
+    "512",
+    "--mmap-experts",
+    "--ple-io",
+    "direct"
+  ],
+  "cwd": "/home/penis/Desktop/work/facet-capability/strata-D3",
+  "tokenizer": "/home/penis/Desktop/work/facet-capability/strata-D3/prep/pack/tokenizer",
+  "env": {
+    "STRATA_RDNA23": "1",
+    "STRATA_RDNA23_EXACT": "1"
+  }
+}
