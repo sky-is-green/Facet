@@ -1,0 +1,512 @@
+{
+  "tag": "small-d1-strata-c4-val",
+  "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+  "chunks_done": 50,
+  "ctx": 512,
+  "first": 256,
+  "ppl": 12.905583320281298,
+  "nll": 32610.165424010003,
+  "n": 12750,
+  "per_chunk": [
+    {
+      "chunk": 0,
+      "nll": 668.0118003479997,
+      "n": 255,
+      "ppl": 13.730973480962886,
+      "wall": 2.3834409713745117,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 1,
+      "nll": 732.2364408870005,
+      "n": 255,
+      "ppl": 17.663766560550712,
+      "wall": 2.383263111114502,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 2,
+      "nll": 531.409299413,
+      "n": 255,
+      "ppl": 8.036213679767751,
+      "wall": 2.369511842727661,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 3,
+      "nll": 815.0957007100004,
+      "n": 255,
+      "ppl": 24.445685257806808,
+      "wall": 2.3789145946502686,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 4,
+      "nll": 846.9646928899999,
+      "n": 255,
+      "ppl": 27.69993781364696,
+      "wall": 2.406511068344116,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 5,
+      "nll": 783.1062649949997,
+      "n": 255,
+      "ppl": 21.56356232371353,
+      "wall": 2.380408525466919,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 6,
+      "nll": 671.1052538760003,
+      "n": 255,
+      "ppl": 13.898560996107841,
+      "wall": 2.385793924331665,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 7,
+      "nll": 603.2453672649996,
+      "n": 255,
+      "ppl": 10.651152549619635,
+      "wall": 2.407487630844116,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 8,
+      "nll": 613.0425300979997,
+      "n": 255,
+      "ppl": 11.068335270302038,
+      "wall": 2.419114589691162,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 9,
+      "nll": 718.6401390289997,
+      "n": 255,
+      "ppl": 16.746622960457515,
+      "wall": 2.3866121768951416,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 10,
+      "nll": 689.2176846250001,
+      "n": 255,
+      "ppl": 14.921668965973238,
+      "wall": 2.3587868213653564,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 11,
+      "nll": 877.170003924,
+      "n": 255,
+      "ppl": 31.18328981008134,
+      "wall": 2.3828275203704834,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 12,
+      "nll": 724.1252764520004,
+      "n": 255,
+      "ppl": 17.110750778878234,
+      "wall": 2.3687171936035156,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 13,
+      "nll": 652.3692344169998,
+      "n": 255,
+      "ppl": 12.913983586311854,
+      "wall": 2.3865272998809814,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 14,
+      "nll": 737.314397087,
+      "n": 255,
+      "ppl": 18.01904056873648,
+      "wall": 2.3795478343963623,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 15,
+      "nll": 702.4742426069995,
+      "n": 255,
+      "ppl": 15.717911963037187,
+      "wall": 2.3808891773223877,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 16,
+      "nll": 598.4706099220006,
+      "n": 255,
+      "ppl": 10.453570224308931,
+      "wall": 2.413931369781494,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 17,
+      "nll": 591.5801955800002,
+      "n": 255,
+      "ppl": 10.174884049201385,
+      "wall": 2.41406512260437,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 18,
+      "nll": 635.9701509269995,
+      "n": 255,
+      "ppl": 12.10962501124656,
+      "wall": 2.405906915664673,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 19,
+      "nll": 674.3807389460001,
+      "n": 255,
+      "ppl": 14.078240082936293,
+      "wall": 2.413264751434326,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 20,
+      "nll": 543.3576807310004,
+      "n": 255,
+      "ppl": 8.421722958651365,
+      "wall": 2.4111883640289307,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 21,
+      "nll": 229.00833907999996,
+      "n": 255,
+      "ppl": 2.454865363425597,
+      "wall": 2.407212734222412,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 22,
+      "nll": 549.8935484489999,
+      "n": 255,
+      "ppl": 8.64036898097366,
+      "wall": 2.413407802581787,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 23,
+      "nll": 693.4687701569999,
+      "n": 255,
+      "ppl": 15.172512053597627,
+      "wall": 2.409374713897705,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 24,
+      "nll": 679.4065541849997,
+      "n": 255,
+      "ppl": 14.3584616174389,
+      "wall": 2.416377544403076,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 25,
+      "nll": 591.895437657,
+      "n": 255,
+      "ppl": 10.187470461183615,
+      "wall": 2.414289712905884,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 26,
+      "nll": 573.227722614,
+      "n": 255,
+      "ppl": 9.468323448845917,
+      "wall": 2.4125301837921143,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 27,
+      "nll": 517.2944117580001,
+      "n": 255,
+      "ppl": 7.6034761912548,
+      "wall": 2.4178078174591064,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 28,
+      "nll": 169.960577093,
+      "n": 255,
+      "ppl": 1.947432945357521,
+      "wall": 2.396205186843872,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 29,
+      "nll": 439.46485760599984,
+      "n": 255,
+      "ppl": 5.6035010979776665,
+      "wall": 2.3943569660186768,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 30,
+      "nll": 502.5030396070003,
+      "n": 255,
+      "ppl": 7.174981299648844,
+      "wall": 2.387471914291382,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 31,
+      "nll": 528.0882751219998,
+      "n": 255,
+      "ppl": 7.932231630358845,
+      "wall": 2.395758867263794,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 32,
+      "nll": 922.875609218,
+      "n": 255,
+      "ppl": 37.30472656376597,
+      "wall": 2.3924148082733154,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 33,
+      "nll": 774.5601402099998,
+      "n": 255,
+      "ppl": 20.852852426658607,
+      "wall": 2.3860559463500977,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 34,
+      "nll": 611.2761118089996,
+      "n": 255,
+      "ppl": 10.99192841263908,
+      "wall": 2.3903541564941406,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 35,
+      "nll": 741.8645851819992,
+      "n": 255,
+      "ppl": 18.34345587937292,
+      "wall": 2.384868621826172,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 36,
+      "nll": 744.8644519710001,
+      "n": 255,
+      "ppl": 18.560525982910033,
+      "wall": 2.3865911960601807,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 37,
+      "nll": 725.604129739,
+      "n": 255,
+      "ppl": 17.210271591602098,
+      "wall": 2.380544424057007,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 38,
+      "nll": 670.2773850640002,
+      "n": 255,
+      "ppl": 13.853511867847892,
+      "wall": 2.378741502761841,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 39,
+      "nll": 829.5699263039993,
+      "n": 255,
+      "ppl": 25.873399569098012,
+      "wall": 2.384955644607544,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 40,
+      "nll": 618.0196157260001,
+      "n": 255,
+      "ppl": 11.286488882113336,
+      "wall": 2.3835465908050537,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 41,
+      "nll": 650.0858122329998,
+      "n": 255,
+      "ppl": 12.798860280866501,
+      "wall": 2.4024975299835205,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 42,
+      "nll": 591.5633707210002,
+      "n": 255,
+      "ppl": 10.174212734134649,
+      "wall": 2.4078433513641357,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 43,
+      "nll": 474.3562337110003,
+      "n": 255,
+      "ppl": 6.425153518057145,
+      "wall": 2.4093730449676514,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 44,
+      "nll": 596.500414392,
+      "n": 255,
+      "ppl": 10.373114465560935,
+      "wall": 2.4083251953125,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 45,
+      "nll": 795.7219557609999,
+      "n": 255,
+      "ppl": 22.657213043208305,
+      "wall": 2.4166109561920166,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 46,
+      "nll": 758.9581442269999,
+      "n": 255,
+      "ppl": 19.615232797840832,
+      "wall": 2.417781352996826,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 47,
+      "nll": 681.9679234620007,
+      "n": 255,
+      "ppl": 14.503413181828764,
+      "wall": 2.414911985397339,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 48,
+      "nll": 946.5051928629999,
+      "n": 255,
+      "ppl": 40.92679856205573,
+      "wall": 2.4113433361053467,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 49,
+      "nll": 592.09518336,
+      "n": 255,
+      "ppl": 10.195453600963637,
+      "wall": 2.4239089488983154,
+      "tag": "small-d1-strata-c4-val",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small-d1/prep/corpus-ids/c4-val-ids.npy",
+      "rows": 511
+    }
+  ]
+}

@@ -33,6 +33,34 @@ eval-disjoint mixed calibration tokens; recipe and sizes are in
 [`docs/method.md`](../docs/method.md) and
 [`docs/selection.md`](../docs/selection.md) §11.
 
+## 2026-12-30..31 small-refresh candidates (not promoted)
+
+Two small candidates were tested through the same Strata strong gate as D3.
+Neither replaced the released small checkpoint; full report:
+[`docs/research/2026-12-session-report.md`](../docs/research/2026-12-session-report.md);
+raw evidence: [`results/small-refresh-2026-12/`](small-refresh-2026-12/).
+
+| gate | small-tail20 | small-D1 | current small (Loom ref) | D3 quality |
+|---|---:|---:|---:|---:|
+| WikiText-2 test / C4 / GSM8K-train / code-eval PPL | 7.5582 / 12.9291 / 1.6314 / 1.6236 | 7.5683 / 12.9056 / 1.6338 / 1.6265 | 7.6044 / 13.0761 / 1.7187 / 1.6309 | 7.3003 / 12.4539 / 1.5865 / 1.6072 |
+| HellaSwag / WinoGrande 1000 | 81.6% / 74.0% | 81.1% / 73.0% | 80.3% / 74.3% | 82.2% / 73.8% |
+| AIME-30 32K xhigh | 18/30 raw (0 caps) | 22/30 raw (0 caps) | 20/30 cap-ext | 23/30 |
+| MATH-500-100 32K xhigh | 99/100 (91+8 salvage) | 98/100 (91+7 salvage) | 96/100 cap-ext | 98/100 |
+| GPQA-Diamond 198 32K xhigh | 169/198 (85.35%) | 166/198 (83.84%) | 160/198 cap-ext | 176/198 |
+| reasoning100 64K xhigh | 84/100 (79+5) | 87/100 (81+6) | 88/100 cap-ext | 86/100 |
+| IFEval-541 strict / loose | 433/457 = 80.04% / 84.47% | 444/462 = 82.07% / 85.40% | 445/460 = 82.26% / 85.03% | 448/467 = 82.81% / 86.32% |
+| Vision150 F16 | 139/150 | 135/150 | 143/150 cap-ext | 137/150 |
+| tools100 strict / state-correct | 58 / 75 | 57 / 72 | 62 / 75 | 53 / 73 |
+| coding25 frozen / language-aware | 5 / 7 | 5 / 6 | 4 / 9 cap-ext | 7 / 8 |
+
+Neither candidate shows a significant win over current small; D1 has a
+significant Vision150 regression (135 vs 143 cap-extended, 0/8 flips,
+p=.0078). tail20 is broadly tied (all paired p>=.09), mixed on capability and
+8,196,096 B smaller; D1 is 5,115,904 B smaller. Teacher KL on the 32-window
+slice: tail20 0.121306, D1 0.121476 (small 0.146756; D3 0.070220). Next
+low-risk small path: validate the Q8 projector on full Vision150 for the
+existing zero-core-change `small-MTP-Q4K + Q8` package (23.601 GB).
+
 ## 2026-12-24..26 previous-quality stronger gate, audits and follow-ups (archived)
 
 Corrected cap-extended scores for the two previous release points (small /

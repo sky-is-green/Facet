@@ -420,3 +420,38 @@ Scion research (large PPL gains, no AIME gain) and are not part of Facet.
   small is unchanged. Previous quality measurements and the
   quality-plus/overthinking/calibration ablations remain archived as
   historical records. No changes to scoring protocols or frozen assets.
+
+
+## 12. 2026-12-30..31 small-refresh candidates (not promoted)
+
+Two small-point candidates were tested through the full Strata strong gate
+(same protocol as D3; frozen Loom small reference and D3 compared alongside):
+
+| gate | small-tail20 | small-D1 | current small (Loom ref) | D3 quality |
+|---|---:|---:|---:|---:|
+| PPL test / C4 / GSM8K-train / code-eval | 7.5582 / 12.9291 / 1.6314 / 1.6236 | 7.5683 / 12.9056 / 1.6338 / 1.6265 | 7.6044 / 13.0761 / 1.7187 / 1.6309 | 7.3003 / 12.4539 / 1.5865 / 1.6072 |
+| HS / WG 1000 | 81.6% / 74.0% | 81.1% / 73.0% | 80.3% / 74.3% | 82.2% / 73.8% |
+| AIME-30 | 18/30 raw | 22/30 raw | 20/30 cap-ext | 23/30 |
+| MATH-500-100 | 99/100 | 98/100 | 96/100 | 98/100 |
+| GPQA-198 | 169/198 | 166/198 | 160/198 cap-ext | 176/198 |
+| reasoning100 | 84/100 | 87/100 | 88/100 cap-ext | 86/100 |
+| IFEval strict / loose | 433/457 | 444/462 | 445/460 | 448/467 |
+| Vision150 | 139/150 | 135/150 | 143/150 cap-ext | 137/150 |
+| tools strict / state-correct | 58 / 75 | 57 / 72 | 62 / 75 | 53 / 73 |
+| coding frozen / language-aware | 5 / 7 | 5 / 6 | 4 / 9 cap-ext | 7 / 8 |
+
+- **tail20** (`small-tail20-gateupS-MTPQ4K`: teacher imatrix, gate/up IQ2_S
+  layers 20-39, shared Q8_0, pure Q4_K MTP; body 12,845,607,264 B; package
+  24,305,127,776 B with table + F16 projector): all paired tests vs current
+  small are non-significant after salvage/cap correction; mixed numerically,
+  8.2 MB smaller.
+- **D1** (`small-D1-MTPQ4K`: teacher imatrix, gate/up IQ2_S layers 18-39,
+  shared Q6_K, pure Q4_K MTP; body 12,848,687,456 B; package 24,308,207,968 B):
+  mixed, with a significant Vision150 regression vs small (135 vs 143
+  cap-extended, 0/8 flips, p=.0078).
+- **Decision:** neither replaces current small. tail20 is the better of the
+  two; D1 is not promoted. Details and audits:
+  [`research/2026-12-session-report.md`](research/2026-12-session-report.md),
+  raw evidence [`../results/small-refresh-2026-12/`](../results/small-refresh-2026-12/).
+  Next low-risk small option: validate the Q8 projector on full Vision150 for
+  the zero-core-change `small-MTP-Q4K + Q8` shrink (23.601 GB package).

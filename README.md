@@ -74,6 +74,7 @@ post (`FACET-COMMUNITY-NOTES.md` in the program archive).
 | [`docs/eval-scope.md`](docs/eval-scope.md) | scoped benchmark portfolio, funnel/budgets, local-vs-fetch assets, and decisions to lock before running |
 | [`docs/codebooks.md`](docs/codebooks.md) | Facet vs ISTA GSQ-RCO vs Huawei MACaQ-R codebooks: methods, calibration, evaluations, what to borrow |
 | [`docs/strong-gate.md`](docs/strong-gate.md) | current cap-extended, harness-audited strong gate for small and quality (D3); protocol, audit and paired statistics |
+| [`docs/research/2026-12-session-report.md`](docs/research/2026-12-session-report.md) | full 2026-12 research report: teacher pass/KL, D3 build and strong gate, small tail20/D1 gates (not promoted) |
 | [`docs/overthinking.md`](docs/overthinking.md) | exploratory marker logit-bias results (not default) |
 | [`docs/calibration-allocation.md`](docs/calibration-allocation.md) | mixed imatrix, proxy bake-off and group-energy short-test findings |
 | [`docs/quality-plus.md`](docs/quality-plus.md) | previous-quality partial precision-headroom ablation (archived; weights scrubbed) |
@@ -184,10 +185,12 @@ for top-k A/B). Build and runtime notes are in
 - `docs/hardware.md` - 20 GB GPU / 30-32 GB host envelope.
 - `recipes/` - tensor-type maps.
 - `eval/` - frozen reasoning/coding/tools/vision sets and graders.
-- `scripts/` - export/splice/quantize/eval helpers; `scripts/strong-gate/` and
+- `scripts/` - export/splice/quantize/eval helpers; `scripts/strong-gate/`,
+  `scripts/strong-gate-d3/`, `scripts/small-refresh-2026-12/` and
   `scripts/calibration-allocation/` hold the campaign runners.
 - `results/` - raw evidence and summary tables; `results/strong-gate-d3/`
   holds the current D3 quality Strata strong-gate evidence,
+  `results/small-refresh-2026-12/` the unpromoted small-candidate gates,
   `results/strong-gate/` the archived previous-quality strong gate, and
   `results/calibration-allocation/` the calibration evidence.
 

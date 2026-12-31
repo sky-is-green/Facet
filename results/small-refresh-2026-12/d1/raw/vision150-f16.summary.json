@@ -1,0 +1,23 @@
+{
+ "n": 150,
+ "correct": 134,
+ "accuracy": 0.8933,
+ "subsets": {
+  "chartqa": {
+   "correct": 47,
+   "n": 50,
+   "accuracy": 0.94
+  },
+  "docvqa": {
+   "correct": 49,
+   "n": 50,
+   "accuracy": 0.98
+  },
+  "mmmu": {
+   "correct": 38,
+   "n": 50,
+   "accuracy": 0.76
+  }
+ },
+ "seconds": 1548.2
+}

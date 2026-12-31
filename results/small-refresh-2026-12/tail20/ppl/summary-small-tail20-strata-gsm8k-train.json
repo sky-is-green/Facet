@@ -1,0 +1,512 @@
+{
+  "tag": "small-tail20-strata-gsm8k-train",
+  "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+  "chunks_done": 50,
+  "ctx": 512,
+  "first": 256,
+  "ppl": 1.6314097690250096,
+  "nll": 6240.417757373999,
+  "n": 12750,
+  "per_chunk": [
+    {
+      "chunk": 0,
+      "nll": 31.427872661,
+      "n": 255,
+      "ppl": 1.1311632855708174,
+      "wall": 2.4055941104888916,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 1,
+      "nll": 66.32070344199997,
+      "n": 255,
+      "ppl": 1.2970353886534947,
+      "wall": 2.4332332611083984,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 2,
+      "nll": 72.52304458,
+      "n": 255,
+      "ppl": 1.3289698541844388,
+      "wall": 2.533191442489624,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 3,
+      "nll": 84.95609865,
+      "n": 255,
+      "ppl": 1.3953721741224978,
+      "wall": 2.411320686340332,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 4,
+      "nll": 69.88891332499999,
+      "n": 255,
+      "ppl": 1.3153123552093664,
+      "wall": 2.460217237472534,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 5,
+      "nll": 143.7492565289999,
+      "n": 255,
+      "ppl": 1.7572016544116806,
+      "wall": 2.4577672481536865,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 6,
+      "nll": 85.34565278900003,
+      "n": 255,
+      "ppl": 1.3975054620269944,
+      "wall": 2.41682505607605,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 7,
+      "nll": 98.25841710399997,
+      "n": 255,
+      "ppl": 1.4700951489871004,
+      "wall": 2.44577693939209,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 8,
+      "nll": 80.74963175899995,
+      "n": 255,
+      "ppl": 1.3725429986043753,
+      "wall": 2.4391591548919678,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 9,
+      "nll": 132.786033003,
+      "n": 255,
+      "ppl": 1.6832552058710413,
+      "wall": 2.4302778244018555,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 10,
+      "nll": 166.75486318400004,
+      "n": 255,
+      "ppl": 1.9231041781365805,
+      "wall": 2.440699338912964,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 11,
+      "nll": 99.92420522299996,
+      "n": 255,
+      "ppl": 1.4797299846473857,
+      "wall": 2.43585205078125,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 12,
+      "nll": 86.36716598599999,
+      "n": 255,
+      "ppl": 1.4031150050487429,
+      "wall": 2.409034252166748,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 13,
+      "nll": 112.20398792899994,
+      "n": 255,
+      "ppl": 1.55273150139198,
+      "wall": 2.3962385654449463,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 14,
+      "nll": 92.48326296000003,
+      "n": 255,
+      "ppl": 1.4371751170103344,
+      "wall": 2.409050226211548,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 15,
+      "nll": 141.51596733800005,
+      "n": 255,
+      "ppl": 1.741879282478116,
+      "wall": 2.4182231426239014,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 16,
+      "nll": 63.145765561,
+      "n": 255,
+      "ppl": 1.2809864602420393,
+      "wall": 2.4224021434783936,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 17,
+      "nll": 92.44024513900003,
+      "n": 255,
+      "ppl": 1.4369326898439094,
+      "wall": 2.416037082672119,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 18,
+      "nll": 84.29357391899997,
+      "n": 255,
+      "ppl": 1.3917515126869249,
+      "wall": 2.4107065200805664,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 19,
+      "nll": 167.64656548999992,
+      "n": 255,
+      "ppl": 1.9298407985672308,
+      "wall": 2.415759801864624,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 20,
+      "nll": 91.50439091899999,
+      "n": 255,
+      "ppl": 1.4316687883035364,
+      "wall": 2.4365131855010986,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 21,
+      "nll": 78.60785182100005,
+      "n": 255,
+      "ppl": 1.3610631000129898,
+      "wall": 2.4083638191223145,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 22,
+      "nll": 139.586185778,
+      "n": 255,
+      "ppl": 1.728746893397064,
+      "wall": 2.4089813232421875,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 23,
+      "nll": 51.454110320999995,
+      "n": 255,
+      "ppl": 1.2235798003583316,
+      "wall": 2.4198403358459473,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 24,
+      "nll": 106.24695049199997,
+      "n": 255,
+      "ppl": 1.5168786561479923,
+      "wall": 2.4005770683288574,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 25,
+      "nll": 128.37410200199992,
+      "n": 255,
+      "ppl": 1.6543825389858648,
+      "wall": 2.394629716873169,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 26,
+      "nll": 214.90085396799986,
+      "n": 255,
+      "ppl": 2.3227421453880557,
+      "wall": 2.3989014625549316,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 27,
+      "nll": 126.96202634999999,
+      "n": 255,
+      "ppl": 1.6452466289810903,
+      "wall": 2.396674633026123,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 28,
+      "nll": 112.31962344200008,
+      "n": 255,
+      "ppl": 1.5534357822569875,
+      "wall": 2.404559850692749,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 29,
+      "nll": 97.61302319900005,
+      "n": 255,
+      "ppl": 1.4663791066829268,
+      "wall": 2.4151103496551514,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 30,
+      "nll": 87.80533596499998,
+      "n": 255,
+      "ppl": 1.4110507658323619,
+      "wall": 2.4019408226013184,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 31,
+      "nll": 88.41120833500003,
+      "n": 255,
+      "ppl": 1.414407366243132,
+      "wall": 2.406266927719116,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 32,
+      "nll": 132.587269464,
+      "n": 255,
+      "ppl": 1.6819436788006676,
+      "wall": 2.4189493656158447,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 33,
+      "nll": 161.74599652099974,
+      "n": 255,
+      "ppl": 1.8856979649947816,
+      "wall": 2.393787145614624,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 34,
+      "nll": 157.12592703600006,
+      "n": 255,
+      "ppl": 1.8518406789220623,
+      "wall": 2.416078805923462,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 35,
+      "nll": 192.6320609269999,
+      "n": 255,
+      "ppl": 2.1285049817312998,
+      "wall": 2.3907477855682373,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 36,
+      "nll": 249.58168802500023,
+      "n": 255,
+      "ppl": 2.6611323235094595,
+      "wall": 2.434201717376709,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 37,
+      "nll": 95.95550592599989,
+      "n": 255,
+      "ppl": 1.4568784540546953,
+      "wall": 2.4491071701049805,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 38,
+      "nll": 222.04746384300017,
+      "n": 255,
+      "ppl": 2.388759916771498,
+      "wall": 2.443674087524414,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 39,
+      "nll": 165.64954570099994,
+      "n": 255,
+      "ppl": 1.9147863724864616,
+      "wall": 2.4448328018188477,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 40,
+      "nll": 102.21167338700002,
+      "n": 255,
+      "ppl": 1.4930635630759423,
+      "wall": 2.445620059967041,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 41,
+      "nll": 143.34523645099986,
+      "n": 255,
+      "ppl": 1.7544197617417452,
+      "wall": 2.4331605434417725,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 42,
+      "nll": 130.706400282,
+      "n": 255,
+      "ppl": 1.6695833741593773,
+      "wall": 2.443892002105713,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 43,
+      "nll": 139.76543567499994,
+      "n": 255,
+      "ppl": 1.729962527283105,
+      "wall": 2.415459632873535,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 44,
+      "nll": 150.64342356400005,
+      "n": 255,
+      "ppl": 1.8053573026116072,
+      "wall": 2.423814058303833,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 45,
+      "nll": 187.8977621799999,
+      "n": 255,
+      "ppl": 2.0893519984920608,
+      "wall": 2.4165849685668945,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 46,
+      "nll": 251.20905308899987,
+      "n": 255,
+      "ppl": 2.6781695073832963,
+      "wall": 2.418757677078247,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 47,
+      "nll": 191.43306309499994,
+      "n": 255,
+      "ppl": 2.1185203449127057,
+      "wall": 2.414720296859741,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 48,
+      "nll": 132.02935138300015,
+      "n": 255,
+      "ppl": 1.6782677533768608,
+      "wall": 2.4283885955810547,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    },
+    {
+      "chunk": 49,
+      "nll": 137.28401166200015,
+      "n": 255,
+      "ppl": 1.7132097762756073,
+      "wall": 2.407532215118408,
+      "tag": "small-tail20-strata-gsm8k-train",
+      "ids": "/home/penis/Desktop/work/facet-capability/strata-small/prep/corpus-ids/gsm8k-train-ids.npy",
+      "rows": 511
+    }
+  ]
+}
